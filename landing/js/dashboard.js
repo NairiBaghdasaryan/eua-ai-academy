@@ -1,12 +1,12 @@
 (function () {
   "use strict";
-  const language = localStorage.getItem("eua-ai-language") === "hy" ? "hy" : "en";
+  const language = localStorage.getItem("eua-ai-language") === "en" ? "en" : "hy";
   const ui = {
     en: { brand: "AI Academy", myCourses: "My courses", profile: "Profile", logout: "Log out", myAcademy: "My academy", learning: "Your learning", learningCopy: "Enroll, continue learning, or explore what is coming next.", browse: "Browse academy", loading: "Loading your courses…", yourProfile: "Your profile", profileCopy: "Keep your academy contact information up to date.", firstName: "First name", lastName: "Last name", email: "Email", phone: "Phone <span>(optional)</span>", save: "Save profile", signIn: "Sign in required", failed: "Request failed", joinTelegram: "Join Telegram group ↗", telegramLater: "Telegram access will appear here when the group is connected.", continueCourse: "Continue course", payment: "Continue to payment", promoQuestion: "Have a promo code?", reminder: "Get a reminder", enroll: "Enroll", usePromo: "Use promo code", enrolled: "Enrolled", coming: "Coming soon", available: "Available", modules: "modules", tests: "tests", promoLabel: "100% discount promo code", promoPlaceholder: "Enter code", apply: "Apply", processing: "Processing enrollment…", paymentLater: "Your enrollment is saved. Online payment will open when the payment provider is connected.", welcome: "Welcome", learner: "learner", saved: "Profile saved.", video: "video", demoNote: "Shared demo mode" },
     hy: { brand: "ԱԲ ակադեմիա", myCourses: "Իմ դասընթացները", profile: "Անձնական տվյալներ", logout: "Ելք", myAcademy: "Իմ ակադեմիան", learning: "Ձեր ուսումնառությունը", learningCopy: "Գրանցվեք, շարունակեք սովորել կամ բացահայտեք առաջիկա դասընթացները։", browse: "Դիտել ակադեմիան", loading: "Բեռնվում են ձեր դասընթացները…", yourProfile: "Ձեր անձնական տվյալները", profileCopy: "Թարմ պահեք ակադեմիայի համար ձեր կոնտակտային տվյալները։", firstName: "Անուն", lastName: "Ազգանուն", email: "Էլ. փոստ", phone: "Հեռախոս <span>(ոչ պարտադիր)</span>", save: "Պահպանել", signIn: "Մուտք գործելը պարտադիր է", failed: "Հարցումը չհաջողվեց", joinTelegram: "Միանալ Telegram խմբին ↗", telegramLater: "Telegram-ի հասանելիությունն այստեղ կհայտնվի խմբի միացումից հետո։", continueCourse: "Շարունակել դասընթացը", payment: "Շարունակել վճարումը", promoQuestion: "Ունե՞ք զեղչի կոդ։", reminder: "Ստանալ հիշեցում", enroll: "Գրանցվել", usePromo: "Օգտագործել զեղչի կոդ", enrolled: "Գրանցված եք", coming: "Շուտով", available: "Հասանելի է", modules: "մոդուլ", tests: "թեստ", promoLabel: "100% զեղչի կոդ", promoPlaceholder: "Մուտքագրեք կոդը", apply: "Կիրառել", processing: "Գրանցումն ընթացքի մեջ է…", paymentLater: "Ձեր գրանցումը պահպանված է։ Առցանց վճարումը կբացվի վճարային համակարգը միացնելուց հետո։", welcome: "Բարի գալուստ", learner: "սովորող", saved: "Տվյալները պահպանված են։", video: "տեսանյութ", demoNote: "Համօգտագործվող դեմո" }
   }[language];
   const courseHy = {
-    "ai-explorers": ["ԱԲ բացահայտողներ", "Ավարտական դասարանների և քոլեջների ուսանողներ", "Բացահայտեք ԱԲ-ը սլայդներով, ընթերցանությամբ և գործնական պրոմփթերով՝ առանց տեսանյութի։"],
+    "ai-explorers": ["ԱԲ բացահայտողներ", "Ուսանողներ, դասախոսներ և մասնագետներ", "Վեց հայերեն տեսաբաժին՝ հասկանալ, հուշել, ստուգել, ընտրել գործիք, կիրառել և կազմակերպել գործընթաց։"],
     students: ["ԱԲ ուսանողների համար", "Համալսարանի ուսանողներ", "Հետազոտեք, սովորեք և ստեղծեք՝ պահպանելով ակադեմիական ազնվությունը։"],
     educators: ["ԱԲ դասավանդողների համար", "Դասավանդողներ և պրոֆեսորադասախոսական կազմ", "Նախագծեք ուսումնառությունը, հետադարձ կապը և ԱԲ-ի լսարանային կիրառումը։"],
     government: ["ԱԲ-ը հանրային կառավարման և պետական հատվածի համար", "Հանրային ծառայության մասնագետներ", "Պատասխանատու կերպով կիրառեք ԱԲ-ը հանրային ոլորտի աշխատանքում։"]
@@ -55,7 +55,7 @@
       const telegram = course.telegram_url
         ? `<a class="course-community" href="${escapeHtml(course.telegram_url)}" target="_blank" rel="noopener">${ui.joinTelegram}</a>`
         : `<span class="course-community muted">${ui.telegramLater}</span>`;
-      return `<div class="dashboard-card-actions"><a class="btn btn-primary" href="course.html">${ui.continueCourse}</a>${telegram}</div>`;
+      return `<div class="dashboard-card-actions"><a class="btn btn-primary" href="course.html?lang=hy">${ui.continueCourse}</a>${telegram}</div>`;
     }
     if (course.course_status === "coming_soon") {
       return `<div class="dashboard-card-actions"><a class="btn btn-outline" href="track.html?track=${course.slug}#reminder">${ui.reminder}</a></div>`;
@@ -67,9 +67,9 @@
     const container = document.getElementById("dashboard-courses");
     container.innerHTML = profile.courses.map((course) => {
       const localized = language === "hy" ? courseHy[course.slug] : [course.title, course.audience, course.summary];
-      if (course.slug === 'ai-explorers') localized[2] = language === 'hy' ? 'Ուսումնասիրեք ԱԲ-ը երկլեզու ձեռնարկի, տեսողական բացատրությունների և գործիքների ցանկի միջոցով։' : 'Learn with the bilingual handbook, visual explanations, and AI tool directory.';
+      if (course.slug === 'ai-explorers') localized[2] = language === 'hy' ? 'Հայերեն տեսադասընթաց վեց բաժնով՝ ամփոփումներով և ինքնաստուգումներով։' : 'An Armenian six-part video course, with recaps and self-checks after each lesson.';
       const meta = course.slug === 'ai-explorers'
-        ? (language === 'hy' ? '<span>8 դաս</span><span>100 կիրառման գաղափար</span>' : '<span>8 lessons</span><span>100 use cases</span>')
+        ? (language === 'hy' ? '<span>6 բաժին</span><span>40 տեսադաս</span>' : '<span>6 parts</span><span>40 videos</span>')
         : `<span>${formatMinutes(course.video_minutes)}</span><span>${course.module_count} ${ui.modules}</span><span>${course.exam_count} ${ui.tests}</span>`;
       return `
       <article class="dashboard-course-card ${course.enrollment_status === "active" ? "is-enrolled" : ""}">

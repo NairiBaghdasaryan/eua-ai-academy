@@ -63,9 +63,9 @@
       user: { id: 0, email: "demo@eua.am", name: "Demo Student", first_name: "Demo", last_name: "Student", phone: "", role: "student" },
       courses: [
         {
-          slug: "ai-explorers", title: "AI Explorers", audience: "Final-year school and college students",
-          summary: "Understand, verify, and build with modern AI through bilingual lessons and practical challenges.",
-          video_minutes: 0, module_count: catalog.modules.length, lesson_count: catalog.lesson_count, exam_count: catalog.modules.length,
+          slug: "ai-explorers", title: "AI Explorers", audience: "Students, educators and professionals",
+          summary: "Six video parts on understanding, prompting, checking, choosing tools, using AI, and agents.",
+          video_minutes: 570, module_count: 6, lesson_count: 40, exam_count: 6,
           course_status: "available", enrollment_status: "active", enrollment_id: 1, payment_status: "discounted", amount_amd: 0, telegram_url: null
         },
         { slug: "students", title: "AI for Students", audience: "University students", summary: "Research, study, and create with academic integrity.", video_minutes: 360, module_count: 6, lesson_count: 18, exam_count: 6, course_status: "coming_soon", enrollment_status: null, enrollment_id: null, payment_status: null, amount_amd: 0, telegram_url: null },

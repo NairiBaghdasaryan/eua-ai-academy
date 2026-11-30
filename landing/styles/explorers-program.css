@@ -1,0 +1,17 @@
+.reader-header .account-link{margin-left:auto}
+@media(min-width:1051px){.reader-header .academy-link{margin-left:auto}.reader-header .account-link{margin-left:0}}
+#lesson{max-width:920px}
+.video-lang-note{margin:0 0 12px;font:.9rem/1.55 var(--sans);color:var(--muted)}
+.video-stage{aspect-ratio:16/9;background:#071c3b;border-radius:10px;overflow:hidden;margin:0 0 32px}
+.video-stage iframe{display:block;width:100%;height:100%;border:0}
+.video-stage-pending{display:grid;place-items:center;padding:28px}
+.video-pending{max-width:34rem;text-align:center;color:#d5e1f2;font-family:var(--sans)}
+.video-pending strong{display:block;color:var(--gold);font-size:1.15rem;margin-bottom:8px}
+.video-pending p{margin:0;line-height:1.65}
+.lesson-recap{font-family:var(--reading);font-size:1.1rem;line-height:1.85;margin:0 0 8px}
+.lesson-recap h2{font-family:var(--sans);font-size:var(--type-card);letter-spacing:-.02em;margin:0 0 14px}
+.lesson-takeaway{padding:16px 18px;background:#edf3fc;border-left:4px solid var(--blue);font-family:var(--sans);font-size:1rem;line-height:1.7}
+.sidebar-link.is-watched,.chapter-nav a.is-watched{position:relative}
+.chapter-nav a.is-watched:before,.sidebar-link.is-watched:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#2f7d4a;vertical-align:middle}
+@media(max-width:760px){.video-stage{margin-bottom:24px}.lesson-recap{font-size:1.05rem}}
+@media print{.video-stage{display:none}}

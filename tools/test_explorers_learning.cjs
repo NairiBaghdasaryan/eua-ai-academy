@@ -5,7 +5,7 @@ const vm=require('node:vm');
 const learning=require('../landing/js/explorers-learning.js');
 const datasets=Object.fromEntries(['en','hy'].map(lang=>[lang,require(`../landing/content/explorers/${lang}.json`)]));
 for(const lang of ['en','hy']) {
-  const data=datasets[lang], route=(chapter,lesson)=>`course.html?${new URLSearchParams({chapter,lesson,lang})}`;
+  const data=datasets[lang], route=(chapter,lesson)=>`handbook.html?${new URLSearchParams({chapter,lesson,lang})}`;
   assert.equal(learning.examples[lang].length,8);
   assert.equal(learning.copy[lang].outcomes.length,8);
   assert.deepEqual(Object.keys(learning.copy[lang]),Object.keys(learning.copy.en));
@@ -37,15 +37,17 @@ for(const lang of ['en','hy']) {
   assert.match(learning.example('6',lang),/example-workflow/);
   assert.match(learning.example('7',lang),/--bar:25%/);
 }
+const handbook=fs.readFileSync('landing/handbook.html','utf8');
+assert.ok(handbook.indexOf('js/explorers-learning.js')<handbook.indexOf('js/explorers.js'));
 const course=fs.readFileSync('landing/course.html','utf8');
-assert.ok(course.indexOf('js/explorers-learning.js')<course.indexOf('js/explorers.js'));
+assert.match(course,/js\/explorers-program.js/);
 for(const f of ['landing/styles/explorers-learning.css','landing/assets/explorers/chapter-01.png','landing/assets/explorers/chapter-04.png']) assert.ok(fs.existsSync(f));
 
 // Run the actual reader event handler with a minimal document adapter.
 async function readerFlow(lang) {
   const nodes=new Map(), handlers={};
   const node=key=>{if(!nodes.has(key)) nodes.set(key,{innerHTML:'',textContent:'',dataset:{},setAttribute(){},focus(){this.focused=true;}});return nodes.get(key);};
-  const location={search:`?chapter=1&lesson=practice&lang=${lang}`,href:`http://localhost/course.html?chapter=1&lesson=practice&lang=${lang}`,origin:'http://localhost',pathname:'/course.html'};
+  const location={search:`?chapter=1&lesson=practice&lang=${lang}`,href:`http://localhost/handbook.html?chapter=1&lesson=practice&lang=${lang}`,origin:'http://localhost',pathname:'/handbook.html'};
   const history={replaceState(_a,_b,url){location.search=new URL(url,location.href).search;},pushState(_a,_b,url){location.search=new URL(url,location.href).search;}};
   const document={body:{dataset:{requiresCourseAccess:'true'},classList:{remove(){}}},documentElement:{},querySelector:selector=>selector==='[data-catalogue]'?null:node(selector),querySelectorAll:()=>[],addEventListener:(type,fn)=>handlers[type]=fn};
   const window={EuaLearning:learning,EuaCourseAccess:Promise.resolve({allowed:true,demo:true}),addEventListener(){},scrollTo(){}};

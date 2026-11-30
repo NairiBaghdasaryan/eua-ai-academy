@@ -114,7 +114,7 @@ for (const lang of ['en', 'hy']) {
   if (lang === 'hy') assert.match(content.sections.find((s) => s.id === 'guide-8').lessons[0].html, /\(AI agent\)/);
 }
 
-for (const file of ['ai-explorers.html', 'styles/explorers.css', 'js/explorers.js', 'content/explorers/en.json', 'content/explorers/hy.json']) {
+for (const file of ['ai-explorers.html', 'course.html', 'handbook.html', 'styles/explorers.css', 'styles/explorers-program.css', 'js/explorers.js', 'js/explorers-program.js', 'content/explorers/en.json', 'content/explorers/hy.json', 'content/explorers/video-program.json']) {
   assert.ok(fs.existsSync(path.join(root, 'landing', file)), file);
 }
 

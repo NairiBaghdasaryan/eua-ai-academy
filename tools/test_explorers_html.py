@@ -22,10 +22,10 @@ for lang in ('en', 'hy'):
 if len(sys.argv) > 1:
     base = sys.argv[1].rstrip('/')
     assert base.startswith(('http://127.0.0.1:', 'http://localhost:')), 'Only local smoke tests are supported.'
-    for resource in ('ai-explorers.html', 'styles/explorers.css', 'js/explorers.js', 'content/explorers/en.json', 'content/explorers/hy.json'):
+    for resource in ('ai-explorers.html', 'styles/explorers.css', 'js/explorers.js', 'js/explorers-program.js', 'content/explorers/en.json', 'content/explorers/hy.json', 'content/explorers/video-program.json'):
         with urlopen(base + '/' + resource, timeout=5) as response:
             assert response.status == 200, resource
-    for resource in ['course.html', 'js/course-access.js', 'js/explorers-learning.js', 'styles/explorers-learning.css', 'js/explorers-visuals.js', 'styles/explorers-teaching.css', 'js/explorers-overview.js', 'styles/explorers-overview.css', 'content/explorers/overview.json'] + [f'assets/explorers/chapter-{i:02}.png' for i in range(1, 9)]:
+    for resource in ['course.html', 'handbook.html', 'js/course-access.js', 'js/explorers-learning.js', 'styles/explorers-learning.css', 'js/explorers-visuals.js', 'styles/explorers-teaching.css', 'js/explorers-overview.js', 'styles/explorers-overview.css', 'content/explorers/overview.json', 'content/explorers/video-program.json'] + [f'assets/explorers/chapter-{i:02}.png' for i in range(1, 9)]:
         with urlopen(Request(base + '/' + resource, method='HEAD'), timeout=5) as response:
             assert response.status == 200, resource
             assert int(response.headers['Content-Length']) > 0, resource
