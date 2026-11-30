@@ -3,7 +3,7 @@
   const LANGUAGE_KEY = "eua-ai-language";
   const PROGRESS_KEY = "eua-explorers-progress";
   const QUIZ_KEY = "eua-explorers-quiz";
-  const CONTENT_VERSION = "20261130-nav1";
+  const CONTENT_VERSION = "20261130-slack1";
   const EXPLORERS = "ai-explorers";
 
   const language = (() => {
@@ -27,7 +27,7 @@
       resume: "Continue", start: "Start the course", again: "Watch again", courseHome: "Course overview",
       partsTitle: "Your progress by part", selfCheck: "Self-check", notTaken: "not taken", open: "Open",
       completed: "Completed", enrolled: "Enrolled", coming: "Coming soon", available: "Available",
-      joinTelegram: "Join the Telegram group ↗", continueCourse: "Continue course", enroll: "Enroll", reminder: "Get a reminder",
+      joinTelegram: "Join the Telegram group ↗", joinSlack: "Join the Slack community ↗", continueCourse: "Continue course", enroll: "Enroll", reminder: "Get a reminder",
       availableTitle: "Open for enrollment", comingTitle: "Coming soon", comingCopy: "We will let you know when these courses open.",
       emptyTitle: "No courses yet", emptyCopy: "Choose a course from the academy catalogue to begin.", browse: "Browse all courses",
       modules: "modules", tests: "tests", video: "video", slides: "slides & reading",
@@ -49,7 +49,7 @@
       resume: "Շարունակել", start: "Սկսել դասընթացը", again: "Դիտել կրկին", courseHome: "Դասընթացի ծրագիրը",
       partsTitle: "Առաջընթացն ըստ բաժինների", selfCheck: "Ինքնաստուգում", notTaken: "չի անցել", open: "Բացել",
       completed: "Ավարտված", enrolled: "Գրանցված եք", coming: "Շուտով", available: "Հասանելի է",
-      joinTelegram: "Միանալ Telegram խմբին ↗", continueCourse: "Շարունակել դասընթացը", enroll: "Գրանցվել", reminder: "Ստանալ հիշեցում",
+      joinTelegram: "Միանալ Telegram խմբին ↗", joinSlack: "Միանալ Slack համայնքին ↗", continueCourse: "Շարունակել դասընթացը", enroll: "Գրանցվել", reminder: "Ստանալ հիշեցում",
       availableTitle: "Բաց է գրանցման համար", comingTitle: "Շուտով", comingCopy: "Կտեղեկացնենք, երբ այս դասընթացները բացվեն։",
       emptyTitle: "Դեռ դասընթաց չկա", emptyCopy: "Սկսելու համար ընտրեք դասընթաց ակադեմիայի ցանկից։", browse: "Դիտել բոլոր դասընթացները",
       modules: "մոդուլ", tests: "թեստ", video: "տեսանյութ", slides: "սլայդներ և տեքստ",
@@ -170,6 +170,8 @@
   }
 
   function telegramLink(course) {
+    const slack = course.slug === EXPLORERS && program && typeof program.community_url === "string" && /^https:\/\//.test(program.community_url) ? program.community_url : "";
+    if (slack) return `<a class="course-community" href="${escapeHtml(slack)}" target="_blank" rel="noopener noreferrer">${ui.joinSlack}</a>`;
     return course.telegram_url
       ? `<a class="course-community" href="${escapeHtml(course.telegram_url)}" target="_blank" rel="noopener">${ui.joinTelegram}</a>`
       : "";

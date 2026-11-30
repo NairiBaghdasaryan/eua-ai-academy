@@ -246,3 +246,14 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+/* Phone layout: keep the main links reachable and tap targets at least 44px tall. */
+.coming-badge { margin-bottom: 14px; }
+@media (max-width: 780px) {
+  .header-inner { flex-wrap: wrap; row-gap: 0; }
+  .nav { display: flex; order: 3; flex-basis: 100%; gap: 0 24px; margin: 0; padding: 0 0 8px; overflow-x: auto; scrollbar-width: none; }
+  .nav a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .text-link, .footer-inner a, .back-link, .about-contact-link, .about-author-link, .author-link, .purpose-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .back-link { margin-bottom: 14px; }
+  .catalog-status, .coming-badge { font-size: .75rem; letter-spacing: .04em; }
+  .course-facts .fact-grid div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
