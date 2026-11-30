@@ -5,7 +5,7 @@
   const BOOK_CHAPTERS = new Set(['guide-1', 'guide-2', '7', '8']);
   const PROGRESS_KEY = 'eua-explorers-progress';
   const QUIZ_KEY = 'eua-explorers-quiz';
-  const CONTENT_VERSION = '20261130-video';
+  const CONTENT_VERSION = '20261130-ux';
   const COURSE_LANG = 'hy';
   const CHECK_ID = 'check';
 
@@ -13,7 +13,7 @@
     hy: {
       skip: 'Անցնել դասին', brand: 'ՀԵՀ ԱԲ ակադեմիա', allCourses: 'Բոլոր դասընթացները', account: 'Իմ ուսուցումը ↗',
       title: 'ԱԲ բացահայտողներ', motto: 'Մարդկային դատողությունն առաջնային է։', contents: 'Դասընթացի բովանդակությունը', about: 'Ակադեմիայի մասին',
-      start: 'Սկսեք այստեղից', chapters: 'Դասընթացը', end: 'Ավարտ', part: 'Բաժին', video: 'տեսանյութ',
+      start: 'Սկսեք այստեղից', chapters: 'Դասընթացը', end: 'Ավարտ', part: 'Բաժին', video: 'տեսանյութ', lessonOf: 'տեսանյութ',
       previous: '← Նախորդը', next: 'Հաջորդը →', breadcrumb: 'Նավարկման ուղի', navigation: 'Դասերի նավարկում',
       retry: 'Կրկին փորձել', loadError: 'Դասը չհաջողվեց բեռնել։ Ստուգեք կապը և կրկին փորձեք։',
       working: 'Դասը բեռնվում է…',
@@ -116,6 +116,20 @@
     return groupLabel(mod);
   }
 
+  function lessonPosition(mod, unit) {
+    if (mod.group !== 'course' || !unit?.id) return '';
+    const index = mod.lessons.findIndex(l => l.id === unit.id);
+    if (index < 0) return '';
+    return `${index + 1}/${mod.lessons.length} ${t('lessonOf')}`;
+  }
+
+  function dayProgress(mod) {
+    if (mod.group !== 'course') return null;
+    const progress = readMap(PROGRESS_KEY);
+    const done = mod.lessons.filter(l => progress[lessonKey(mod, l)]).length;
+    return { done, total: mod.lessons.length };
+  }
+
   function route(chapter, unit) {
     return 'course.html?' + new URLSearchParams({ chapter, lesson: unit, lang: COURSE_LANG }).toString();
   }
@@ -154,7 +168,9 @@
         const watched = progress[lessonKey(s, s.lessons[0])] ? ' is-watched' : '';
         html += `<a class="sidebar-link${watched}" href="${esc(route(s.id, s.lessons[0].id))}" ${active && mode === 'video' ? 'aria-current="page"' : ''}>${esc(title)}</a>`;
       } else {
-        html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${s.group === 'course' ? `<span class="chapter-number">${String(s.id).padStart(2, '0')}</span>` : ''}<span>${esc(title)}</span></summary><ul>`;
+        const day = s.group === 'course' ? dayProgress(s) : null;
+        const meta = day ? `<span class="chapter-meta">${day.done}/${day.total}</span>` : '';
+        html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${s.group === 'course' ? `<span class="chapter-number">${String(s.id).padStart(2, '0')}</span>` : ''}<span class="chapter-summary-text">${esc(title)}</span>${meta}</summary><ul>`;
         html += s.lessons.map((l, i) => {
           const watched = progress[lessonKey(s, l)] ? ' is-watched' : '';
           return `<li><a class="${watched.trim()}" href="${esc(route(s.id, l.id))}" ${active && mode === 'video' && l.id === lesson.id ? 'aria-current="page"' : ''}>${s.group === 'course' ? `${i + 1}. ` : ''}${esc(pick(l, 'title_en', 'title_hy'))}</a></li>`;
@@ -213,15 +229,21 @@
     const sectionTitle = pick(section, 'title_en', 'title_hy');
     const description = pick(section, 'description_en', 'description_hy');
     const first = section.lessons[0].id === lesson.id;
+    const position = lessonPosition(section, lesson);
     document.title = `${title} | ${t('title')} | ${t('brand')}`;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = `${t('title')}: ${sectionTitle}. ${description || title}`;
-    $('#breadcrumbs').innerHTML = `<a href="${esc(route('welcome', 'intro'))}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a>`;
+    $('#breadcrumbs').innerHTML = `<a href="${esc(route('welcome', 'intro'))}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(title)}</span>`;
     const art = section.group === 'course'
-      ? `<figure class="lesson-hero"><img src="assets/explorers/chapter-${String(section.id).padStart(2, '0')}.png" width="1536" height="864" alt="" loading="eager" decoding="async"></figure>`
+      ? `<figure class="lesson-hero lesson-hero--compact"><img src="assets/explorers/chapter-${String(section.id).padStart(2, '0')}.png" width="1536" height="864" alt="" loading="lazy" decoding="async"></figure>`
       : '';
-    const minutes = lesson.minutes ? `<span>${lesson.minutes} ր · ${t('video')}</span>` : '';
-    $('#lesson').innerHTML = `${art}<div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${minutes}</div><h1 class="lesson-title">${esc(title)}</h1>${first && description ? `<p class="lesson-deck">${esc(description)}</p>` : ''}${videoStage()}`;
+    const minutes = lesson.minutes ? `${lesson.minutes} ր` : '';
+    const kickerMeta = [position, minutes].filter(Boolean).join(' · ');
+    const deck = (first && description)
+      ? `<p class="lesson-deck lesson-deck--section">${esc(description)}</p>`
+      : '';
+    $('#lesson').className = 'lesson-view lesson-view--video';
+    $('#lesson').innerHTML = `${art}<div class="lesson-head"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${kickerMeta ? `<span>${esc(kickerMeta)}</span>` : ''}</div><h1 class="lesson-title">${esc(title)}</h1>${deck}</div>${videoStage()}`;
     $('#reader-status').textContent = `${sectionTitle}: ${title}`;
   }
 
@@ -232,7 +254,8 @@
     if (meta) meta.content = `${sectionTitle}: ${t('checkDeck')}`;
     $('#breadcrumbs').innerHTML = `<a href="${esc(route('welcome', 'intro'))}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a><span aria-hidden="true">/</span><span>${esc(t('check'))}</span>`;
     const art = `<figure class="lesson-hero"><img src="assets/explorers/chapter-${String(section.id).padStart(2, '0')}.png" width="1536" height="864" alt="" loading="eager" decoding="async"></figure>`;
-    $('#lesson').innerHTML = `${art}<div class="lesson-kicker"><span>${esc(partLabel(section))}</span><span>${t('check')}</span></div><h1 class="lesson-title">${esc(t('checkTitle'))}</h1><p class="lesson-deck">${esc(t('checkDeck'))}</p><div class="lesson-body">${quizMarkup()}</div>`;
+    $('#lesson').className = 'lesson-view lesson-view--quiz';
+    $('#lesson').innerHTML = `${art}<div class="lesson-head"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span><span>${t('check')}</span></div><h1 class="lesson-title">${esc(t('checkTitle'))}</h1><p class="lesson-deck lesson-deck--section">${esc(t('checkDeck'))}</p></div><div class="lesson-body">${quizMarkup()}</div>`;
     $('#reader-status').textContent = `${sectionTitle}: ${t('check')}`;
   }
 
