@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  let language = localStorage.getItem("eua-ai-language") === "hy" ? "hy" : "en";
+  let language = localStorage.getItem("eua-ai-language") === "en" ? "en" : "hy";
   let mode = "login";
   const copy = {
     en: {
@@ -124,8 +124,12 @@
     const target = new URL(requestedReturn, window.location.href);
     const base = new URL(".", window.location.href);
     const name = target.pathname.slice(base.pathname.length);
-    if (target.origin !== base.origin || !target.pathname.startsWith(base.pathname) || !["course.html", "dashboard.html", "admin.html", "ai-explorers.html"].includes(name)) return "dashboard.html";
-    if (name === "course.html") target.searchParams.set("lang", language);
+    if (target.origin !== base.origin || !target.pathname.startsWith(base.pathname) || !["course.html", "handbook.html", "dashboard.html", "admin.html", "ai-explorers.html"].includes(name)) return "dashboard.html";
+    if (name === "course.html") {
+      target.searchParams.set("lang", "hy");
+      try { localStorage.setItem("eua-ai-language", "hy"); } catch (_) { /* optional */ }
+    }
+    if (name === "handbook.html") target.searchParams.set("lang", language === "hy" ? "hy" : language);
     return name + target.search;
   }
 

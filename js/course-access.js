@@ -38,7 +38,8 @@
     }
   }).then(result=>{
     if(!result.allowed){
-      const next='course.html'+location.search;
+      const page=(location.pathname.split('/').pop()||'course.html');
+      const next=(page==='handbook.html'?'handbook.html':'course.html')+location.search;
       location.replace(result.reason==='enroll'?'dashboard.html':'login.html?return='+encodeURIComponent(next));
     }
     return result;

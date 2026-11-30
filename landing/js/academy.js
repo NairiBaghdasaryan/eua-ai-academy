@@ -5,7 +5,7 @@
       skip: "Skip to content", navCourses: "Online AI courses", navInPerson: "In person", navAbout: "About", login: "Log in", languageLabel: "Language selection",
       heroEyebrow: "European University of Armenia", heroTitle: "AI learning,<br><em>built around you.</em>",
       heroCopy: "Practical courses for the way you study, teach, and serve.", explore: "Explore courses <span aria-hidden=\"true\">↓</span>",
-      coursesEyebrow: "Learn online", coursesTitle: "Online AI courses.", coursesSubtitle: "Choose your path.", explorersCopy: "For curious minds discovering how AI works.",
+      coursesEyebrow: "Learn online", coursesTitle: "Online AI courses.", coursesSubtitle: "Choose your path.", explorersCopy: "An Armenian video course on understanding, using, and checking AI.",
       available: "Enrollment open", comingSoon: "Coming soon",
       explorersTitle: "AI Explorers",
       studentsTitle: "AI for Students", studentsCopy: "Study smarter. Research better. Create responsibly.",
@@ -27,7 +27,7 @@
       skip: "Անցնել բովանդակությանը", navCourses: "Առցանց ԱԲ դասընթացներ", navInPerson: "Առկա ուսուցում", navAbout: "Մեր մասին", login: "Մուտք", languageLabel: "Լեզվի ընտրություն",
       heroEyebrow: "Հայաստանի Եվրոպական Համալսարան", heroTitle: "ԱԲ կրթություն՝<br><em>ձեզ համար։</em>",
       heroCopy: "Գործնական դասընթացներ՝ սովորելու, դասավանդելու և ծառայելու համար։", explore: "Տեսնել դասընթացները <span aria-hidden=\"true\">↓</span>",
-      coursesEyebrow: "Սովորեք առցանց", coursesTitle: "Առցանց ԱԲ դասընթացներ։", coursesSubtitle: "Ընտրեք ձեր ուղին։", explorersCopy: "Հետաքրքրասերների համար, ովքեր բացահայտում են ԱԲ-ը։",
+      coursesEyebrow: "Սովորեք առցանց", coursesTitle: "Առցանց ԱԲ դասընթացներ։", coursesSubtitle: "Ընտրեք ձեր ուղին։", explorersCopy: "Հայերեն տեսադասընթաց՝ ԱԲ-ը հասկանալ, կիրառել և ստուգել։",
       available: "Գրանցումը բաց է", comingSoon: "Շուտով",
       explorersTitle: "ԱԲ բացահայտողներ",
       studentsTitle: "ԱԲ ուսանողների համար", studentsCopy: "Սովորել, հետազոտել և ստեղծել պատասխանատու կերպով։",
@@ -70,7 +70,7 @@
     ]
   };
 
-  let language = localStorage.getItem("eua-ai-language") === "hy" ? "hy" : "en";
+  let language = localStorage.getItem("eua-ai-language") === "en" ? "en" : "hy";
 
   function t(key) {
     return copy[language][key] || copy.en[key] || key;

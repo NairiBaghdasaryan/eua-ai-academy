@@ -27,12 +27,12 @@
 
   const UI = {
     en: {
-      skip:'Skip to lesson',brand:'EUA AI Academy',allCourses:'All courses',account:'My learning ↗',title:'AI Explorers',motto:'Human judgment first.',contents:'Course contents',about:'About the academy',start:'Start here',chapters:'The course',library:'Practice & reference',chapter:'Lesson',section:'Section',reading:'min reading · estimate',previous:'← Previous section',next:'Next section →',overview:'Overview',breadcrumb:'Breadcrumb',navigation:'Lesson navigation',retry:'Try again',loadError:'The lesson could not be loaded. Check your connection and try again.',
+      skip:'Skip to lesson',brand:'EUA AI Academy',allCourses:'All courses',account:'My learning ↗',title:'AI Explorers',motto:'Human judgment first.',contents:'Course contents',about:'About the academy',start:'Start here',chapters:'The course',library:'Practice & reference',videos:'Video course',chapter:'Lesson',section:'Section',reading:'min reading · estimate',previous:'← Previous section',next:'Next section →',overview:'Overview',breadcrumb:'Breadcrumb',navigation:'Lesson navigation',retry:'Try again',loadError:'The lesson could not be loaded. Check your connection and try again.',
       conceptTitle:'From a question to a checked result',conceptNote:'Explore each step. This is a simplified model of a text-generation workflow.',conceptLabels:['01 · Your input','02 · The model','03 · A draft','04 · Your judgment'],conceptText:['You provide instructions and relevant context. For example: an approved workshop notice and a request to write a short announcement.','The model processes tokens and generates a response from learned patterns and the available context. Providing a document is not the same as retraining the model.','The generated text may be useful, but it can omit a condition or invent a date. Fluent wording does not prove that a claim is correct.','Compare the draft with the approved source. Correct unsupported claims and decide whether the result is appropriate to use. Responsibility stays with a person.'],
       check:'Check your understanding',checkNote:'Write your reasoning, then compare it with the explanation. This is a self-check, not a graded assessment. Responses stay in this tab only and are cleared when you reload or leave.',answer:'Compare with the explanation',response:'Your reasoning',toolsTitle:'Find a tool for your task',toolNote:'A practical directory, not a ranking. Check the official page for current features, prices, access, and data terms.',casesTitle:'100 practical ways to use AI',casesNote:'Explore by task or tool. Difficulty and time are planning estimates, not measured results.',search:'Search',category:'Category',all:'All categories',results:'results',noResults:'No matches. Try a broader term or choose all categories.',use:'Use it for',website:'Official website ↗',inputs:'Inputs',outputLabel:'Expected output',suggestedTools:'Suggested tools',details:'Plan this task',lab:'Related practice lab',costTitle:'What does a useful result actually cost?',costNote:'Change the assumptions to see the effect. These are hypothetical teaching rates in USD, not live vendor prices. This simplified example excludes caching, taxes, and separate tool charges.',input:'Input tokens per attempt',output:'Output tokens per attempt',inputRate:'Input price per 1M tokens (USD)',outputRate:'Output price per 1M tokens (USD)',tasks:'Tasks per month',attempts:'Average attempts per task',accepted:'Accepted results per month',reviewMinutes:'Review minutes per task',hourlyRate:'Review hourly cost (USD)',fixed:'Fixed monthly costs (USD)',monthly:'Total monthly workflow cost',api:'API cost',review:'Human review cost',perAccepted:'Cost per accepted result',invalid:'Enter valid nonnegative values. Tasks must be above zero, attempts at least one, and accepted results no higher than tasks.',noneAccepted:'No accepted results: cost per accepted result is undefined.',costReset:'Reset example',working:'Loading lesson…',practice:'Practice',tools:'Tool directory',catalogue:'Use-case catalogue'
     },
     hy: {
-      skip:'Անցնել դասին',brand:'ՀԵՀ ԱԲ ակադեմիա',allCourses:'Բոլոր դասընթացները',account:'Իմ ուսուցումը ↗',title:'ԱԲ բացահայտողներ',motto:'Մարդկային դատողությունն առաջնային է։',contents:'Դասընթացի բովանդակությունը',about:'Ակադեմիայի մասին',start:'Սկսեք այստեղից',chapters:'Դասընթացը',library:'Գործնական աշխատանք և ռեսուրսներ',chapter:'Դաս',section:'Բաժին',reading:'ր ընթերցում · մոտավոր',previous:'← Նախորդ բաժինը',next:'Հաջորդ բաժինը →',overview:'Ակնարկ',breadcrumb:'Նավարկման ուղի',navigation:'Դասերի նավարկում',retry:'Կրկին փորձել',loadError:'Դասը չհաջողվեց բեռնել։ Ստուգեք կապը և կրկին փորձեք։',
+      skip:'Անցնել դասին',brand:'ՀԵՀ ԱԲ ակադեմիա',allCourses:'Բոլոր դասընթացները',account:'Իմ ուսուցումը ↗',title:'ԱԲ բացահայտողներ',motto:'Մարդկային դատողությունն առաջնային է։',contents:'Դասընթացի բովանդակությունը',about:'Ակադեմիայի մասին',start:'Սկսեք այստեղից',chapters:'Դասընթացը',library:'Գործնական աշխատանք և ռեսուրսներ',videos:'Տեսադասընթաց',chapter:'Դաս',section:'Բաժին',reading:'ր ընթերցում · մոտավոր',previous:'← Նախորդ բաժինը',next:'Հաջորդ բաժինը →',overview:'Ակնարկ',breadcrumb:'Նավարկման ուղի',navigation:'Դասերի նավարկում',retry:'Կրկին փորձել',loadError:'Դասը չհաջողվեց բեռնել։ Ստուգեք կապը և կրկին փորձեք։',
       conceptTitle:'Հարցից մինչև ստուգված արդյունք',conceptNote:'Ուսումնասիրեք յուրաքանչյուր քայլը։ Սա տեքստի ստեղծման աշխատանքային հոսքի պարզեցված պատկերն է։',conceptLabels:['01 · Ձեր մուտքը','02 · Մոդելը','03 · Նախագիծը','04 · Ձեր դատողությունը'],conceptText:['Տվեք հրահանգը և անհրաժեշտ համատեքստը։ Օրինակ՝ հաստատված տեղեկություն աշխատարանի մասին և կարճ հայտարարություն գրելու խնդրանք։','Մոդելը մշակում է թոքենները և պատասխան ստեղծում սովորած օրինաչափությունների ու հասանելի համատեքստի հիման վրա։ Փաստաթուղթ տրամադրելը մոդելի վերաուսուցում չէ։','Ստեղծված տեքստը կարող է օգտակար լինել, բայց նաև բաց թողնել պայման կամ հորինել ամսաթիվ։ Սահուն ձևակերպումը պնդման ճշմարտացիության ապացույց չէ։','Համեմատեք նախագիծը հաստատված աղբյուրի հետ։ Ուղղեք չհիմնավորված պնդումները և որոշեք՝ կարելի՞ է կիրառել արդյունքը։ Պատասխանատվությունը մնում է մարդուն։'],
       check:'Ստուգեք ձեր ըմբռնումը',checkNote:'Գրեք հիմնավորումը, ապա համեմատեք բացատրության հետ։ Սա ինքնաստուգում է, ոչ գնահատվող քննություն։ Պատասխանները մնում են միայն այս ներդիրում և ջնջվում են էջը վերաբեռնելիս կամ փակելիս։',answer:'Համեմատել բացատրության հետ',response:'Ձեր հիմնավորումը',toolsTitle:'Գտեք գործիք ձեր առաջադրանքի համար',toolNote:'Գործնական ցանկ է, ոչ վարկանիշ։ Արդիական գործառույթները, գները, հասանելիությունն ու տվյալների պայմանները ստուգեք պաշտոնական էջում։',casesTitle:'ԱԲ կիրառման 100 գործնական գաղափար',casesNote:'Փնտրեք ըստ առաջադրանքի կամ գործիքի։ Բարդությունն ու ժամանակը պլանավորման մոտավոր գնահատումներ են, ոչ չափված արդյունքներ։',search:'Որոնել',category:'Խումբ',all:'Բոլոր խմբերը',results:'արդյունք',noResults:'Համընկնում չկա։ Փորձեք ավելի ընդհանուր բառ կամ ընտրեք բոլոր խմբերը։',use:'Ինչի համար կիրառել',website:'Պաշտոնական կայք ↗',inputs:'Մուտքային տվյալներ',outputLabel:'Սպասվող արդյունք',suggestedTools:'Առաջարկվող գործիքներ',details:'Պլանավորել առաջադրանքը',lab:'Առնչվող գործնական աշխատանք',costTitle:'Որքա՞ն արժե օգտակար արդյունքը',costNote:'Փոխեք ենթադրությունները և դիտեք ազդեցությունը։ Սրանք ուսումնական, հորինված գներ են ԱՄՆ դոլարով, ոչ մատակարարների ընթացիկ գները։ Պարզեցված օրինակը չի ներառում քեշավորումը, հարկերն ու գործիքների առանձին վճարները։',input:'Մուտքային թոքեններ՝ մեկ փորձի համար',output:'Ելքային թոքեններ՝ մեկ փորձի համար',inputRate:'Մուտքի գին՝ 1 մլն թոքենի համար (USD)',outputRate:'Ելքի գին՝ 1 մլն թոքենի համար (USD)',tasks:'Ամսական առաջադրանքներ',attempts:'Միջին փորձեր՝ մեկ առաջադրանքի համար',accepted:'Ամսական ընդունված արդյունքներ',reviewMinutes:'Ստուգման րոպեներ՝ մեկ առաջադրանքի համար',hourlyRate:'Ստուգման ժամի արժեքը (USD)',fixed:'Ամսական հաստատուն ծախսեր (USD)',monthly:'Աշխատանքային հոսքի ամսական ընդհանուր ծախսը',api:'API ծախս',review:'Մարդու ստուգման ծախս',perAccepted:'Մեկ ընդունված արդյունքի արժեքը',invalid:'Մուտքագրեք վավեր ոչ բացասական արժեքներ։ Առաջադրանքները պետք է լինեն զրոյից մեծ, փորձերը՝ առնվազն մեկ, ընդունված արդյունքները՝ առաջադրանքներից ոչ ավելի։',noneAccepted:'Ընդունված արդյունք չկա․ մեկ ընդունված արդյունքի արժեքն անորոշ է։',costReset:'Վերականգնել օրինակը',working:'Դասը բեռնվում է…',practice:'Գործնական աշխատանք',tools:'Գործիքների ցանկ',catalogue:'Կիրառումների ցանկ'
     }
@@ -43,12 +43,13 @@
   const responses = new Map(); // Never uploaded or persisted to browser storage.
   const completedChapters = new Set(); // Personal milestones, held in this open page only.
   const learning = window.EuaLearning;
-  let language = 'en', data, section, lesson, requestVersion = 0;
+  let language = 'hy', data, section, lesson, requestVersion = 0;
   const t = key => UI[language][key];
-  function savedLanguage() { try { return localStorage.getItem('eua-ai-language'); } catch (_) { return 'en'; } }
+  function savedLanguage() { try { return localStorage.getItem('eua-ai-language') === 'en' ? 'en' : 'hy'; } catch (_) { return 'hy'; } }
+  const PAGE = (location.pathname.split('/').pop() || 'handbook.html');
   function route(chapter, unit, lang = language) {
     const p = new URLSearchParams({ chapter, lesson: unit, lang });
-    return 'course.html?' + p.toString();
+    return PAGE + '?' + p.toString();
   }
   function updateChrome() {
     document.documentElement.lang = language;
@@ -61,7 +62,7 @@
     if (notice && window.EuaReaderDemo) { notice.hidden=false; notice.textContent=language==='hy'?'Դեմո նախադիտում․ սա իրական հաշվի մուտք չէ։ Նյութերը հրապարակային են։':'Demo preview: this is not a real account login. Course files are public.'; }
   }
   function navigation() {
-    let html = '', previousGroup;
+    let html = `<p class="nav-label">${t('videos')}</p><a class="sidebar-link" href="course.html">${esc(t('videos'))}</a>`, previousGroup;
     for (const s of data.sections) {
       const group = s.chapter ? 'chapters' : ['guide-1','guide-2'].includes(s.id) ? 'start' : 'library';
       if (group !== previousGroup) { html += `<p class="nav-label">${t(group)}</p>`; previousGroup = group; }
@@ -174,7 +175,7 @@
     $('#lesson').setAttribute('aria-busy','true');
     try {
       if (!cache[selectedLanguage]) {
-        const response = await fetch(`content/explorers/${selectedLanguage}.json?v=20260915-lecture`);
+        const response = await fetch(`content/explorers/${selectedLanguage}.json?v=20260917-business`);
         if (!response.ok) throw new Error('Course content unavailable');
         const content = await response.json();
         if (!Array.isArray(content.sections) || !content.sections.length) throw new Error('Invalid course content');
@@ -207,7 +208,7 @@
       const next = languageButton.dataset.language;
       try { localStorage.setItem('eua-ai-language',next); } catch (_) { /* storage is optional */ }
       const p = new URLSearchParams(location.search); p.set('lang',next);
-      history.pushState(null,'','course.html?'+p.toString()); load(); return;
+      history.pushState(null,'',PAGE+'?'+p.toString()); load(); return;
     }
     const link = event.target.closest('a');
     if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button===0) {
