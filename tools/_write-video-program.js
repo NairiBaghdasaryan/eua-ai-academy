@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const L = (id, title_en, title_hy, recap_en, recap_hy, takeaway_en, takeaway_hy, q_en, q_hy, a_en, a_hy, minutes = 8) => ({
+const L = (id, title_en, title_hy, recap_en, recap_hy, takeaway_en, takeaway_hy, q_en, q_hy, a_en, a_hy, minutes) => ({
   id, youtube: '', minutes, title_en, title_hy, recap_en, recap_hy, takeaway_en, takeaway_hy,
   practice: { q_en, q_hy, a_en, a_hy }
 });

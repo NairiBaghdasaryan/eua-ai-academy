@@ -36,8 +36,8 @@ const titles = {
     title_en: 'How a language model writes a reply'
   },
   '1:5': {
-    title_hy: 'Երկու տերմին, որոնք պետք է ճանաչել',
-    title_en: 'Two terms worth recognizing'
+    title_hy: 'Չորս սահմանափակում՝ հորինվածը, կողմնակալությունը, հնությունը, բացակայությունը',
+    title_en: 'Four limits: invention, bias, staleness, and gaps'
   },
   '1:6': {
     title_hy: 'Ո՞վ է անում՝ ծրագիր, ԱԲ, թե մարդ',

@@ -11,6 +11,12 @@
   function start(chapter,lesson){return 'login.html?return='+encodeURIComponent('course.html?'+new URLSearchParams({chapter,lesson,lang:'hy'}));}
   function courseModules(){return (program?.modules||[]).filter(m=>m.group==='course');}
   function videoCount(){return (program?.modules||[]).reduce((n,m)=>n+m.lessons.length,0);}
+  function moduleDuration(mod){
+    const sec=(mod.lessons||[]).reduce((n,l)=>n+(l.duration_sec||(Number(l.minutes)||0)*60),0);
+    if(!sec)return '';
+    const m=Math.floor(sec/60), s=sec%60;
+    return s?`${m}ր ${s}վ`:`${m} ր`;
+  }
   function render(){
     const t=copy;document.documentElement.lang='hy';document.title=t.title+' · '+t.brand;
     document.querySelectorAll('[data-ui]').forEach(el=>el.textContent=t[el.dataset.ui]);
@@ -24,9 +30,9 @@
     if(partsEl) partsEl.textContent=String(courseModules().length||6);
     if(videosEl) videosEl.textContent=String(videoCount()||40);
     if(!program)return;
-    const row=(s,l,i)=>`<li><a href="${start(s.id,l.id)}"><span><span class="topic-number">${i+1}.</span> ${esc(titleOf(l))}</span><span class="topic-checks" aria-label="${labels.watch}">▶</span></a></li>`;
-    document.getElementById('curriculum').innerHTML=courseModules().map(s=>`<article class="chapter-card"><a class="chapter-art-link" href="${start(s.id,s.lessons[0].id)}" aria-label="${labels.start}: ${esc(titleOf(s))}"><img class="chapter-art" src="assets/explorers/chapter-${s.id.padStart(2,'0')}.png" alt="" width="1536" height="864" loading="lazy"></a><div class="chapter-card-body"><p class="chapter-label">${labels.chapter} ${s.id}</p><h3><a href="${start(s.id,s.lessons[0].id)}">${esc(titleOf(s))}</a></h3><div class="chapter-table-head"><span>${labels.section}</span><span>${labels.checks}</span></div><ul class="chapter-topics">${s.lessons.slice(0,3).map((l,i)=>row(s,l,i)).join('')}</ul>${s.lessons.length>3?`<details class="more-topics"><summary>${labels.more} <span>${s.lessons.length}</span></summary><ul class="chapter-topics">${s.lessons.slice(3).map((l,i)=>row(s,l,i+3)).join('')}</ul></details>`:''}<a class="chapter-start" href="${start(s.id,s.lessons[0].id)}">${labels.start}<span aria-hidden="true">→</span></a></div></article>`).join('');
+    const row=(s,l,i)=>`<li><a href="${start(s.id,l.id)}"><span><span class="topic-number">${i+1}.</span> ${esc(titleOf(l))}</span><span class="topic-checks" aria-label="${labels.watch}">${l.duration_label||''}</span></a></li>`;
+    document.getElementById('curriculum').innerHTML=courseModules().map(s=>{const total=moduleDuration(s);return `<article class="chapter-card"><a class="chapter-art-link" href="${start(s.id,s.lessons[0].id)}" aria-label="${labels.start}: ${esc(titleOf(s))}"><img class="chapter-art" src="assets/explorers/chapter-${s.id.padStart(2,'0')}.png" alt="" width="1536" height="864" loading="lazy"></a><div class="chapter-card-body"><p class="chapter-label">${labels.chapter} ${s.id}${total?` · ${total}`:''}</p><h3><a href="${start(s.id,s.lessons[0].id)}">${esc(titleOf(s))}</a></h3><div class="chapter-table-head"><span>${labels.section}</span><span>ժամ.</span></div><ul class="chapter-topics">${s.lessons.slice(0,3).map((l,i)=>row(s,l,i)).join('')}</ul>${s.lessons.length>3?`<details class="more-topics"><summary>${labels.more} <span>${s.lessons.length}</span></summary><ul class="chapter-topics">${s.lessons.slice(3).map((l,i)=>row(s,l,i+3)).join('')}</ul></details>`:''}<a class="chapter-start" href="${start(s.id,s.lessons[0].id)}">${labels.start}<span aria-hidden="true">→</span></a></div></article>`;}).join('');
   }
   render();
-  fetch('content/explorers/video-program.json?v=20261130-ux').then(r=>{if(!r.ok)throw new Error('load');return r.json();}).then(data=>{program=data;render();}).catch(()=>{document.getElementById('curriculum').textContent=copy.error;});
+  fetch('content/explorers/video-program.json?v=20261130-todo1').then(r=>{if(!r.ok)throw new Error('load');return r.json();}).then(data=>{program=data;render();}).catch(()=>{document.getElementById('curriculum').textContent=copy.error;});
 }());
