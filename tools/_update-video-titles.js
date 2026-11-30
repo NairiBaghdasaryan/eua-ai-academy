@@ -16,7 +16,7 @@ const moduleCopy = {
 
 const titles = {
   'welcome:intro': {
-    title_hy: 'Բարի գալուստ դասընթացին',
+    title_hy: 'Բարի գալուստ',
     title_en: 'Welcome to the course'
   },
   '1:1': {
