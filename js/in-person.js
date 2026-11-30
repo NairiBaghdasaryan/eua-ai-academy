@@ -253,8 +253,7 @@
   const fallback = "business-management";
   const params = new URLSearchParams(window.location.search);
   const slug = courses[params.get("course")] ? params.get("course") : fallback;
-  const languageSelect = document.getElementById("language");
-  let language = localStorage.getItem("eua-ai-language") === "hy" ? "hy" : "en";
+  let language = window.euaLanguageToggle.storedLanguage();
   const esc = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
   function render() {
@@ -263,8 +262,12 @@
     document.documentElement.lang = language;
     document.title = `${course.title} · ${text.brand}`;
     document.getElementById("meta-description").setAttribute("content", `${course.summary} ${text.meta}`);
-    languageSelect.value = language;
     document.querySelectorAll("[data-copy]").forEach((element) => { if (text[element.dataset.copy]) element.innerHTML = text[element.dataset.copy]; });
+    document.querySelectorAll("[data-copy-aria]").forEach((element) => {
+      const value = text[element.dataset.copyAria];
+      if (value) element.setAttribute("aria-label", value);
+    });
+    window.euaLanguageToggle.syncLanguageButtons(language);
     document.getElementById("course-title").textContent = course.title;
     document.getElementById("course-summary").textContent = course.summary;
     document.getElementById("course-audience").textContent = course.audience;
@@ -286,7 +289,11 @@
     document.getElementById("capstone-deliverables").innerHTML = course.capstone.map((item) => `<li>${esc(item)}</li>`).join("");
   }
 
-  languageSelect.addEventListener("change", () => { language = languageSelect.value; localStorage.setItem("eua-ai-language", language); render(); });
+  window.euaLanguageToggle.bindLanguageToggle(
+    () => language,
+    (next) => { language = next; },
+    () => render()
+  );
   document.getElementById("year").textContent = new Date().getFullYear();
   render();
 

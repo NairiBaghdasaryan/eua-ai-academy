@@ -19,19 +19,27 @@
 
   const requestedKey = new URLSearchParams(window.location.search).get("track");
   const key = tracks.en[requestedKey] ? requestedKey : "students";
-  const select = document.getElementById("language");
-  let language = localStorage.getItem("eua-ai-language") === "hy" ? "hy" : "en";
+  let language = window.euaLanguageToggle.storedLanguage();
 
   function render() {
     const t = copy[language]; const track = tracks[language][key];
-    document.documentElement.lang = language; select.value = language; document.title = `${track.title} · ${t.brand}`;
+    document.documentElement.lang = language; document.title = `${track.title} · ${t.brand}`;
     document.querySelectorAll("[data-copy]").forEach((el) => { if (t[el.dataset.copy]) el.innerHTML = t[el.dataset.copy]; });
+    document.querySelectorAll("[data-copy-aria]").forEach((el) => {
+      const value = t[el.dataset.copyAria];
+      if (value) el.setAttribute("aria-label", value);
+    });
+    window.euaLanguageToggle.syncLanguageButtons(language);
     document.querySelectorAll("[data-copy-placeholder]").forEach((el) => el.setAttribute("placeholder", t[el.dataset.copyPlaceholder]));
     document.getElementById("track-title").textContent = track.title; document.getElementById("track-copy").textContent = track.copy; document.getElementById("track-heading").textContent = track.heading; document.getElementById("track-detail").textContent = track.detail;
     document.getElementById("track-facts").innerHTML = track.facts.map(([value, label]) => `<div><strong>${value}</strong><span>${label}</span></div>`).join("");
     document.getElementById("track-curriculum").innerHTML = track.modules.map(([title, description], index) => `<div class="curriculum-row"><span>${String(index + 1).padStart(2, "0")}</span><h3>${title}</h3><p>${description}</p></div>`).join("");
   }
-  select.addEventListener("change", () => { language = select.value; localStorage.setItem("eua-ai-language", language); render(); });
+  window.euaLanguageToggle.bindLanguageToggle(
+    () => language,
+    (next) => { language = next; },
+    () => render()
+  );
   render();
 
   const form = document.getElementById("reminder-form"); const status = document.getElementById("form-status");

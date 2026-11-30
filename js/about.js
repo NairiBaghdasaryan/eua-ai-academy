@@ -56,8 +56,7 @@
     ]
   };
 
-  const select = document.getElementById("language");
-  let language = localStorage.getItem("eua-ai-language") === "hy" ? "hy" : "en";
+  let language = window.euaLanguageToggle.storedLanguage();
   const esc = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
   function render() {
@@ -65,14 +64,22 @@
     document.documentElement.lang = language;
     document.title = language === "hy" ? "Մեր մասին · ՀԵՀ ԱԲ ակադեմիա" : "About · EUA AI Academy";
     document.getElementById("meta-description").setAttribute("content", text.meta);
-    select.value = language;
     document.querySelectorAll("[data-copy]").forEach((element) => { if (text[element.dataset.copy]) element.innerHTML = text[element.dataset.copy]; });
+    document.querySelectorAll("[data-copy-aria]").forEach((element) => {
+      const value = text[element.dataset.copyAria];
+      if (value) element.setAttribute("aria-label", value);
+    });
+    window.euaLanguageToggle.syncLanguageButtons(language);
     document.getElementById("standards-grid").innerHTML = standards[language].map((item, index) => `<article class="standard-card"><span>0${index + 1}</span><h3>${esc(item[0])}</h3><p>${esc(item[1])}</p></article>`).join("");
     document.getElementById("team-grid").innerHTML = team[language].map((member) => `<article class="team-card"><div class="team-photo-placeholder" aria-hidden="true"></div><div class="team-card-meta"><span class="team-position">${esc(member[0])}</span><h3>${esc(member[1])}</h3><p class="team-headline">${esc(member[2])}</p><p class="team-bio">${esc(member[3])}</p><ul class="team-expertise">${member[4].map((item) => `<li>${esc(item)}</li>`).join("")}</ul><a class="team-profile" href="#" data-placeholder-link>${esc(text.profileLink)}</a></div></article>`).join("");
     document.querySelectorAll("[data-placeholder-link]").forEach((link) => link.addEventListener("click", (event) => event.preventDefault()));
   }
 
-  select.addEventListener("change", () => { language = select.value; localStorage.setItem("eua-ai-language", language); render(); });
+  window.euaLanguageToggle.bindLanguageToggle(
+    () => language,
+    (next) => { language = next; },
+    () => render()
+  );
   document.getElementById("year").textContent = new Date().getFullYear();
   render();
 })();

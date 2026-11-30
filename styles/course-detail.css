@@ -1,6 +1,9 @@
 .detail-header { position: relative; color: var(--ink); background: var(--paper); border-bottom: 1px solid var(--line); }
 .detail-header .nav a, .detail-header .text-link { color: var(--muted); }
-.detail-header .language-select { color: var(--ink); background: white; border-color: var(--line); }
+.detail-header .language-toggle { background: rgba(7, 28, 59, 0.06); border-color: var(--line); }
+.detail-header .language-toggle button { color: var(--muted); }
+.detail-header .language-toggle button:hover { color: var(--ink); background: rgba(7, 28, 59, 0.08); }
+.detail-header .language-toggle button[aria-pressed="true"] { color: var(--navy); background: var(--gold); box-shadow: 0 4px 14px rgba(225, 184, 76, 0.28); }
 .back-link { display: inline-flex; margin-bottom: 34px; color: rgba(255,255,255,.7); font-size: .8rem; font-weight: 700; text-decoration: none; }
 .detail-hero { padding: 88px 0 92px; color: white; background: var(--navy); }
 .detail-hero-grid { display: grid; grid-template-columns: 1.55fr .7fr; align-items: end; gap: 70px; }
