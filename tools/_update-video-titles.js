@@ -36,8 +36,8 @@ const titles = {
     title_en: 'How a language model writes a reply'
   },
   '1:5': {
-    title_hy: 'Չորս սահմանափակում՝ հորինվածը, կողմնակալությունը, հնությունը, բացակայությունը',
-    title_en: 'Four limits: invention, bias, staleness, and gaps'
+    title_hy: 'ԱԲ-ի չորս սահմանափակումները',
+    title_en: 'Four limits of AI'
   },
   '1:6': {
     title_hy: 'Ո՞վ է անում՝ ծրագիր, ԱԲ, թե մարդ',

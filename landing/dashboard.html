@@ -1,50 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hy">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071c3b">
-  <title>My Academy · EUA AI Academy</title>
+  <title>Իմ ակադեմիան · ՀԵՀ ԱԲ ակադեմիա</title>
   <link rel="stylesheet" href="styles/tokens.css">
-  <link rel="stylesheet" href="css/platform.css">
+  <link rel="stylesheet" href="css/platform.css?v=20261130-dash2">
 </head>
-<body>
-  <div class="dashboard-shell">
-    <aside class="dashboard-sidebar">
-      <a class="dashboard-brand" href="index.html"><span>EUA</span><strong data-copy="brand">AI Academy</strong></a>
-      <nav class="dashboard-nav" aria-label="Dashboard navigation">
-        <button class="active" type="button" data-view="courses" data-copy="myCourses">My courses</button>
-        <button type="button" data-view="profile" data-copy="profile">Profile</button>
+<body class="dashboard-page">
+  <a class="dash-skip" href="#dashboard-main" data-copy="skip">Անցնել բովանդակությանը</a>
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <a class="dashboard-brand" href="index.html"><span aria-hidden="true">EUA</span><strong data-copy="brand">ՀԵՀ ԱԲ ակադեմիա</strong></a>
+      <nav class="dashboard-nav" aria-label="Իմ ակադեմիան" data-copy-label="myAcademy">
+        <button class="active" type="button" data-view="courses" aria-current="page" data-copy="myCourses">Իմ դասընթացները</button>
+        <button type="button" data-view="profile" data-copy="profile">Անձնական տվյալներ</button>
       </nav>
-      <button class="dashboard-logout" type="button" id="btn-logout" data-copy="logout">Log out</button>
-    </aside>
+      <div class="user-menu">
+        <button class="user-avatar" id="user-avatar" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-list" aria-label="Հաշիվ" data-copy-label="account"><span id="user-initials" aria-hidden="true"></span></button>
+        <div class="user-menu-list" id="user-menu-list" hidden>
+          <p class="user-menu-name" id="user-menu-name"></p>
+          <p class="user-menu-email" id="user-menu-email"></p>
+          <button type="button" data-menu="profile" data-copy="profile">Անձնական տվյալներ</button>
+          <button type="button" data-menu="language" id="btn-language">English</button>
+          <button type="button" data-menu="logout" id="btn-logout" data-copy="logout">Ելք</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-    <main class="dashboard-main">
-      <header class="dashboard-topbar">
-        <div><p class="dashboard-kicker" data-copy="myAcademy">My academy</p><h1 id="welcome-title">Welcome</h1></div>
-        <div class="user-avatar" id="user-avatar" aria-hidden="true">DS</div>
-      </header>
+  <main class="dashboard-main" id="dashboard-main" tabindex="-1">
+    <section class="dashboard-view" id="courses-view">
+      <div class="dash-welcome">
+        <div>
+          <h1 id="welcome-title">Բարի գալուստ</h1>
+          <p class="dash-status" id="welcome-status" role="status"></p>
+        </div>
+        <span class="dash-pill dash-pill--demo" id="demo-pill" hidden data-copy="demoNote">Դեմո ռեժիմ</span>
+      </div>
 
-      <section class="dashboard-view" id="courses-view">
-        <div class="view-heading"><div><h2 data-copy="learning">Your learning</h2><p data-copy="learningCopy">Enroll, continue learning, or explore what is coming next.</p></div><a href="index.html#courses" class="btn btn-outline" data-copy="browse">Browse academy</a></div>
-        <div class="dashboard-course-grid" id="dashboard-courses"><p data-copy="loading">Loading your courses…</p></div>
-      </section>
+      <div id="dashboard-learning" aria-live="polite">
+        <div class="dash-skeleton dash-skeleton--hero" aria-hidden="true"></div>
+        <div class="dash-skeleton dash-skeleton--row" aria-hidden="true"></div>
+        <p class="sr-only" data-copy="loading">Բեռնվում են ձեր դասընթացները…</p>
+      </div>
+    </section>
 
-      <section class="dashboard-view hidden" id="profile-view">
-        <div class="view-heading"><div><h2 data-copy="yourProfile">Your profile</h2><p data-copy="profileCopy">Keep your academy contact information up to date.</p></div></div>
-        <form class="profile-card" id="profile-form">
-          <div class="form-group"><label for="profile-first-name" data-copy="firstName">First name</label><input id="profile-first-name" required maxlength="80"></div>
-          <div class="form-group"><label for="profile-last-name" data-copy="lastName">Last name</label><input id="profile-last-name" required maxlength="80"></div>
-          <div class="form-group"><label for="profile-email" data-copy="email">Email</label><input id="profile-email" type="email" disabled></div>
-          <div class="form-group"><label for="profile-phone" data-copy="phone">Phone <span>(optional)</span></label><input id="profile-phone" type="tel" maxlength="40"></div>
-          <button class="btn btn-primary" type="submit" data-copy="save">Save profile</button>
-          <p class="dashboard-message" id="profile-message" role="status"></p>
-        </form>
-      </section>
-    </main>
-  </div>
+    <section class="dashboard-view hidden" id="profile-view">
+      <div class="view-heading"><div><h1 class="view-title" data-copy="yourProfile">Ձեր անձնական տվյալները</h1><p data-copy="profileCopy">Թարմ պահեք ակադեմիայի համար ձեր կոնտակտային տվյալները։</p></div></div>
+      <form class="profile-card" id="profile-form">
+        <div class="form-group"><label for="profile-first-name" data-copy="firstName">Անուն</label><input id="profile-first-name" required maxlength="80" autocomplete="given-name"></div>
+        <div class="form-group"><label for="profile-last-name" data-copy="lastName">Ազգանուն</label><input id="profile-last-name" required maxlength="80" autocomplete="family-name"></div>
+        <div class="form-group"><label for="profile-email" data-copy="email">Էլ. փոստ</label><input id="profile-email" type="email" disabled></div>
+        <div class="form-group"><label for="profile-phone" data-copy="phone">Հեռախոս <span>(ոչ պարտադիր)</span></label><input id="profile-phone" type="tel" maxlength="40" autocomplete="tel"></div>
+        <button class="btn btn-primary" type="submit" data-copy="save">Պահպանել</button>
+        <p class="dashboard-message" id="profile-message" role="status"></p>
+      </form>
+    </section>
+  </main>
   <script src="js/course-catalog.js"></script>
   <script src="js/demo-data.js"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="js/dashboard.js?v=20261130-dash2"></script>
 </body>
 </html>

@@ -5,6 +5,8 @@ const notes=sources.flatMap(name=>JSON.parse(fs.readFileSync(`landing/content/ex
 const byKey=new Map(notes.map(n=>[n.key,n]));
 const studios=new Map(['core','professional'].flatMap(name=>JSON.parse(fs.readFileSync(`landing/content/explorers/studios-${name}.json`,'utf8'))).map(n=>[n.key,n]));
 const lectureNotes=new Map(JSON.parse(fs.readFileSync('landing/content/explorers/lecture-informed.json','utf8')).map(n=>[n.key,n]));
+const chapterCases=new Map(JSON.parse(fs.readFileSync('landing/content/explorers/chapter-cases.json','utf8')).map(n=>[n.key,n]));
+const businessNotes=new Map(JSON.parse(fs.readFileSync('landing/content/explorers/business-informed.json','utf8')).map(n=>[n.key,n]));
 if(byKey.size!==notes.length)throw Error('Duplicate teaching topic');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paragraphs=s=>s.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('');
@@ -24,19 +26,36 @@ function studio(n,i){
 }
 function lectureBox(n,i){
  const label=(en,hy)=>i?hy:en;
- return `<section class="lecture-informed" data-lecture-informed="${n.key}"><p class="lecture-eyebrow">${label('APPLY THE LECTURE KNOWLEDGE','ԿԻՐԱՌԵՔ ԴԱՍԱԽՈՍՈՒԹՅԱՆ ԳԻՏԵԼԻՔԸ')}</p><h2>${esc(n.title[i])}</h2>${paragraphs(n.text[i])}<aside class="lecture-try"><h3>${label('Try it with a safe example','Փորձեք անվտանգ օրինակով')}</h3><p>${esc(n.try[i])}</p></aside><details class="lecture-check"><summary>${label('Check before you continue','Ստուգեք՝ նախքան շարունակելը')}</summary><p>${esc(n.check[i])}</p></details></section>`;
+ return `<section class="lecture-informed" data-lecture-informed="${n.key}"><h2>${esc(n.title[i])}</h2>${paragraphs(n.text[i])}<aside class="lecture-try"><h3>${label('Try it with a safe example','Փորձեք անվտանգ օրինակով')}</h3><p>${esc(n.try[i])}</p></aside><details class="lecture-check"><summary>${label('Check before you continue','Ստուգեք՝ նախքան շարունակելը')}</summary><p>${esc(n.check[i])}</p></details></section>`;
+}
+function chapterCase(n,i){
+ const label=(en,hy)=>i?hy:en;
+ return `<section class="chapter-case"><h2>${esc(n.title[i])}</h2><p>${esc(n.story[i])}</p><h3>${label('Your first decision','Ձեր առաջին որոշումը')}</h3><p>${esc(n.task[i])}</p><details><summary>${label('Compare your reasoning','Համեմատեք ձեր հիմնավորումը')}</summary><p>${esc(n.answer[i])}</p></details><p>${esc(n.bridge[i])}</p></section>`;
+}
+function businessBox(n,i){
+ const label=(en,hy)=>i?hy:en;
+ for(const field of ['title','text','try','check'])if(!n[field]?.[i])throw Error(`${n.key} missing business ${i} ${field}`);
+ let html=`<section class="business-informed" data-business-informed="${n.key}"><h2>${esc(n.title[i])}</h2>${paragraphs(n.text[i])}`;
+ if(n.rows)html+=`<div class="studio-comparison"><table><caption>${label('Compare the decisions','Համեմատեք որոշումները')}</caption><thead><tr><th scope="col">${label('Situation','Իրավիճակ')}</th><th scope="col">${label('Response or workflow','Արձագանք կամ հոսք')}</th></tr></thead><tbody>${n.rows.map(row=>`<tr><th scope="row">${esc(row[0][i])}</th><td>${esc(row[1][i])}</td></tr>`).join('')}</tbody></table></div>`;
+ html+=`<aside class="teaching-example"><h3>${label('Apply the idea','Կիրառեք գաղափարը')}</h3><p>${esc(n.try[i])}</p></aside><details class="teaching-reflection"><summary>${label('Compare your answer','Համեմատեք ձեր պատասխանը')}</summary><p>${esc(n.check[i])}</p></details>`;
+ if(n.source)html+=`<p class="teaching-source">${label('Further reading:','Լրացուցիչ ընթերցանություն․')} <a href="${esc(n.source[2])}" target="_blank" rel="noopener noreferrer">${esc(n.source[i])}</a></p>`;
+ return html+'</section>';
 }
 function chart(hy){return `<figure class="teaching-chart"><figcaption>${hy?'Հորինված հարցման պատասխանների քանակը':'Fictional survey response counts'}</figcaption>${[['A',40],['B',35],['C',25]].map(([n,v])=>`<div class="teaching-bar"><span>${n}</span><i style="width:${v*2}%" aria-hidden="true"></i><strong>${v}</strong></div>`).join('')}<p>${hy?'Նույն սանդղակ՝ 0-50 պատասխան։ Գումար՝ 40 + 35 + 25 = 100։ Համեմատեք սա օգնականի սխալ՝ 120 գումարի հետ։':'Shared scale: 0-50 responses. Total: 40 + 35 + 25 = 100. Compare this with the assistant’s incorrect total of 120.'}</p></figure>`;}
 let patch='*** Begin Patch\n',report=[];
+const onlyKey=process.argv.find(a=>a.startsWith('--only='))?.slice(7);
+const onlyLanguage=process.argv.find(a=>a.startsWith('--language='))?.slice(11);
 for(const lang of ['en','hy']){
+ if(onlyLanguage && lang!==onlyLanguage)continue;
  const path=`landing/content/explorers/${lang}.json`,old=fs.readFileSync(path,'utf8').replace(/\r\n/g,'\n'),data=JSON.parse(old),i=lang==='hy'?1:0;
  for(const section of data.sections)for(const lesson of section.lessons){
   const key=`${section.id}/${lesson.id}`,n=byKey.get(key);
+  if(onlyKey && key!==onlyKey)continue;
   lesson.html=lesson.html.replace(/<!-- teaching-depth:start -->[\s\S]*?<!-- teaching-depth:end -->/g,'');
   if(!n){report.push(`${lang} ${key}: retained practice/reference; no word-count padding`);continue;}
   for(const field of ['title','story','explain','example','question','answer'])if(!n[field]?.[i])throw Error(`${key} missing ${lang} ${field}`);
   const ref=references[key];
-  let added=`<section class="teaching-depth"><h2>${esc(n.title[i])}</h2><p class="teaching-story">${esc(n.story[i])}</p>${paragraphs(n.explain[i])}`;
+  let added=`<section class="teaching-depth">${chapterCases.has(key)?chapterCase(chapterCases.get(key),i):''}<h2>${esc(n.title[i])}</h2><p class="teaching-story">${esc(n.story[i])}</p>${paragraphs(n.explain[i])}`;
   if(visualRoutes[key])added+=`<div data-teaching-slot="${visualRoutes[key]}"></div>`;
   if(key==='4/4')added+=chart(i===1);
   if(key==='guide-2/intro')added+=`<figure class="teaching-path"><img src="assets/explorers/chapter-01.png" alt="" width="1672" height="941" loading="lazy"><figcaption><strong>${i?'Ձեր ուսումնառության ուղին':'Your learning pathway'}</strong><ol><li>${i?'Հասկանալ և ստուգել՝ դասեր 1-3':'Understand and verify: lessons 1-3'}</li><li>${i?'Կիրառել և ընտրել՝ դասեր 4-5':'Apply and choose: lessons 4-5'}</li><li>${i?'Կառուցել վերահսկվող հոսք՝ դասեր 6-7':'Build a supervised workflow: lessons 6-7'}</li><li>${i?'Ընտրել ձեր կիրառությունը՝ դաս 8':'Choose your application: lesson 8'}</li></ol></figcaption></figure>`;
@@ -47,6 +66,8 @@ for(const lang of ['en','hy']){
    for(const field of ['title','text','try','check'])if(!lecture[field]?.[i])throw Error(`${key} missing lecture-informed ${lang} ${field}`);
    added+=lectureBox(lecture,i);
   }
+  if(businessNotes.has(key))added+=businessBox(businessNotes.get(key),i);
+  if(key==='guide-10/intro')added+=`<aside class="teaching-example"><h3>${i?'Գործարար ԱԲ թեմաների աղբյուրային նշում':'Source note for the business AI topics'}</h3><p>${i?'Տրամադրված «AI business lectures» փաստաթուղթը ներառում է IBM AI Academy-ի դասախոսությունների սղագրություններ։ Դրանք օգտագործվել են որպես գաղափարների աղբյուր՝ ԱԲ-ի ընտրության, տվյալների պատրաստման, սպասարկման և ծրագրային համակարգերի արդիականացման թեմաներով։ Դասընթացի օրինակները, հաշվարկներն ու վարժությունները նոր են կազմված և հորինված են, եթե այլ բան նշված չէ։ Սկզբնաղբյուրի վաճառքային պնդումները, հին թվերն ու բանախոսների անձնական պատմությունները չեն վերարտադրվել։ IBM-ի հետ գործընկերություն կամ հավաստագրման կապ չի ենթադրվում։':'The supplied AI business lectures document contains transcripts from IBM AI Academy. These informed the selection of ideas about AI adoption, data readiness, service workflows and software modernisation. Course scenarios, calculations and exercises are newly authored and fictional unless stated otherwise. The source’s sales claims, dated figures and speakers’ personal stories are not reproduced. No IBM affiliation or certification relationship is implied.'}</p><p><a href="https://www.ibm.com/think/videos/ai-academy/generative-ai-value-creator" target="_blank" rel="noopener noreferrer">${i?'IBM AI Academy․ ԱԲ-ի կիրառումն ու արժեքի ստեղծումը':'IBM AI Academy: AI adoption and value creation'}</a></p></aside>`;
   added+='</section>';
   if(studios.has(key))added+=studio(studios.get(key),i);
   if(key==='guide-9/intro')added+=`<aside class="teaching-example"><h3>${i?'Դասընթացներ՝ ուսումնառությունը շարունակելու համար':'Courses for continued learning'}</h3><p>${i?'Այս արտաքին դասընթացների հանրային ծրագրերն օգտագործվել են որպես ուսուցման ձևավորման հղումներ։ EUA-ի օրինակներն ինքնուրույն են․ գործընկերություն կամ հավաստագրման համարժեքություն չի ենթադրվում։ Մուտքի պայմանները ստուգեք համապատասխան կայքում։':'These external courses’ public outlines informed the teaching-design review. EUA examples are original; no affiliation or equivalent certification is implied. Check each site for access conditions.'}</p><ul><li><a href="https://www.deeplearning.ai/courses/ai-prompting-for-everyone" target="_blank" rel="noopener noreferrer">${i?'ԱԲ հրահանգներ բոլորի համար (AI Prompting for Everyone)':'AI Prompting for Everyone'} · DeepLearning.AI</a></li><li><a href="https://course.elementsofai.com/" target="_blank" rel="noopener noreferrer">${i?'ԱԲ հիմունքներ (Elements of AI)':'Elements of AI'}</a></li><li><a href="https://grow.google/ai-professional/" target="_blank" rel="noopener noreferrer">${i?'ԱԲ մասնագիտական վկայականի ծրագիր (Google AI Professional Certificate)':'Google AI Professional Certificate'}</a></li></ul></aside>`;

@@ -7,6 +7,17 @@ const sets=Object.fromEntries(['en','hy'].map(l=>[l,require(`../landing/content/
 const notes=['foundations','practice','professional','applications','guides'].flatMap(n=>require(`../landing/content/explorers/teaching-${n}.json`));
 const studios=['core','professional'].flatMap(n=>require(`../landing/content/explorers/studios-${n}.json`));
 const lectureInformed=require('../landing/content/explorers/lecture-informed.json');
+const businessInformed=require('../landing/content/explorers/business-informed.json');
+assert.equal(businessInformed.length,8);
+assert.equal(new Set(businessInformed.map(n=>n.key)).size,8);
+for(const note of businessInformed){
+  for(const field of ['title','text','try','check']){
+    assert.equal(note[field].length,2,`${note.key} business ${field}`);
+    assert.ok(note[field].every(x=>typeof x==='string'&&x.trim()));
+    assert.match(note[field][1],/[Ա-ֆ]/);
+  }
+  for(const row of note.rows||[])for(const cell of row){assert.equal(cell.length,2);assert.match(cell[1],/[Ա-ֆ]/);}
+}
 assert.equal(studios.length,8);
 assert.equal(new Set(studios.map(n=>n.key.split('/')[0])).size,8);
 for(const studio of studios){
@@ -33,10 +44,17 @@ for(const note of notes)for(const field of ['title','story','explain','example',
   assert.match(note[field][1],/[Ա-ֆ]/,`${note.key}: Armenian ${field}`);
 }
 for(const lang of ['en','hy']) {
-  let enriched=0,walkthroughs=0,practice=0,studioCount=0,lectureCount=0;
+  let enriched=0,walkthroughs=0,practice=0,studioCount=0,lectureCount=0,businessCount=0;
   for(const section of sets[lang].sections)for(const lesson of section.lessons) {
     const key=`${section.id}/${lesson.id}`;
     const n=notes.find(x=>x.key===key);
+    if(businessInformed.some(x=>x.key===key)){
+      businessCount++;
+      assert.equal((lesson.html.match(/data-business-informed=/g)||[]).length,1,key);
+      const b=businessInformed.find(x=>x.key===key),i=lang==='hy'?1:0;
+      assert.ok(lesson.html.includes(b.title[i]));
+      assert.ok(lesson.html.includes(b.check[i]));
+    }else assert.doesNotMatch(lesson.html,/data-business-informed=/,key);
     if(lectureInformed.some(x=>x.key===key)){
       lectureCount++;
       assert.equal((lesson.html.match(/data-lecture-informed=/g)||[]).length,1,key);
@@ -66,7 +84,7 @@ for(const lang of ['en','hy']) {
       assert.doesNotMatch(html,/undefined|onclick=|<script/);
     }
   }
-  assert.equal(enriched,65);assert.equal(practice,7);assert.equal(walkthroughs,14);assert.equal(studioCount,8);assert.equal(lectureCount,18);
+  assert.equal(enriched,65);assert.equal(practice,7);assert.equal(walkthroughs,14);assert.equal(studioCount,8);assert.equal(lectureCount,18);assert.equal(businessCount,8);
   assert.doesNotMatch(JSON.stringify(sets[lang]),/Emergency number: 123|Շտապ համար՝ 123|name and one background cue/);
 }
 assert.equal(visual.render('missing','en'),'');
@@ -119,5 +137,5 @@ async function startup(lang,chapter,lesson) {
 }
 (async()=>{
   for(const lang of ['en','hy'])for(const s of sets[lang].sections)for(const l of s.lessons)await startup(lang,s.id,l.id);
-  console.log('PASS: 65 paired teaching pages, 18 bilingual lecture-informed blocks, 8 chapter studios, 7 retained practice pages, 14 walkthrough placements per language; idempotency; playback/reset/reduced motion; all 144 routes start with the real lab chain.');
+  console.log('PASS: 65 paired teaching pages, 18 bilingual lecture-informed blocks, 8 bilingual business additions, 8 chapter studios, 7 retained practice pages, 14 walkthrough placements per language; idempotency; playback/reset/reduced motion; all 144 routes start with the real lab chain.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

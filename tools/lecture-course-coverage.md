@@ -20,4 +20,8 @@ Source: `Learning Prompt AI - Lecture notes (cleaned).docx`. The source transcri
 | Data analysis, code-assisted work, charts, verification | 8.7 |
 | Whole-workflow cost across text, media, tools, and review | 7.1 |
 
-These 18 lecture-informed blocks cover the substantive instructional themes in all three source parts. The two exceptions are intentionally not transferred as course claims: named product capability examples and transient market/model-price statements. Learners are instead directed to verify current product documentation and organization-approved tools.
+The 18 adaptations appear as ordinary explanations, examples, and exercises within the mapped lessons in both the website and the Word editions. The books no longer append the lecture transcript or contain an Applied AI companion section. The book exporter now traverses nested sections, worked examples, disclosures, tables, and lesson images, so these explanations reach the manuscript.
+
+Expanded examples include a fictional university notice for training versus context, an invitation brief, controlled prompt iteration, source passage checks, a staged workshop article, a student-club idea comparison, image-generation and restoration mechanisms, an 8,000 AMD shop revenue calculation, and a bill-splitting app with acceptance checks. These use the reference's concepts with original course wording and examples.
+
+Named product capability examples and transient market/model-price statements are not transferred as course claims. Learners are directed to verify current product documentation and organization-approved tools. Run `python -X utf8 tools/verify_integrated_book.py` after building to verify that every source paragraph and table cell survives export and all 18 adaptations occur in the intended lessons.
