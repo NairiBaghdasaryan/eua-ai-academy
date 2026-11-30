@@ -5,7 +5,7 @@
   const BOOK_CHAPTERS = new Set(['guide-1', 'guide-2', '7', '8']);
   const PROGRESS_KEY = 'eua-explorers-progress';
   const QUIZ_KEY = 'eua-explorers-quiz';
-  const CONTENT_VERSION = '20261130-art';
+  const CONTENT_VERSION = '20261130-todo1';
   const COURSE_LANG = 'hy';
   const CHECK_ID = 'check';
 
@@ -26,7 +26,13 @@
       needAll: 'Խնդրում ենք պատասխանել բոլոր հարցերին։',
       correct: 'Ճիշտ է',
       review: 'Սխալ է',
-      handbook: 'Ընթերցանության նշումներ'
+      handbook: 'Ընթերցանության նշումներ',
+      mainIdea: 'Հիմնական միտքը',
+      recapSummary: 'Ամփոփում',
+      markWatched: 'Նշել որպես դիտված',
+      watched: 'Դիտված է',
+      reviewVideo: 'Կրկին դիտել տեսանյութը',
+      totalTime: 'ընդամենը'
     }
   };
 
@@ -89,7 +95,45 @@
     if (!raw) return '';
     const s = String(raw).trim();
     const match = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/) || s.match(/^([A-Za-z0-9_-]{11})$/);
-    return match ? `https://www.youtube-nocookie.com/embed/${match[1]}` : '';
+    if (!match) return '';
+    const params = new URLSearchParams({
+      rel: '0',
+      modestbranding: '1',
+      enablejsapi: '1',
+      origin: typeof location !== 'undefined' ? location.origin : ''
+    });
+    return `https://www.youtube-nocookie.com/embed/${match[1]}?${params.toString()}`;
+  }
+
+  function durationLabel(unit) {
+    if (unit.duration_label) return unit.duration_label;
+    if (unit.minutes) return `${unit.minutes} ր`;
+    return '';
+  }
+
+  function moduleDurationSec(mod) {
+    return (mod.lessons || []).reduce((sum, l) => sum + (l.duration_sec || (Number(l.minutes) || 0) * 60), 0);
+  }
+
+  function formatDurationTotal(sec) {
+    if (!sec) return '';
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return s ? `${m}ր ${s}վ` : `${m} ր`;
+  }
+
+  function shuffleOptions(options, correctIndex, seed) {
+    const indexed = options.map((text, i) => ({ text, i }));
+    let state = (seed >>> 0) || 1;
+    for (let i = indexed.length - 1; i > 0; i--) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      const j = state % (i + 1);
+      [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+    }
+    return {
+      options: indexed.map(x => x.text),
+      correct: indexed.findIndex(x => x.i === correctIndex)
+    };
   }
 
   function hasQuiz(mod) {
@@ -169,14 +213,18 @@
         html += `<a class="sidebar-link${watched}" href="${esc(route(s.id, s.lessons[0].id))}" ${active && mode === 'video' ? 'aria-current="page"' : ''}>${esc(title)}</a>`;
       } else {
         const day = s.group === 'course' ? dayProgress(s) : null;
-        const meta = day ? `<span class="chapter-meta">${day.done}/${day.total}</span>` : '';
+        const duration = s.group === 'course' ? formatDurationTotal(moduleDurationSec(s)) : '';
+        const meta = day
+          ? `<span class="chapter-meta">${day.done}/${day.total}${duration ? ` · ${duration}` : ''}</span>`
+          : '';
         const thumb = s.group === 'course'
           ? `<img class="chapter-thumb" src="assets/explorers/chapter-${String(s.id).padStart(2, '0')}.png" alt="" width="64" height="64" loading="lazy" decoding="async">`
           : '';
         html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${thumb}${s.group === 'course' ? `<span class="chapter-number">${String(s.id).padStart(2, '0')}</span>` : ''}<span class="chapter-summary-text">${esc(title)}</span>${meta}</summary><ul>`;
         html += s.lessons.map((l, i) => {
           const watched = progress[lessonKey(s, l)] ? ' is-watched' : '';
-          return `<li><a class="${watched.trim()}" href="${esc(route(s.id, l.id))}" ${active && mode === 'video' && l.id === lesson.id ? 'aria-current="page"' : ''}>${s.group === 'course' ? `${i + 1}. ` : ''}${esc(pick(l, 'title_en', 'title_hy'))}</a></li>`;
+          const dur = durationLabel(l);
+          return `<li><a class="sidebar-lesson-link ${watched.trim()}" href="${esc(route(s.id, l.id))}" ${active && mode === 'video' && l.id === lesson.id ? 'aria-current="page"' : ''}><span class="sidebar-lesson-title">${s.group === 'course' ? `${i + 1}. ` : ''}${esc(pick(l, 'title_en', 'title_hy'))}</span>${dur ? `<span class="lesson-duration">${esc(dur)}</span>` : ''}</a></li>`;
         }).join('');
         if (hasQuiz(s)) {
           const done = quizzes[quizKey(s)] ? ' is-watched' : '';
@@ -191,23 +239,37 @@
   function videoStage() {
     const src = youtubeEmbed(lesson.youtube || lesson.youtube_id || lesson.embed_url);
     const title = pick(lesson, 'title_en', 'title_hy');
+    const progress = readMap(PROGRESS_KEY);
+    const done = progress[lessonKey(section, lesson)];
     if (src) {
-      return `<div class="video-stage"><iframe src="${esc(src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+      return `<div class="video-stage"><iframe id="lesson-video" src="${esc(src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="video-actions"><button type="button" class="small-button mark-watched" id="mark-watched-btn" ${done ? 'disabled' : ''}>${esc(done ? t('watched') : t('markWatched'))}</button></p>`;
     }
     return `<div class="video-stage video-stage-pending" role="status"><div class="video-pending"><strong>${esc(t('pendingTitle'))}</strong><p>${esc(t('pendingCopy'))}</p></div></div>`;
   }
 
+  function lessonSupport() {
+    const takeaway = pick(lesson, 'takeaway_en', 'takeaway_hy');
+    const paragraphs = lesson.recap_hy || lesson.recap_en || [];
+    if (!takeaway && !paragraphs.length) return '';
+    const recap = paragraphs.length
+      ? `<details class="lesson-recap-fold"><summary>${t('recapSummary')}</summary>${paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</details>`
+      : '';
+    return `<section class="lesson-support" aria-label="${esc(t('recapSummary'))}">${takeaway ? `<p class="lesson-takeaway"><strong>${esc(t('mainIdea'))}.</strong> ${esc(takeaway)}</p>` : ''}${recap}</section>`;
+  }
+
   function quizMarkup() {
     const questions = section.quiz || [];
+    const seedBase = Number(String(section.id).replace(/\D/g, '')) || 1;
     return `<section class="day-quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">${esc(t('checkTitle'))}</h2>
       <p class="check-note">${esc(t('checkNote'))}</p>
       <form id="day-quiz-form" class="day-quiz-form">
         ${questions.map((q, qi) => {
-          const options = q.options_hy || q.options_en || [];
-          return `<fieldset class="quiz-field" data-quiz-index="${qi}">
+          const baseOptions = q.options_hy || q.options_en || [];
+          const shuffled = shuffleOptions(baseOptions, Number(q.correct) || 0, seedBase * 997 + qi * 131);
+          return `<fieldset class="quiz-field" data-quiz-index="${qi}" data-correct="${shuffled.correct}" data-lesson="${esc(q.lesson || '')}">
             <legend>${qi + 1}. ${esc(q.q_hy || q.q_en)}</legend>
-            ${options.map((opt, oi) => `<label class="quiz-option"><input type="radio" name="q${qi}" value="${oi}" required><span>${esc(opt)}</span></label>`).join('')}
+            ${shuffled.options.map((opt, oi) => `<label class="quiz-option"><input type="radio" name="q${qi}" value="${oi}" required><span>${esc(opt)}</span></label>`).join('')}
             <p class="quiz-feedback" hidden></p>
           </fieldset>`;
         }).join('')}
@@ -237,14 +299,13 @@
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = `${t('title')}: ${sectionTitle}. ${description || title}`;
     $('#breadcrumbs').innerHTML = `<a href="${esc(route('welcome', 'intro'))}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(title)}</span>`;
-    const minutes = lesson.minutes ? `${lesson.minutes} ր` : '';
-    const kickerMeta = [position, minutes].filter(Boolean).join(' · ');
+    const kickerMeta = [position, durationLabel(lesson)].filter(Boolean).join(' · ');
     const deck = (first && description)
       ? `<p class="lesson-deck lesson-deck--section">${esc(description)}</p>`
       : '';
     const chapterStripe = section.group === 'course' ? ` lesson-head--day-${section.id}` : '';
     $('#lesson').className = 'lesson-view lesson-view--video';
-    $('#lesson').innerHTML = `<div class="lesson-head${chapterStripe}"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${kickerMeta ? `<span>${esc(kickerMeta)}</span>` : ''}</div><h1 class="lesson-title">${esc(title)}</h1>${deck}</div>${videoStage()}`;
+    $('#lesson').innerHTML = `<div class="lesson-head${chapterStripe}"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${kickerMeta ? `<span>${esc(kickerMeta)}</span>` : ''}</div><h1 class="lesson-title">${esc(title)}</h1>${deck}</div>${videoStage()}${lessonSupport()}`;
     $('#reader-status').textContent = `${sectionTitle}: ${title}`;
   }
 
@@ -276,13 +337,27 @@
       const selected = form.querySelector(`input[name="q${qi}"]:checked`);
       const feedback = field?.querySelector('.quiz-feedback');
       const chosen = selected ? Number(selected.value) : -1;
-      const ok = chosen === q.correct;
+      const answer = Number(field?.dataset.correct);
+      const ok = chosen === answer;
       if (ok) score += 1;
       field?.classList.toggle('is-correct', ok);
       field?.classList.toggle('is-wrong', !ok);
       if (feedback) {
         feedback.hidden = false;
-        feedback.textContent = ok ? t('correct') : t('review');
+        if (ok) {
+          feedback.textContent = t('correct');
+        } else {
+          const options = q.options_hy || q.options_en || [];
+          const correctText = (field?.querySelector(`input[value="${answer}"]`)?.nextElementSibling?.textContent)
+            || options[q.correct]
+            || '';
+          const explain = q.explain_hy || q.explain_en || '';
+          const lessonId = q.lesson || field?.dataset.lesson;
+          const link = lessonId
+            ? ` <a href="${esc(route(section.id, lessonId))}">${esc(t('reviewVideo'))}</a>`
+            : '';
+          feedback.innerHTML = `${esc(t('review'))} ${explain ? esc(explain) : esc(`Ճիշտ պատասխանը՝ «${correctText}»`)}${link}`;
+        }
       }
       field?.querySelectorAll('input').forEach(input => { input.disabled = true; });
     });
@@ -324,7 +399,6 @@
       } else {
         mode = 'video';
         lesson = section.lessons.find(l => l.id === lessonId) || section.lessons[0];
-        markWatched(section, lesson);
         history.replaceState(null, '', route(section.id, lesson.id));
       }
       render();
@@ -357,6 +431,13 @@
       $('.contents-toggle').setAttribute('aria-expanded', String(open));
     }
     if (event.target.closest('#retry-load')) load();
+    const markBtn = event.target.closest('#mark-watched-btn');
+    if (markBtn && mode === 'video') {
+      markWatched(section, lesson);
+      markBtn.textContent = t('watched');
+      markBtn.disabled = true;
+      navigation();
+    }
   });
 
   document.addEventListener('submit', event => {

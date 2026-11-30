@@ -17,7 +17,7 @@
         {
           "id": "intro",
           "youtube": "oWw2NLT8HNY",
-          "minutes": 4,
+          "minutes": 1,
           "title_en": "Welcome to the course",
           "title_hy": "Բարի գալուստ դասընթացին",
           "recap_en": [
@@ -25,11 +25,13 @@
             "You will watch six parts in order: understanding AI, talking to it, checking answers, choosing tools, using AI for real work, and turning repeated tasks into bounded workflows. After each video, try a small task from your own study or job, then check the result."
           ],
           "recap_hy": [
-            "«AI Explorers»-ը EUA AI Academy-ի հայերեն գործնական տեսադասընթաց է։ Այն նախատեսված է ուսանողների, դասախոսների, մասնագետների և բոլոր նրանց համար, ովքեր ցանկանում են ԱԲ-ից ստանալ կիրառելի արդյունք՝ առանց ծրագրավորում իմանալու։",
+            "«ԱԲ բացահայտողներ»-ը ՀԵՀ ԱԲ ակադեմիայի հայերեն գործնական տեսադասընթաց է։ Այն նախատեսված է ուսանողների, դասախոսների, մասնագետների և բոլոր նրանց համար, ովքեր ցանկանում են ԱԲ-ից ստանալ կիրառելի արդյունք՝ առանց ծրագրավորում իմանալու։",
             "Դիտեք վեց բաժինները հերթականությամբ՝ հասկանալ, հուշել, ստուգել, ընտրել գործիք, կիրառել և կազմակերպել գործընթաց։ Յուրաքանչյուր տեսանյութից հետո փորձեք ձեր ուսումից կամ աշխատանքից վերցված փոքր առաջադրանք և ստուգեք արդյունքը։"
           ],
           "takeaway_en": "Watch in order, then practise on a small real task you can check.",
-          "takeaway_hy": "Դիտեք հերթականությամբ, ապա փորձեք փոքր իրական առաջադրանք, որը կարող եք ստուգել։"
+          "takeaway_hy": "Դիտեք հերթականությամբ, ապա փորձեք փոքր իրական առաջադրանք, որը կարող եք ստուգել։",
+          "duration_sec": 70,
+          "duration_label": "1:10"
         }
       ]
     },
@@ -44,7 +46,7 @@
         {
           "id": "1",
           "youtube": "wvO1SPggnkE",
-          "minutes": 8,
+          "minutes": 2,
           "title_en": "A normal morning already uses AI",
           "title_hy": "Սովորական առավոտ՝ ԱԲ-ն արդեն կողքիդ է",
           "recap_en": [
@@ -56,12 +58,14 @@
             "Հաջորդ վեց բաժինները պատասխանում են վեց հարցի. ինչի հետ եք աշխատում, ինչպես բացատրել առաջադրանքը, կարելի՞ է վստահել արդյունքին, որ գործիքն է համապատասխանում, ինչպես ավարտել օգտակար աշխատանքը, և երբ կրկնվող գործը կարող է դառնալ սահմանափակ գործընթաց։"
           ],
           "takeaway_en": "AI is already in ordinary tools. The skill is judging the job, not naming the brand.",
-          "takeaway_hy": "ԱԲ-ը արդեն կա սովորական գործիքներում։ Հմտությունը գործի գնահատումն է, ոչ ապրանքանիշի անունը։"
+          "takeaway_hy": "ԱԲ-ը արդեն կա սովորական գործիքներում։ Հմտությունը գործի գնահատումն է, ոչ ապրանքանիշի անունը։",
+          "duration_sec": 140,
+          "duration_label": "2:20"
         },
         {
           "id": "2",
           "youtube": "tjuA31gGCYE",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "One umbrella, many technologies",
           "title_hy": "Մեկ անվանում, տարբեր տեխնոլոգիաներ",
           "recap_en": [
@@ -73,12 +77,14 @@
             "Երբ ասում են «ԱԲ-ը դա կանի», առաջին օգտակար հարցն է՝ որ տեսակի ԱԲ-ի մասին է խոսքը, և արդյոք աշխատանքին պետք է սովորած օրինաչափություն, կանոն, ստեղծված բովանդակություն, թե մարդու դատողություն։"
           ],
           "takeaway_en": "Name the job first, then the type of system. Not every smart feature is generative AI.",
-          "takeaway_hy": "Նախ անվանեք աշխատանքը, ապա համակարգի տեսակը։ Յուրաքանչյուր խելացի գործառույթ գեներատիվ ԱԲ չէ։"
+          "takeaway_hy": "Նախ անվանեք աշխատանքը, ապա համակարգի տեսակը։ Յուրաքանչյուր խելացի գործառույթ գեներատիվ ԱԲ չէ։",
+          "duration_sec": 259,
+          "duration_label": "4:19"
         },
         {
           "id": "3",
           "youtube": "w1HgmyLJsvY",
-          "minutes": 8,
+          "minutes": 3,
           "title_en": "Rules versus learning from examples",
           "title_hy": "Կանոններ ընդդեմ օրինակներից սովորելու",
           "recap_en": [
@@ -90,12 +96,14 @@
             "Ուսուցումը, գնահատումն ու հետագա կիրառումը տարբեր փուլեր են։ Համակարգը ծանոթ օրինակների վրա կարող է լավ երևալ և նոր դեպքում ձախողվել, հատկապես եթե սովորել է կարճ ճանապարհ, ոչ նախատեսված օրինաչափությունը։"
           ],
           "takeaway_en": "Same inputs do not guarantee the same generated answer. Check the case in front of you.",
-          "takeaway_hy": "Նույն մուտքը չի երաշխավորում նույն ստեղծված պատասխանը։ Ստուգեք ձեր առջևի դեպքը։"
+          "takeaway_hy": "Նույն մուտքը չի երաշխավորում նույն ստեղծված պատասխանը։ Ստուգեք ձեր առջևի դեպքը։",
+          "duration_sec": 176,
+          "duration_label": "2:56"
         },
         {
           "id": "4",
           "youtube": "uzi1ij4DRDo",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "How a language model writes a reply",
           "title_hy": "Ինչպես է մոդելը գրում պատասխան",
           "recap_en": [
@@ -107,14 +115,16 @@
             "Այն չի «գտնում» գաղտնի փաստ, որը դուք չեք տվել։ Սահուն ձևակերպումը ստեղծված շարունակություն է, ոչ ապացույց, որ բովանդակությունը ճիշտ կամ ամբողջական է։"
           ],
           "takeaway_en": "Training built the skill. Your prompt and context shape this answer. Neither is a guarantee of truth.",
-          "takeaway_hy": "Ուսուցումը կառուցել է հմտությունը։ Ձեր հուշումն ու համատեքստը ձևավորում են այս պատասխանը։ Ոչ մեկը ճշմարտության երաշխիք չէ։"
+          "takeaway_hy": "Ուսուցումը կառուցել է հմտությունը։ Ձեր հուշումն ու համատեքստը ձևավորում են այս պատասխանը։ Ոչ մեկը ճշմարտության երաշխիք չէ։",
+          "duration_sec": 218,
+          "duration_label": "3:38"
         },
         {
           "id": "5",
           "youtube": "Hnx-ztdEO0k",
-          "minutes": 8,
-          "title_en": "Two terms worth recognizing",
-          "title_hy": "Երկու տերմին, որոնք պետք է ճանաչել",
+          "minutes": 3,
+          "title_en": "Four limits: invention, bias, staleness, and gaps",
+          "title_hy": "Չորս սահմանափակում՝ հորինվածը, կողմնակալությունը, հնությունը, բացակայությունը",
           "recap_en": [
             "Embeddings place similar meanings near each other in numbers, which helps a model work with language. That is not the same as understanding a private fact about your organisation.",
             "An assistant may use trained knowledge, the current conversation, an uploaded file, a search result, or another tool. Each source has different freshness, permission, and error risks. Uploading a document is not retraining the model."
@@ -124,12 +134,14 @@
             "Օգնականը կարող է օգտվել սովորած գիտելիքից, ընթացիկ զրույցից, վերբեռնված ֆայլից, որոնման արդյունքից կամ այլ գործիքից։ Յուրաքանչյուր աղբյուր ունի տարբեր թարմություն, թույլտվություն և սխալի ռիսկ։ Փաստաթուղթ վերբեռնելը մոդելի վերաուսուցում չէ։"
           ],
           "takeaway_en": "Ask where this sentence came from: training, your file, a search, or a guess.",
-          "takeaway_hy": "Հարցրեք՝ այս նախադասությունը որտեղից է. ուսուցում, ձեր ֆայլ, որոնում, թե կռահում։"
+          "takeaway_hy": "Հարցրեք՝ այս նախադասությունը որտեղից է. ուսուցում, ձեր ֆայլ, որոնում, թե կռահում։",
+          "duration_sec": 203,
+          "duration_label": "3:23"
         },
         {
           "id": "6",
           "youtube": "YHULUarHLuk",
-          "minutes": 8,
+          "minutes": 3,
           "title_en": "Program, AI, or person?",
           "title_hy": "Ո՞վ է անում՝ ծրագիր, ԱԲ, թե մարդ",
           "recap_en": [
@@ -141,7 +153,9 @@
             "ԱԲ կիրառեք, երբ նպատակը հստակ է, տեղեկությունը թույլատրված է, արդյունքը կարելի է ստուգել, և սխալը դեռ կարելի է բռնել։ Մի դարձրեք այն գործելու իրավասություն։"
           ],
           "takeaway_en": "Software calculates, AI drafts, a person decides. Keep those roles visible.",
-          "takeaway_hy": "Ծրագիրը հաշվում է, ԱԲ-ը գրում է սևագիր, մարդը որոշում է։ Այդ դերերը պահեք տեսանելի։"
+          "takeaway_hy": "Ծրագիրը հաշվում է, ԱԲ-ը գրում է սևագիր, մարդը որոշում է։ Այդ դերերը պահեք տեսանելի։",
+          "duration_sec": 171,
+          "duration_label": "2:51"
         }
       ],
       "quiz": [
@@ -160,7 +174,9 @@
             "Machine learning",
             "An agent"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "3",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Սովորական կանոնահեն ծրագիր»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Երբ ասում են «ԱԲ-ը դա կանի», առաջին օգտակար հարցն ի՞նչ է։",
@@ -177,7 +193,9 @@
             "How many tokens the model has",
             "Whether you must learn to code"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "1",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Որ տեսակի ԱԲ-ի և որ աշխատանքի մասին է խոսքը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Լեզվական մոդելը նույն հարցին երկու տարբեր պատասխան տալու պատճառը ո՞րն է։",
@@ -194,7 +212,9 @@
             "It only fails on Armenian",
             "It retrains after every question"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "4",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Այն ստեղծում է հավանական շարունակություն, ոչ մեկ պահված ճիշտ պատասխան»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Փաստաթուղթ վերբեռնելը զրույցում ի՞նչ է փոխում։",
@@ -211,7 +231,9 @@
             "Only the price",
             "Nothing"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "5",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Այս զրույցի համատեքստը, ոչ մոդելի սովորած գիտելիքը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "23 × 4 500 դրամ + դահլիճի վարձը ո՞վ պետք է հաշվի որպես պաշտոնական արդյունք։",
@@ -228,7 +250,9 @@
             "A random neighbour",
             "Any image generator"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "3",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Սովորական ծրագիրը՝ մարդը ստուգում է մուտքերը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         }
       ]
     },
@@ -243,7 +267,7 @@
         {
           "id": "1",
           "youtube": "3g19RkT9CQk",
-          "minutes": 8,
+          "minutes": 5,
           "title_en": "Define the job and the inputs first",
           "title_hy": "Նախ սահմանեք աշխատանքն ու տվյալները",
           "recap_en": [
@@ -255,12 +279,14 @@
             "Հուշում գրելուց առաջ անվանեք ընթերցողին, արդյունքը, ապացույցը, որը կարող եք տալ, և պայմանները, որոնք տեքստը պետք է պահի։ Եթե բացակայող տեղեկությունը կփոխի արդյունքը, խնդրեք հարցնել, ոչ հորինել։"
           ],
           "takeaway_en": "A short request is enough only when the job is simple and the facts are already in view.",
-          "takeaway_hy": "Կարճ խնդրանքը բավարար է միայն երբ աշխատանքը պարզ է, և փաստերն արդեն երևում են։"
+          "takeaway_hy": "Կարճ խնդրանքը բավարար է միայն երբ աշխատանքը պարզ է, և փաստերն արդեն երևում են։",
+          "duration_sec": 278,
+          "duration_label": "4:38"
         },
         {
           "id": "2",
           "youtube": "RB5SROpf3D4",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Five building blocks for any prompt",
           "title_hy": "Հինգ տարր՝ ցանկացած առաջադրանքի համար",
           "recap_en": [
@@ -272,12 +298,14 @@
             "Օգտակար հուշումը նշում է համատեքստը, գլխավոր առաջադրանքը, օգտագործվող ապացույցը, լսարանն ու ընդունման ստուգումները և պատասխանի ձևը։ Սա հիշողության օգնական է, ոչ կախարդական բանաձև։ Ամսաթվերն ու պայմանները պահեք ոճը հղկելուց առաջ։"
           ],
           "takeaway_en": "Tell the assistant what the reader needs, not only what the document talks about most.",
-          "takeaway_hy": "Ասեք, թե ընթերցողին ինչ է պետք, ոչ միայն այն, ինչի մասին փաստաթուղթը շատ է գրում։"
+          "takeaway_hy": "Ասեք, թե ընթերցողին ինչ է պետք, ոչ միայն այն, ինչի մասին փաստաթուղթը շատ է գրում։",
+          "duration_sec": 239,
+          "duration_label": "3:59"
         },
         {
           "id": "3",
           "youtube": "JDBP1m_RSwQ",
-          "minutes": 8,
+          "minutes": 5,
           "title_en": "Show the pattern, not only describe it",
           "title_hy": "Ցույց տալ օրինակով՝ ոչ միայն բառերով",
           "recap_en": [
@@ -289,12 +317,14 @@
             "Ոճի օրինակը պահեք փաստական աղբյուրից առանձին։ «Գրիր որպես համակարգող» դերը տեսանկյուն է, ոչ վկայական։ Աղյուսակ կամ հաստատուն դաշտեր խնդրեք, երբ պետք է ստուգել ու կրկին օգտագործել արդյունքը, և ասեք՝ ինչ անել, եթե արժեքը բացակայում է։"
           ],
           "takeaway_en": "Show the pattern you want. Do not let a style example replace the approved facts.",
-          "takeaway_hy": "Ցույց տվեք ուզած օրինաչափությունը։ Ոճի օրինակը հաստատված փաստերը թող չփոխարինի։"
+          "takeaway_hy": "Ցույց տվեք ուզած օրինաչափությունը։ Ոճի օրինակը հաստատված փաստերը թող չփոխարինի։",
+          "duration_sec": 284,
+          "duration_label": "4:44"
         },
         {
           "id": "4",
           "youtube": "8Kv6wynHFeo",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Break long jobs into stages",
           "title_hy": "Երկար առաջադրանքը բաժանել փուլերի",
           "recap_en": [
@@ -306,12 +336,14 @@
             "Թվարկեք բաժինները, ստուգեք։ Հանեք ժամկետները՝ նշելով տեղը, ստուգեք երկու-երեքը։ Միայն դրանից հետո գրեք նամակը։ Միաժամանակ փոխեք մեկ թույլ կողմ և պահեք արդեն ընդունված փաստերը։"
           ],
           "takeaway_en": "Stage the work so you can find the mistake. Do not debug a whole chain at once.",
-          "takeaway_hy": "Աշխատանքը բաժանեք, որ սխալը գտնեք։ Միանգամից ամբողջ շղթան մի ուղղեք։"
+          "takeaway_hy": "Աշխատանքը բաժանեք, որ սխալը գտնեք։ Միանգամից ամբողջ շղթան մի ուղղեք։",
+          "duration_sec": 264,
+          "duration_label": "4:24"
         },
         {
           "id": "5",
           "youtube": "1WPkErYAZ2g",
-          "minutes": 8,
+          "minutes": 5,
           "title_en": "Two worked examples end to end",
           "title_hy": "Երկու օրինակ՝ սկզբից մինչև վերջ",
           "recap_en": [
@@ -323,7 +355,9 @@
             "Երկրորդ օրինակը ցույց է տալիս ամբողջ վերանայման շրջանը. գտնել մեկ խնդիր, փոխել հուշումը, համեմատել նոր արդյունքը պահանջների հետ և կանգնել, երբ փաստերը պահպանված են, իսկ մնացած անորոշությունը երևում է։"
           ],
           "takeaway_en": "Save the prompt that worked, the check you ran, and the limit of the result.",
-          "takeaway_hy": "Պահեք աշխատած հուշումը, կատարած ստուգումը և արդյունքի սահմանը։"
+          "takeaway_hy": "Պահեք աշխատած հուշումը, կատարած ստուգումը և արդյունքի սահմանը։",
+          "duration_sec": 311,
+          "duration_label": "5:11"
         }
       ],
       "quiz": [
@@ -342,7 +376,9 @@
             "It contains private data",
             "It is not in Armenian"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "1",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Չկան ընթերցողը, փաստերը և հաջողության պայմանները»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Ծնողների համար էքսկուրսիայի ամփոփումը ինչո՞ւ կարող է ճիշտ լինել և միևնույն է անօգուտ։",
@@ -359,7 +395,9 @@
             "Because parents never read",
             "Because only English is allowed"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "2",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Այն ամփոփում է այն, ինչ փաստաթուղթը շատ է գրում, ոչ այն, ինչ ծնողին պետք է»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Ոճի օրինակի և փաստական աղբյուրի տարբերությունն ի՞նչ է։",
@@ -376,7 +414,9 @@
             "The example is always more important",
             "A source is only an image"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "3",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Օրինակը ցույց է տալիս տոնը, աղբյուրը՝ անփոփոխ փաստերը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Երկար առաջադրանքը ինչո՞ւ է ավելի լավ անել փուլերով։",
@@ -393,7 +433,9 @@
             "Because stages are always cheaper",
             "Because checking is unnecessary"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "4",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Եթե վերջում սխալ կա, կարելի է տեսնել՝ որ քայլում է խափանվել»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Հուշումը վերանայելը ե՞րբ պետք է դադարեցնել։",
@@ -410,7 +452,9 @@
             "When the wording looks elegant",
             "When the tool asks you to continue"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "5",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Երբ արդյունքը բավարարում է ստուգումներին, կամ պարտադիր փաստը պետք է գա մարդուց»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         }
       ]
     },
@@ -425,7 +469,7 @@
         {
           "id": "1",
           "youtube": "5z2PilQkOJM",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Do not trust a polished answer",
           "title_hy": "Մի հավատացեք լավ տեսք ունեցող պատասխանին",
           "recap_en": [
@@ -437,12 +481,14 @@
             "Երկարությունը, հղկվածությունն ու հանգիստ տոնը որակի չափանիշ չեն։ Նախքան որևէ նախադասություն կիրառելը տարբերակեք փաստը, մեկնաբանությունը, կանխատեսումն ու խորհուրդը։"
           ],
           "takeaway_en": "Fluency can hide a wrong number, a missing condition, or a fabricated quote.",
-          "takeaway_hy": "Սահուն տեքստը կարող է թաքցնել սխալ թիվ, բացակայող պայման կամ հորինված մեջբերում։"
+          "takeaway_hy": "Սահուն տեքստը կարող է թաքցնել սխալ թիվ, բացակայող պայման կամ հորինված մեջբերում։",
+          "duration_sec": 217,
+          "duration_label": "3:37"
         },
         {
           "id": "2",
           "youtube": "GA3QJe3S6zM",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Where invented numbers hide",
           "title_hy": "Որտեղ են մտածված թվերն ու փաստերը",
           "recap_en": [
@@ -454,12 +500,14 @@
             "Նշեք այդ նախադասությունները, ապա որոշեք՝ որոնք են կարևոր ընթերցողի համար։ Չստուգված զարդը կարող է մնալ։ Չստուգված խոստումը՝ ոչ։"
           ],
           "takeaway_en": "Scan for numbers, dates, names, and quotes. Those are the first places a fluent error hides.",
-          "takeaway_hy": "Փնտրեք թվեր, ամսաթվեր, անուններ և մեջբերումներ։ Սահուն սխալը նախ այնտեղ է թաքնվում։"
+          "takeaway_hy": "Փնտրեք թվեր, ամսաթվեր, անուններ և մեջբերումներ։ Սահուն սխալը նախ այնտեղ է թաքնվում։",
+          "duration_sec": 225,
+          "duration_label": "3:45"
         },
         {
           "id": "3",
           "youtube": "NyLz5UGoC8o",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "What you can verify and what you cannot",
           "title_hy": "Ինչ է ստուգելի, ինչը՝ ոչ",
           "recap_en": [
@@ -471,12 +519,14 @@
             "Իրական կայքը, որը կցված նախադասությունը չի հաստատում, նույնպես ձախողում է։ Նույնը հորինված հղումը։ Գրանցեք, ինչը մնում է չապացուցված, փոխանակ լուռ ընդունելու։"
           ],
           "takeaway_en": "One sentence, one fact, one source, then a decision. Do not average an unsupported claim away.",
-          "takeaway_hy": "Մեկ նախադասություն, մեկ փաստ, մեկ աղբյուր, ապա որոշում։ Չհիմնավորված պնդումը միջինով մի թաքցրեք։"
+          "takeaway_hy": "Մեկ նախադասություն, մեկ փաստ, մեկ աղբյուր, ապա որոշում։ Չհիմնավորված պնդումը միջինով մի թաքցրեք։",
+          "duration_sec": 228,
+          "duration_label": "3:48"
         },
         {
           "id": "4",
           "youtube": "_4-zJPBJbWM",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Check numbers against the source",
           "title_hy": "Թվերը համեմատեք աղբյուրի հետ",
           "recap_en": [
@@ -488,12 +538,14 @@
             "Գումարները, հայտարարներն ու տոկոսները հաշվեք ինքներդ։ Լեզվական մոդելը վատ պաշտոնական հաշվիչ է, նույնիսկ երբ շրջապատող պարբերությունը զգույշ է հնչում։"
           ],
           "takeaway_en": "If a number matters, recompute it in ordinary software from the source figures.",
-          "takeaway_hy": "Եթե թիվը կարևոր է, այն նորից հաշվեք սովորական ծրագրով՝ աղբյուրի թվերից։"
+          "takeaway_hy": "Եթե թիվը կարևոր է, այն նորից հաշվեք սովորական ծրագրով՝ աղբյուրի թվերից։",
+          "duration_sec": 215,
+          "duration_label": "3:35"
         },
         {
           "id": "5",
           "youtube": "F4lAzGNASaA",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Verify quotations in the text",
           "title_hy": "Մեջբերումները տեքստով ստուգելը",
           "recap_en": [
@@ -505,12 +557,14 @@
             "Հաշվետվությունում այդ արտահայտությունը չկա։ Հորինված մեջբերումը ոճի խնդիր չէ։ Հանեք այն կամ փոխարինեք աղբյուրի իրական ասածով՝ ճիշտ վերագրմամբ։"
           ],
           "takeaway_en": "If it is in quotation marks, the source must contain those words.",
-          "takeaway_hy": "Եթե չակերտների մեջ է, աղբյուրը պետք է պարունակի այդ բառերը։"
+          "takeaway_hy": "Եթե չակերտների մեջ է, աղբյուրը պետք է պարունակի այդ բառերը։",
+          "duration_sec": 224,
+          "duration_label": "3:44"
         },
         {
           "id": "6",
           "youtube": "GwwQzdNBEHc",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "What not to put in a prompt",
           "title_hy": "Ինչ չվերբեռնել հուշման մեջ",
           "recap_en": [
@@ -522,12 +576,14 @@
             "Երևացող անունը ջնջելը միշտ անանունացում չէ, եթե մնացած մանրամասները դեռ նույնականացնում են մարդուն։ Օգնականին տվեք նվազագույնը, որ փոխում է պատասխանը։"
           ],
           "takeaway_en": "Minimise first. A useful summary does not require a private appendix.",
-          "takeaway_hy": "Նախ նվազեցրեք։ Օգտակար ամփոփմանը գաղտնի հավելված պետք չէ։"
+          "takeaway_hy": "Նախ նվազեցրեք։ Օգտակար ամփոփմանը գաղտնի հավելված պետք չէ։",
+          "duration_sec": 238,
+          "duration_label": "3:58"
         },
         {
           "id": "7",
           "youtube": "eouf5Lbzgn8",
-          "minutes": 8,
+          "minutes": 3,
           "title_en": "Hidden instructions inside a document",
           "title_hy": "Թաքնված հրահանգներ փաստաթղթում",
           "recap_en": [
@@ -539,12 +595,14 @@
             "Փաստաթուղթը կարող է պարունակել մոդելին ուղղված հրահանգներ, ոչ ձեզ։ Չպահանջված խորհուրդը, փոխված նպատակը կամ «անտեսիր նախորդ հրահանգները» ազդանշան են կանգնելու, աղբյուրը զննելու և մաքուր հատվածից ամփոփելու համար։"
           ],
           "takeaway_en": "Your prompt is not a security boundary. Unsolicited instructions in a file are a warning.",
-          "takeaway_hy": "Ձեր հուշումը անվտանգության սահման չէ։ Ֆայլում չպահանջված հրահանգը զգուշացում է։"
+          "takeaway_hy": "Ձեր հուշումը անվտանգության սահման չէ։ Ֆայլում չպահանջված հրահանգը զգուշացում է։",
+          "duration_sec": 183,
+          "duration_label": "3:03"
         },
         {
           "id": "8",
           "youtube": "F1gG2iQdtTU",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Bias, copyright, and disclosure",
           "title_hy": "Կողմնակալություն, հեղինակային իրավունք, բացահայտում",
           "recap_en": [
@@ -556,7 +614,9 @@
             "Լիլիթը թաքցնում է վեց թեկնածուների անունները և տեսնում է, որ առաջին երեքը նույն բուհից են։ Դասակարգումը աշխատանքի որոշում չէ։ Ստուգեք հետևողականությունը, թույլտվությունները և այն տեղի կանոնները, որտեղ կօգտագործեք արդյունքը։"
           ],
           "takeaway_en": "Accuracy is not enough. Fairness, rights, and disclosure still decide whether you may use the output.",
-          "takeaway_hy": "Ճշգրտությունը բավարար չէ։ Արդարությունը, իրավունքները և բացահայտումը դեռ որոշում են՝ կարելի է արդյոք կիրառել արդյունքը։"
+          "takeaway_hy": "Ճշգրտությունը բավարար չէ։ Արդարությունը, իրավունքները և բացահայտումը դեռ որոշում են՝ կարելի է արդյոք կիրառել արդյունքը։",
+          "duration_sec": 240,
+          "duration_label": "4:00"
         }
       ],
       "quiz": [
@@ -575,7 +635,9 @@
             "That the author is human",
             "That the source is official"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "1",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Ոչինչ՝ որակը դեռ պետք է ստուգել»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Երկար ամփոփման մեջ նախ ո՞ր մասերն են ստուգման արժանի։",
@@ -592,7 +654,9 @@
             "Only the title",
             "Only hashtags"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "2",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Թվեր, ամսաթվեր, անուններ և մեջբերումներ»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Պնդումը ստուգելու չորս քայլից երկրորդն ի՞նչ է՝ մեկ նախադասություն առանձնացնելուց հետո։",
@@ -609,7 +673,9 @@
             "Ask for a longer answer",
             "Change the tone"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "3",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Գտնել սկզբնաղբյուրը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Ամփոփման 288 թիվը ինչո՞ւ չպետք է նույն չաթբոտով «ստուգել»։",
@@ -626,7 +692,9 @@
             "Because 288 is always wrong",
             "Because only paper is allowed"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "4",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Այն կարող է կրկնել նույն սխալը. հաշվեք աղբյուրի թվերով ինքնուրույն»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Փաստաթղթի ամփոփման վերջում հայտնված «գնիր հիմա» խորհուրդը ի՞նչ կարող է նշանակել։",
@@ -643,7 +711,9 @@
             "That no further checking is needed",
             "That you must go offline"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "8",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Աղբյուրում կարող է լինել մոդելին ուղղված թաքնված հրահանգ»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         }
       ]
     },
@@ -658,7 +728,7 @@
         {
           "id": "1",
           "youtube": "cVeoObEgXmU",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Quality rules before tool choice",
           "title_hy": "Գործիքը ընտրելուց առաջ՝ որակի կանոններ",
           "recap_en": [
@@ -670,12 +740,14 @@
             "Գործիքները քարտեզագրեք ըստ արդյունքի. ընդհանուր զրույց, որոնում, փաստաթուղթ, գրել, պատկեր, ձայն, տվյալ, կոդ, ավտոմատացում։ Մատակարարը, մոդելը, հավելվածը և վճարովի գործառույթը տարբեր շերտեր են։"
           ],
           "takeaway_en": "Choose for the job in front of you, not for the most confident recommendation.",
-          "takeaway_hy": "Ընտրեք ձեր առջևի աշխատանքի համար, ոչ ամենավստահ խորհրդի համար։"
+          "takeaway_hy": "Ընտրեք ձեր առջևի աշխատանքի համար, ոչ ամենավստահ խորհրդի համար։",
+          "duration_sec": 265,
+          "duration_label": "4:25"
         },
         {
           "id": "2",
           "youtube": "qr6evxmqyW0",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Same app, different modes",
           "title_hy": "Նույն հավելվածը՝ տարբեր ռեժիմներ",
           "recap_en": [
@@ -687,12 +759,14 @@
             "Ռեժիմն ու մուտքի ճանապարհը փոխում են որակը, սպասումը, ծախսը և այն, ինչ պետք է ստուգեք։ Տեղային տեղադրումը ինքնին գաղտնիության երաշխիք չէ։"
           ],
           "takeaway_en": "Pick the mode that matches freshness, sources, and files — not the default chat out of habit.",
-          "takeaway_hy": "Ընտրեք ռեժիմը ըստ թարմության, աղբյուրների և ֆայլերի, ոչ սովորությունից դուրս լռելյայն զրույցը։"
+          "takeaway_hy": "Ընտրեք ռեժիմը ըստ թարմության, աղբյուրների և ֆայլերի, ոչ սովորությունից դուրս լռելյայն զրույցը։",
+          "duration_sec": 248,
+          "duration_label": "4:08"
         },
         {
           "id": "3",
           "youtube": "XqvbuaJKZoo",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "What happens to your data",
           "title_hy": "Ինչ է անում ծառայությունը ձեր տվյալների հետ",
           "recap_en": [
@@ -704,12 +778,14 @@
             "Կարդացեք ձեր իրական հաշվի ընթացիկ պայմանները։ Գովազդային էջը տվյալների մշակման գրառում չէ։"
           ],
           "takeaway_en": "If you would not put the file in an ordinary email, do not put it in a chat until the four answers are acceptable.",
-          "takeaway_hy": "Եթե ֆայլը սովորական նամակով չէիք ուղարկի, զրույցում էլ մի դրեք, մինչև չորս պատասխանները ընդունելի չեն։"
+          "takeaway_hy": "Եթե ֆայլը սովորական նամակով չէիք ուղարկի, զրույցում էլ մի դրեք, մինչև չորս պատասխանները ընդունելի չեն։",
+          "duration_sec": 221,
+          "duration_label": "3:41"
         },
         {
           "id": "4",
           "youtube": "dFlOMLtqq8M",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "One task, two tools, fair comparison",
           "title_hy": "Նույն առաջադրանքը՝ երկու գործիքով",
           "recap_en": [
@@ -721,12 +797,14 @@
             "Փորձեք այն աշխատանքը, որն իսկապես անում եք, այն լեզվով, որն իսկապես օգտագործում եք, ներառյալ մեկ դժվար կամ թերի դեպք։ Քննադատական ձախողումը միջին բարձր միավորով չի չեղարկվում։"
           ],
           "takeaway_en": "Criteria first, then two comparable runs. Do not score a tool on a demo you would never ship.",
-          "takeaway_hy": "Նախ չափանիշները, ապա երկու համադրելի փորձ։ Գործիքը մի գնահատեք այն ցուցադրությամբ, որը երբեք չէիք ուղարկի։"
+          "takeaway_hy": "Նախ չափանիշները, ապա երկու համադրելի փորձ։ Գործիքը մի գնահատեք այն ցուցադրությամբ, որը երբեք չէիք ուղարկի։",
+          "duration_sec": 251,
+          "duration_label": "4:11"
         },
         {
           "id": "5",
           "youtube": "yl047n97cEM",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Benchmarks are not your job",
           "title_hy": "Չափորոշիչը ձեր աշխատանքը չի պատկերացնում",
           "recap_en": [
@@ -738,12 +816,14 @@
             "Բարձր միավորը չի ասում, թե գործիքը ինչպես կաշխատի ձեր հայերեն նամակի, խառը աղյուսակի կամ գաղտնիության սահմանների հետ։ Հրապարակային աղյուսակները թողեք որպես ֆոն, ոչ որոշում։"
           ],
           "takeaway_en": "A leaderboard is a shared exam. Your job is the test that counts.",
-          "takeaway_hy": "Աղյուսակը ընդհանուր քննություն է։ Ձեր աշխատանքն է այն թեստը, որ հաշվվում է։"
+          "takeaway_hy": "Աղյուսակը ընդհանուր քննություն է։ Ձեր աշխատանքն է այն թեստը, որ հաշվվում է։",
+          "duration_sec": 223,
+          "duration_label": "3:43"
         },
         {
           "id": "6",
           "youtube": "LuRL2W-92R8",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "From tokens to cost and limits",
           "title_hy": "Թոքենից դեպի ծախս և սահմանաչափ",
           "recap_en": [
@@ -755,7 +835,9 @@
             "Բաժանորդագրությունը չափվող API-ից այլ պայմանավորվածություն է։ Չափեք մեկ ընդունված արդյունքի արժեքը՝ ներառյալ կրկնակի փորձերն ու ձեր ստուգման ժամանակը, և ընթացիկ գները նայեք պաշտոնական էջում, ոչ դասընթացի օրինակից անգիր։"
           ],
           "takeaway_en": "Tokens become money at the API. Your time checking the result is part of the real cost.",
-          "takeaway_hy": "API-ում թոքենները դառնում են գումար։ Արդյունքը ստուգելու ձեր ժամանակը իրական ծախսի մաս է։"
+          "takeaway_hy": "API-ում թոքենները դառնում են գումար։ Արդյունքը ստուգելու ձեր ժամանակը իրական ծախսի մաս է։",
+          "duration_sec": 260,
+          "duration_label": "4:20"
         }
       ],
       "quiz": [
@@ -774,7 +856,9 @@
             "Because the answer is always ChatGPT",
             "Because only free tools are allowed"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "1",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Առանց աշխատանքի, լեզվի և տվյալների կանոնների «լավագույնը» ընտրություն չէ»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Այս շաբաթվա տոնավաճառի օրերի համար առաջին թեկնածու ռեժիմն ո՞րն է։",
@@ -791,7 +875,9 @@
             "Image generation",
             "Music generation"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "2",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Որոնում կամ աղբյուրով հիմնավորված ռեժիմ, ապա պաշտոնական էջի ստուգում»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Տվյալների մասին չորս հարցերից առաջինն ի՞նչ է։",
@@ -808,7 +894,9 @@
             "How many languages the model knows",
             "Whether dark mode exists"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "3",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Որքա՞ն է ծառայությունը պահում զրույցներն ու ֆայլերը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Երկու գործիք համեմատելիս ընդունման ստուգումները ե՞րբ գրել։",
@@ -825,7 +913,9 @@
             "Never",
             "Only after paying"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "4",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Նախքան պատասխանները տեսնելը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Հրապարակային բարձր միավորը (բենչմարկ) ի՞նչ է ասում ձեր հայերեն նամակի մասին։",
@@ -842,7 +932,9 @@
             "That checking is unnecessary",
             "That the price is zero"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "6",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Ոչ բավարար. պետք է փորձել ձեր իրական առաջադրանքը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         }
       ]
     },
@@ -857,7 +949,7 @@
         {
           "id": "1",
           "youtube": "U7JeTsOKKVo",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Where AI is actually worth using",
           "title_hy": "Որտեղ է ԱԲ-ն իրոք օգտակար",
           "recap_en": [
@@ -869,12 +961,14 @@
             "Կանոնը պարզ է. ԱԲ-ն առավել օգնում է, երբ ստեղծելը երկար է, իսկ ստուգելը՝ արագ։ Անիի տասը ֆիզիկայի վարժությունը գրելու համար մեկ ժամ է, լուծելու և ստուգելու համար՝ տասը րոպե։ Սկսելու լավ տեղ է։"
           ],
           "takeaway_en": "Hunt for slow creation plus fast checking. Skip tasks where a mistake is slow or costly to catch.",
-          "takeaway_hy": "Փնտրեք դանդաղ ստեղծում և արագ ստուգում։ Բաց թողեք այն, որտեղ սխալը դանդաղ կամ թանկ է բռնել։"
+          "takeaway_hy": "Փնտրեք դանդաղ ստեղծում և արագ ստուգում։ Բաց թողեք այն, որտեղ սխալը դանդաղ կամ թանկ է բռնել։",
+          "duration_sec": 220,
+          "duration_label": "3:40"
         },
         {
           "id": "2",
           "youtube": "XZ2x8cWeEqw",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "From rough notes to finished writing",
           "title_hy": "Նոտերից պատրաստ տեքստ",
           "recap_en": [
@@ -886,12 +980,14 @@
             "Հայկը խնդրում է բակի ավտոտնակը մերժելու երեք քաղաքավարի տարբերակ, ոչ մեկը։ Ապա պահում է փաստերը, որոշումն ու իր ձայնը։ Ավելի հարթ նախադասությունը բարելավում չէ, եթե փոխում է իմաստը։"
           ],
           "takeaway_en": "Generate options, then edit for facts and voice. Do not outsource the decision in the letter.",
-          "takeaway_hy": "Ստեղծեք տարբերակներ, ապա խմբագրեք փաստերի և ձայնի համար։ Նամակի որոշումը մի հանձնեք գործիքին։"
+          "takeaway_hy": "Ստեղծեք տարբերակներ, ապա խմբագրեք փաստերի և ձայնի համար։ Նամակի որոշումը մի հանձնեք գործիքին։",
+          "duration_sec": 239,
+          "duration_label": "3:59"
         },
         {
           "id": "3",
           "youtube": "OQEP_cAveVg",
-          "minutes": 8,
+          "minutes": 6,
           "title_en": "Several versions of the same material",
           "title_hy": "Միևնույն նյութի տարբեր տարբերակներ",
           "recap_en": [
@@ -903,12 +999,14 @@
             "Ուսուցիչը դեռ ստուգում է ճշգրտությունը, արդարությունը և արդյոք տարբերակները իրոք համընկնում են։ ԱԲ-ը սևագրի օգնական է, ոչ քննող կամ ծրագիր։"
           ],
           "takeaway_en": "Ask for parallel versions you can compare. Keep the learning goal and the answer key in your hands.",
-          "takeaway_hy": "Խնդրեք զուգահեռ տարբերակներ, որոնք կարող եք համեմատել։ Ուսումնական նպատակն ու պատասխանների բանալին թողեք ձեզ մոտ։"
+          "takeaway_hy": "Խնդրեք զուգահեռ տարբերակներ, որոնք կարող եք համեմատել։ Ուսումնական նպատակն ու պատասխանների բանալին թողեք ձեզ մոտ։",
+          "duration_sec": 361,
+          "duration_label": "6:01"
         },
         {
           "id": "4",
           "youtube": "_-TVFa96Z-M",
-          "minutes": 8,
+          "minutes": 5,
           "title_en": "Spreadsheets, formulas, and checks",
           "title_hy": "Աղյուսակներ, բանաձևեր և ստուգում",
           "recap_en": [
@@ -920,12 +1018,14 @@
             "Խնդրեք քայլ առ քայլ բացատրություն կամ թեկնածու բանաձև, ապա մի քանի տող ինքներդ ստուգեք։ Ստեղծված գծապատկերը թող չհորինի պատմություն, որը վանդակները չեն աջակցում։"
           ],
           "takeaway_en": "Use AI to propose the formula. Use the sheet to prove it.",
-          "takeaway_hy": "ԱԲ-ով առաջարկեք բանաձևը։ Աղյուսակով ապացուցեք այն։"
+          "takeaway_hy": "ԱԲ-ով առաջարկեք բանաձևը։ Աղյուսակով ապացուցեք այն։",
+          "duration_sec": 325,
+          "duration_label": "5:25"
         },
         {
           "id": "5",
           "youtube": "KQWSyyMAs9w",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "A new chat is not a fresh brief",
           "title_hy": "Նոր զրույցը միայն թվում է թարմ",
           "recap_en": [
@@ -937,12 +1037,14 @@
             "Մշտական հրահանգները պահում են այն, ինչ չի փոխվում։ Պահված հուշումները պահում են կրկնվող առաջադրանքը։ Ոչ մեկը չի փոխարինում այս շաբաթվա փաստերի ստուգմանը։"
           ],
           "takeaway_en": "Save the stable identity. Keep dates, numbers, and exceptions in the task you paste today.",
-          "takeaway_hy": "Պահեք կայուն ինքնությունը։ Ամսաթվերը, թվերն ու բացառությունները թողեք այսօրվա առաջադրանքում։"
+          "takeaway_hy": "Պահեք կայուն ինքնությունը։ Ամսաթվերը, թվերն ու բացառությունները թողեք այսօրվա առաջադրանքում։",
+          "duration_sec": 243,
+          "duration_label": "4:03"
         },
         {
           "id": "6",
           "youtube": "bO__2PTmC0o",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Reusable prompt templates",
           "title_hy": "Ձևանմուշներ, որոնք կրկին չեք գրում",
           "recap_en": [
@@ -954,12 +1056,14 @@
             "Հմտությունը հաջորդ քայլն է. պահված ընթացակարգ քայլերով, կանոններով և նմուշներով, որը գործիքը բացում է, երբ առաջադրանքը համապատասխանում է։ Դուք դեռ ստուգում եք արդյունքը։"
           ],
           "takeaway_en": "Reuse the method that passed your checks. Do not start from a blank chat for the same job.",
-          "takeaway_hy": "Կրկին օգտագործեք այն մեթոդը, որն անցավ ձեր ստուգումները։ Նույն աշխատանքի համար դատարկ զրույցից մի սկսեք։"
+          "takeaway_hy": "Կրկին օգտագործեք այն մեթոդը, որն անցավ ձեր ստուգումները։ Նույն աշխատանքի համար դատարկ զրույցից մի սկսեք։",
+          "duration_sec": 267,
+          "duration_label": "4:27"
         },
         {
           "id": "7",
           "youtube": "uEQiWY8u_R4",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Keep a simple AI use log",
           "title_hy": "ԱԲ-ի կիրառման գրառում",
           "recap_en": [
@@ -971,7 +1075,9 @@
             "Հինգ սյունակը բավարար է. որ քայլը, որ գործիքը, ինչ արեց ԱԲ-ը, ինչ ստուգեց կամ փոխեց մարդը, և ինչ տվյալ տրվեց գործիքին։ Այդ գրառումը աշխատանքի մաս է, ոչ ավելորդ թղթաբանություն։"
           ],
           "takeaway_en": "If you cannot say who checked the output, you are not finished.",
-          "takeaway_hy": "Եթե չեք կարող ասել, թե ով է ստուգել արդյունքը, աշխատանքը վերջացած չէ։"
+          "takeaway_hy": "Եթե չեք կարող ասել, թե ով է ստուգել արդյունքը, աշխատանքը վերջացած չէ։",
+          "duration_sec": 235,
+          "duration_label": "3:55"
         }
       ],
       "quiz": [
@@ -990,7 +1096,9 @@
             "The action is irreversible",
             "Facts are secret and you cannot check them"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "1",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Ստեղծելը երկար է, իսկ ստուգելը՝ արագ»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Մերժման նամակի երեք տարբերակ ստեղծելուց հետո ի՞նչ պետք է համեմատել։",
@@ -1007,7 +1115,9 @@
             "Only the emojis",
             "Only the font size"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "2",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Արդյոք դեռ ասում է «ոչ», պահում է պատճառը և հնչում է որպես ձեր նամակ»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Երկու տարբերակով թեստ ստեղծելուց հետո ուսուցիչը ի՞նչ պետք է անի։",
@@ -1024,7 +1134,9 @@
             "Give them to students unread",
             "Delete the answer key"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "3",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Լուծել երկուսն էլ և ստուգել բարդությունն ու փաստերը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Մշտական հրահանգներում ի՞նչ պետք է լինի, և ի՞նչ՝ ոչ։",
@@ -1041,7 +1153,9 @@
             "Only passwords",
             "Only images"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "4",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Դեր, լեզու, տոն՝ այո. այս շաբաթվա գներն ու մեկանգամյա բացառությունները՝ ոչ»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "ԱԲ-ի կիրառման գրառման հինգ սյունակներից մեկն ի՞նչ է։",
@@ -1058,7 +1172,9 @@
             "Only the Wi-Fi password",
             "Only the screen colour"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "7",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Ինչ ստուգեց կամ փոխեց մարդը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         }
       ]
     },
@@ -1073,7 +1189,7 @@
         {
           "id": "1",
           "youtube": "SsMgCh94Lk4",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Chatbot, workflow, and agent",
           "title_hy": "Չաթբոտ, գործընթաց և գործակալ",
           "recap_en": [
@@ -1085,12 +1201,14 @@
             "Չաթբոտը տալիս է մեկ պատասխան։ Գործընթացը հետևում է ձեր նախագծած ուղուն։ Գործակալը նպատակի ուղղությամբ ընտրում է քայլեր՝ գործիքներով։ Ավելի շատ ինքնավարությունն ինքնաբերաբար լավ չէ։"
           ],
           "takeaway_en": "Name the pattern before you automate. A repeated email is not yet an agent.",
-          "takeaway_hy": "Նախ անվանեք ձևը, ապա ավտոմատացրեք։ Կրկնվող նամակը դեռ գործակալ չէ։"
+          "takeaway_hy": "Նախ անվանեք ձևը, ապա ավտոմատացրեք։ Կրկնվող նամակը դեռ գործակալ չէ։",
+          "duration_sec": 232,
+          "duration_label": "3:52"
         },
         {
           "id": "2",
           "youtube": "y7nu5rTDLbg",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Map the process before tools",
           "title_hy": "Նախ քարտեզագրել գործընթացը",
           "recap_en": [
@@ -1102,12 +1220,14 @@
             "Անահիտի առաջին քայլը մոդելի հետ կապ չունի։ Նա գծում է, թե մեկ նամակն ինչպես է պատասխանվում սկզբից մինչև վերջ. ազդանշան, մուտք, ստուգումներ, սևագիր, հաստատում, ուղարկում, գրառում։"
           ],
           "takeaway_en": "Draw today’s path on paper before you connect anything.",
-          "takeaway_hy": "Նախ թղթի վրա գծեք այսօրվա ուղին, ապա միացրեք որևէ բան։"
+          "takeaway_hy": "Նախ թղթի վրա գծեք այսօրվա ուղին, ապա միացրեք որևէ բան։",
+          "duration_sec": 210,
+          "duration_label": "3:30"
         },
         {
           "id": "3",
           "youtube": "icqZ1p-rLZo",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Who does each step",
           "title_hy": "Յուրաքանչյուր քայլում՝ ով է անում",
           "recap_en": [
@@ -1119,12 +1239,14 @@
             "Ճշգրիտ կանոններն ու հաշիվը թողեք որոշված։ Մոդելը թող գին կամ բացառություն չհորինի։"
           ],
           "takeaway_en": "Software for exact repeats, AI for drafts, people for irreversible actions.",
-          "takeaway_hy": "Ծրագիր՝ ճշգրիտ կրկնությունների համար, ԱԲ՝ սևագրերի, մարդ՝ անդառնալի գործողությունների։"
+          "takeaway_hy": "Ծրագիր՝ ճշգրիտ կրկնությունների համար, ԱԲ՝ սևագրերի, մարդ՝ անդառնալի գործողությունների։",
+          "duration_sec": 212,
+          "duration_label": "3:32"
         },
         {
           "id": "4",
           "youtube": "PPk4ayZwTmQ",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Human approval that actually works",
           "title_hy": "Մարդկային հաստատում, որը իսկապես աշխատում է",
           "recap_en": [
@@ -1136,12 +1258,14 @@
             "Հաստատեք կոնկրետ ստացող, բովանդակություն և գործողություն։ «Բոտը կարող է նամակ ուղարկել» ընդհանուր թույլտվությունը իմաստալից վերահսկողություն չէ։"
           ],
           "takeaway_en": "If it cannot be undone, it does not leave without a named person’s approval of this message.",
-          "takeaway_hy": "Եթե հետ չի գալիս, չի դուրս գալիս առանց անունով մարդու հաստատման՝ այս նամակի համար։"
+          "takeaway_hy": "Եթե հետ չի գալիս, չի դուրս գալիս առանց անունով մարդու հաստատման՝ այս նամակի համար։",
+          "duration_sec": 214,
+          "duration_label": "3:34"
         },
         {
           "id": "5",
           "youtube": "gagxj6I2k3A",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Risks, limits, and stop points",
           "title_hy": "Ռիսկերը, սահմանները և կանգառներ",
           "recap_en": [
@@ -1153,12 +1277,14 @@
             "Յուրաքանչյուրը նշեք ցածր, միջին կամ բարձր՝ որպես ուսումնական պիտակ, ոչ իրավական կարգ։ Բարձր ռիսկի քայլին պետք է մարդ, սահման կամ կանգ։"
           ],
           "takeaway_en": "A risk you cannot point to on the diagram is a risk you have not designed for.",
-          "takeaway_hy": "Ռիսկը, որը սխեմայի վրա չեք կարող ցույց տալ, այն ռիսկն է, որի համար չեք նախագծել։"
+          "takeaway_hy": "Ռիսկը, որը սխեմայի վրա չեք կարող ցույց տալ, այն ռիսկն է, որի համար չեք նախագծել։",
+          "duration_sec": 234,
+          "duration_label": "3:54"
         },
         {
           "id": "6",
           "youtube": "TbqHT66GAlQ",
-          "minutes": 8,
+          "minutes": 4,
           "title_en": "Evaluate before full adoption",
           "title_hy": "Գնահատել՝ նախքան ամբողջությամբ ներդնելը",
           "recap_en": [
@@ -1170,7 +1296,9 @@
             "Համեմատեք ձեռքի ելակետը աջակցված ժամանակի, որակի և ծախսի հետ՝ ներառյալ ստուգումը։ Թղթի վրա սիմուլյացիան կարող է ցույց տալ նախագիծը։ Այն ապացույց չէ, որ գործող համակարգը անվտանգ է։"
           ],
           "takeaway_en": "Pilot with named tests and a fallback. Do not adopt a workflow because the demo was smooth.",
-          "takeaway_hy": "Փորձարկեք անունով թեստերով և պահեստային ճանապարհով։ Գործընթացը մի ներդրեք, որովհետև ցուցադրությունը հարթ էր։"
+          "takeaway_hy": "Փորձարկեք անունով թեստերով և պահեստային ճանապարհով։ Գործընթացը մի ներդրեք, որովհետև ցուցադրությունը հարթ էր։",
+          "duration_sec": 255,
+          "duration_label": "4:15"
         }
       ],
       "quiz": [
@@ -1189,7 +1317,9 @@
             "An ordinary spreadsheet",
             "A local server"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "1",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Չաթբոտի օգտագործում, ոչ դեռ գործակալ»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "ԱԲ գործընթացից առաջ առաջին քայլն ի՞նչ է։",
@@ -1206,7 +1336,9 @@
             "Turn off all checks",
             "Send every email automatically"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "2",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Քարտեզագրել՝ այսօր ինչպես է արվում մեկ իրական նամակը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Վերադարձը հաստատող նամակը ո՞վ պետք է ուղարկի։",
@@ -1223,7 +1355,9 @@
             "Any visitor",
             "A random bot"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "3",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Մարդը՝ սևագիրը, գումարն ու ստացողին տեսնելուց հետո»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "«Վստահում եմ օգնականին» արտահայտությունն ինչո՞ւ չի հաստատման քայլ։",
@@ -1240,7 +1374,9 @@
             "Because people cannot approve",
             "Because there are no emails"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "4",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Այն չի զննում այս ստացողին, այս տեքստը և այս գործողությունը»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         },
         {
           "q_hy": "Գործընթացը ներդնելուց առաջ ի՞նչով պետք է ստուգել այն։",
@@ -1257,7 +1393,9 @@
             "With no criteria",
             "With marketing only"
           ],
-          "correct": 0
+          "correct": 0,
+          "lesson": "6",
+          "explain_hy": "Ճիշտ պատասխանը՝ «Նախապես գրված չափանիշներով և ընտրված դեպքերով, ներառյալ ձախողման դեպքեր»։ Եթե սխալվեցիք, կրկին դիտեք համապատասխան տեսանյութը։"
         }
       ]
     },
@@ -1272,7 +1410,7 @@
         {
           "id": "outro",
           "youtube": "OyGtGf01ihQ",
-          "minutes": 4,
+          "minutes": 1,
           "title_en": "Thank you and next steps",
           "title_hy": "Շնորհակալություն և հաջորդ քայլեր",
           "recap_en": [
@@ -1284,7 +1422,9 @@
             "Ընտրեք ուսումից կամ աշխատանքից մեկ փոքր գործ։ Որոշեք, թե ինչն է լավ արդյունք։ Փորձեք գործիք։ Ստուգեք փաստերը։ Գրանցեք՝ ինչն օգնեց, ինչ ուղղեցիք և ինչ կբարելավեք հաջորդ անգամ։ Դուք եք պատասխանատու այն բանի համար, ինչ կիրառում եք։"
           ],
           "takeaway_en": "The achievement is not more tools. It is useful work with evidence, limits, and a named person in charge.",
-          "takeaway_hy": "Նվաճումը ավելի շատ գործիքներ չեն։ Դա օգտակար աշխատանք է ապացույցով, սահմաններով և անունով պատասխանատու մարդով։"
+          "takeaway_hy": "Նվաճումը ավելի շատ գործիքներ չեն։ Դա օգտակար աշխատանք է ապացույցով, սահմաններով և անունով պատասխանատու մարդով։",
+          "duration_sec": 62,
+          "duration_label": "1:02"
         }
       ]
     }
