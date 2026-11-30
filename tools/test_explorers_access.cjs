@@ -35,14 +35,53 @@ const {checkAccess}=require('../landing/js/course-access.js');
     '2:2':'RB5SROpf3D4',
     '2:3':'JDBP1m_RSwQ',
     '2:4':'8Kv6wynHFeo',
-    '2:5':'1WPkErYAZ2g'
+    '2:5':'1WPkErYAZ2g',
+    '3:1':'5z2PilQkOJM',
+    '3:2':'GA3QJe3S6zM',
+    '3:3':'NyLz5UGoC8o',
+    '3:4':'_4-zJPBJbWM',
+    '3:5':'F4lAzGNASaA',
+    '3:6':'GwwQzdNBEHc',
+    '3:7':'eouf5Lbzgn8',
+    '3:8':'F1gG2iQdtTU',
+    '4:1':'cVeoObEgXmU',
+    '4:2':'qr6evxmqyW0',
+    '4:3':'XqvbuaJKZoo',
+    '4:4':'dFlOMLtqq8M',
+    '4:5':'yl047n97cEM',
+    '4:6':'LuRL2W-92R8',
+    '5:1':'U7JeTsOKKVo',
+    '5:2':'XZ2x8cWeEqw',
+    '5:3':'OQEP_cAveVg',
+    '5:4':'_-TVFa96Z-M',
+    '5:5':'KQWSyyMAs9w',
+    '5:6':'bO__2PTmC0o',
+    '5:7':'uEQiWY8u_R4',
+    '6:1':'SsMgCh94Lk4',
+    '6:2':'y7nu5rTDLbg',
+    '6:3':'icqZ1p-rLZo',
+    '6:4':'PPk4ayZwTmQ',
+    '6:5':'gagxj6I2k3A',
+    '6:6':'TbqHT66GAlQ',
+    'closing:outro':'OyGtGf01ihQ'
   };
   for (const mod of video.modules) {
     for (const lesson of mod.lessons) {
       assert.equal(lesson.youtube, youtube[`${mod.id}:${lesson.id}`] || '');
       assert.ok(lesson.title_en && lesson.title_hy);
       assert.ok(lesson.recap_en.length && lesson.recap_hy.length);
-      assert.ok(lesson.practice.q_en && lesson.practice.a_hy);
+      assert.equal(lesson.practice, undefined);
+    }
+    if (mod.group === 'course') {
+      assert.equal(mod.quiz.length, 5);
+      for (const q of mod.quiz) {
+        assert.ok(q.q_hy && q.q_en);
+        assert.equal(q.options_hy.length, 4);
+        assert.equal(q.options_en.length, 4);
+        assert.ok(Number.isInteger(q.correct) && q.correct >= 0 && q.correct < 4);
+      }
+    } else {
+      assert.equal(mod.quiz, undefined);
     }
   }
   const overview=JSON.parse(fs.readFileSync(path.join(root,'content/explorers/overview.json'),'utf8'));
@@ -77,7 +116,9 @@ const {checkAccess}=require('../landing/js/course-access.js');
   assert.doesNotMatch(node('#lesson').innerHTML,/video-stage-pending/);
   assert.match(node('#lesson').innerHTML,/Ամենօրյա ԱԲ-ը ձեր շուրջը/);
   assert.doesNotMatch(node('#lesson').innerHTML,/Everyday AI around you/);
+  assert.doesNotMatch(node('#lesson').innerHTML,/day-quiz|self-check|Ինքնաստուգում/);
   assert.match(node('#course-navigation').innerHTML,/Հասկանալ ԱԲ-ը/);
+  assert.match(node('#course-navigation').innerHTML,/Ինքնաստուգում/);
   assert.match(node('#lesson-pagination').innerHTML,/Ինչ է ԱԲ-ի հովանու տակ/);
   const nextHref=node('#lesson-pagination').innerHTML.match(/class="next"[^>]*href="([^"]+)"/)[1];
   const nextUrl=new URL(nextHref.replace(/&amp;/g,'&'),location.href);
@@ -86,6 +127,14 @@ const {checkAccess}=require('../landing/js/course-access.js');
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(node('#lesson').innerHTML,/Ինչ է ԱԲ-ի հովանու տակ/);
   assert.match(node('#lesson').innerHTML,/youtube-nocookie\.com\/embed\/tjuA31gGCYE/);
+  handlers.click({metaKey:false,ctrlKey:false,shiftKey:false,altKey:false,button:0,preventDefault(){},target:{closest:sel=>sel==='a'?{href:'http://localhost/course.html?chapter=1&lesson=check&lang=hy'}:null}});
+  await new Promise(resolve=>setImmediate(resolve));
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.match(node('#lesson').innerHTML,/day-quiz-form/);
+  assert.match(node('#lesson').innerHTML,/Օրվա ինքնաստուգում/);
+  assert.equal((node('#lesson').innerHTML.match(/quiz-field/g)||[]).length,5);
+  assert.doesNotMatch(node('#lesson').innerHTML,/youtube-nocookie/);
+  assert.match(node('#lesson-pagination').innerHTML,/Հաջորդը/);
   const overviewSrc=fs.readFileSync(path.join(root,'js/explorers-overview.js'),'utf8');
   const overviewNodes=new Map();
   const oNode=key=>{if(!overviewNodes.has(key)) overviewNodes.set(key,{innerHTML:'',textContent:'',href:'',content:''});return overviewNodes.get(key);};
