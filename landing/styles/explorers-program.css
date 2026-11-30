@@ -71,3 +71,14 @@ html[lang=hy] .lesson-kicker{text-transform:none;font-size:.875rem}
 .quiz-score{margin:16px 0 0;font-weight:700;font-size:1.05rem}
 @media(max-width:760px){.video-stage{margin-bottom:24px}.lesson-recap{font-size:1.05rem}.day-quiz{padding:22px}}
 @media print{.video-stage{display:none}}
+@media(max-width:760px){.contents-toggle{min-height:44px;padding-top:8px}.lesson-recap-fold summary{padding:8px 0}.site-footer .footer-inner a{display:inline-flex;align-items:center;min-height:44px}.quiz-option{padding:14px 12px;gap:12px}.quiz-option input{flex:none;width:20px;height:20px;margin-top:1px}.lesson-pagination a{min-height:64px}}
+.community-line{margin:0 0 24px;font:.9375rem/1.6 var(--sans);color:var(--muted)}
+.community-line a{color:var(--blue);font-weight:650;white-space:nowrap}
+.community-line[hidden]{display:none}
+.quiz-score+.community-line{margin:10px 0 0}
+.community-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin:8px 0 28px;padding:22px 24px;background:#edf3fc;border:1px solid #cfdcf0;border-radius:12px;font-family:var(--sans)}
+.community-card h2{margin:0 0 6px;font-size:1.15rem;letter-spacing:-.01em;line-height:1.35}
+.community-card p{margin:0;color:var(--muted);line-height:1.6;max-width:52ch}
+.community-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:8px;background:var(--navy);color:#fff;font-weight:650;font-size:.9375rem;text-decoration:none;white-space:nowrap}
+.community-button:hover{background:#0f2c57}
+@media(max-width:760px){.community-button{width:100%}.community-line a{display:inline-flex;align-items:center;min-height:44px}}

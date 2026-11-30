@@ -5,7 +5,7 @@
   const BOOK_CHAPTERS = new Set(['guide-1', 'guide-2', '7', '8']);
   const PROGRESS_KEY = 'eua-explorers-progress';
   const QUIZ_KEY = 'eua-explorers-quiz';
-  const CONTENT_VERSION = '20261130-nav1';
+  const CONTENT_VERSION = '20261130-slack1';
   const COURSE_LANG = 'hy';
   const CHECK_ID = 'check';
 
@@ -34,7 +34,16 @@
       nextLesson: 'Հաջորդ դասը →',
       nextCheck: 'Անցնել ինքնաստուգմանը →',
       reviewVideo: 'Կրկին դիտել տեսանյութը',
-      totalTime: 'ընդամենը'
+      totalTime: 'ընդամենը',
+      communityAsk: 'Հարց կամ կարծիք ունե՞ք։',
+      communityWrite: 'Գրեք մեզ Slack-ում ↗',
+      communityJoinTitle: 'Միացեք դասընթացի Slack համայնքին',
+      communityJoinCopy: 'Այնտեղ կարող եք հարցեր տալ, կիսվել կարծիքով և հետևել նորություններին։',
+      communityJoinButton: 'Միանալ Slack-ին ↗',
+      communityFeedbackTitle: 'Ինչպե՞ս անցավ դասընթացը',
+      communityFeedbackCopy: 'Ձեր կարծիքն օգնում է մեզ բարելավել այս և հաջորդ դասընթացները։',
+      communityFeedbackButton: 'Կիսվել կարծիքով Slack-ում ↗',
+      communityQuiz: 'Ինչպե՞ս անցավ այս բաժինը։'
     }
   };
 
@@ -276,6 +285,23 @@
     return `<div class="video-actions"><button type="button" class="mark-watched${done ? ' is-done' : ''}" id="mark-watched-btn" ${done ? 'disabled' : ''}>${esc(done ? t('watched') : t('markWatched'))}</button>${nextLink}</div>`;
   }
 
+  function communityUrl() {
+    const url = program && typeof program.community_url === 'string' ? program.community_url.trim() : '';
+    return /^https:\/\//.test(url) ? url : '';
+  }
+
+  /* Slack link: a full card on the welcome and closing lessons, one quiet line everywhere else. */
+  function communityBlock() {
+    const url = communityUrl();
+    if (!url) return '';
+    const link = label => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+    if (section.group === 'start' || section.group === 'end') {
+      const end = section.group === 'end';
+      return `<aside class="community-card"><div><h2>${esc(t(end ? 'communityFeedbackTitle' : 'communityJoinTitle'))}</h2><p>${esc(t(end ? 'communityFeedbackCopy' : 'communityJoinCopy'))}</p></div><a class="community-button" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t(end ? 'communityFeedbackButton' : 'communityJoinButton'))}</a></aside>`;
+    }
+    return `<p class="community-line">${esc(t('communityAsk'))} ${link(t('communityWrite'))}</p>`;
+  }
+
   function lessonSupport() {
     const takeaway = pick(lesson, 'takeaway_en', 'takeaway_hy');
     const paragraphs = lesson.recap_hy || lesson.recap_en || [];
@@ -304,6 +330,7 @@
         }).join('')}
         <button type="submit" class="small-button quiz-submit">${esc(t('submit'))}</button>
         <p id="quiz-score" class="quiz-score" role="status" aria-live="polite"></p>
+        ${communityUrl() ? `<p class="community-line" id="quiz-community" hidden>${esc(t('communityQuiz'))} <a href="${esc(communityUrl())}" target="_blank" rel="noopener noreferrer">${esc(t('communityWrite'))}</a></p>` : ''}
       </form>
     </section>`;
   }
@@ -336,7 +363,7 @@
     const subtitleText = pick(lesson, 'subtitle_en', 'subtitle_hy');
     const subtitle = subtitleText ? `<p class="lesson-subtitle">${esc(subtitleText)}</p>` : '';
     $('#lesson').className = 'lesson-view lesson-view--video';
-    $('#lesson').innerHTML = `<div class="lesson-head${chapterStripe}"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${kickerMeta ? `<span>${esc(kickerMeta)}</span>` : ''}</div><h1 class="lesson-title">${esc(title)}</h1>${subtitle}${deck}</div>${videoStage()}${lessonSupport()}`;
+    $('#lesson').innerHTML = `<div class="lesson-head${chapterStripe}"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${kickerMeta ? `<span>${esc(kickerMeta)}</span>` : ''}</div><h1 class="lesson-title">${esc(title)}</h1>${subtitle}${deck}</div>${videoStage()}${lessonSupport()}${communityBlock()}`;
     $('#reader-status').textContent = `${sectionTitle}: ${title}`;
   }
 
@@ -387,7 +414,7 @@
           const link = lessonId
             ? ` <a href="${esc(route(section.id, lessonId))}">${esc(t('reviewVideo'))}</a>`
             : '';
-          feedback.innerHTML = `${esc(t('review'))} ${explain ? esc(explain) : esc(`Ճիշտ պատասխանը՝ «${correctText}»`)}${link}`;
+          feedback.innerHTML = `${esc(t('review'))}։ ${explain ? esc(explain) : esc(`Ճիշտ պատասխանը՝ «${correctText}»`)}${link}`;
         }
       }
       field?.querySelectorAll('input').forEach(input => { input.disabled = true; });
@@ -485,6 +512,8 @@
     }
     const { score, total } = gradeQuiz(form);
     if (scoreEl) scoreEl.textContent = `${t('score')}: ${score} ${t('of')} ${total}`;
+    const quizCommunity = $('#quiz-community');
+    if (quizCommunity) quizCommunity.hidden = false;
     const submit = form.querySelector('.quiz-submit');
     if (submit) {
       submit.textContent = t('tryAgain');

@@ -536,3 +536,12 @@ a { color: var(--blue); }
   .dash-skeleton { animation: none; }
   .dash-bar span, .dash-part { transition: none; }
 }
+@media (max-width: 680px) {
+  .dash-link, .course-community { display: inline-flex; align-items: center; min-height: 44px; }
+  .dash-hero-actions { gap: 4px 22px; }
+  .dash-hero-actions .btn { margin-bottom: 8px; }
+  .dash-coming li { gap: 0; }
+}
+@media (max-width: 360px) {
+  .dashboard-nav button { min-width: 0; padding-inline: 6px; font-size: .8rem; line-height: 1.25; white-space: normal; }
+}
