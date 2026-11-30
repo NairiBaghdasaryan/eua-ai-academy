@@ -5,7 +5,7 @@
   const BOOK_CHAPTERS = new Set(['guide-1', 'guide-2', '7', '8']);
   const PROGRESS_KEY = 'eua-explorers-progress';
   const QUIZ_KEY = 'eua-explorers-quiz';
-  const CONTENT_VERSION = '20261130-yt6';
+  const CONTENT_VERSION = '20261130-video';
   const COURSE_LANG = 'hy';
   const CHECK_ID = 'check';
 
@@ -16,11 +16,11 @@
       start: 'Սկսեք այստեղից', chapters: 'Դասընթացը', end: 'Ավարտ', part: 'Բաժին', video: 'տեսանյութ',
       previous: '← Նախորդը', next: 'Հաջորդը →', breadcrumb: 'Նավարկման ուղի', navigation: 'Դասերի նավարկում',
       retry: 'Կրկին փորձել', loadError: 'Դասը չհաջողվեց բեռնել։ Ստուգեք կապը և կրկին փորձեք։',
-      working: 'Դասը բեռնվում է…', recap: 'Տեսանյութից հետո', takeaway: 'Պահեք սա',
+      working: 'Դասը բեռնվում է…',
       check: 'Ինքնաստուգում', checkNote: 'Ընտրեք մեկ պատասխան յուրաքանչյուր հարցի համար, ապա ստուգեք։ Սա ուսումնական վարժություն է, ոչ գնահատվող քննություն։',
       submit: 'Ստուգել պատասխանները', score: 'Արդյունք', of: 'ից', tryAgain: 'Կրկին փորձել',
       pendingTitle: 'Տեսանյութը շուտով',
-      pendingCopy: 'Այս դասի ձայնագրությունը կհայտնվի այստեղ, հենց որ ավելացվի YouTube հղումը։ Կարող եք կարդալ ամփոփումը։',
+      pendingCopy: 'Այս դասի ձայնագրությունը կհայտնվի այստեղ, հենց որ ավելացվի YouTube հղումը։',
       checkTitle: 'Օրվա ինքնաստուգում',
       checkDeck: 'Հինգ հարց՝ այս բաժնի հիմնական գաղափարների համար։',
       needAll: 'Խնդրում ենք պատասխանել բոլոր հարցերին։',
@@ -178,12 +178,6 @@
     return `<div class="video-stage video-stage-pending" role="status"><div class="video-pending"><strong>${esc(t('pendingTitle'))}</strong><p>${esc(t('pendingCopy'))}</p></div></div>`;
   }
 
-  function recap() {
-    const paragraphs = lesson.recap_hy || lesson.recap_en;
-    const takeaway = pick(lesson, 'takeaway_en', 'takeaway_hy');
-    return `<section class="lesson-recap" aria-labelledby="recap-title"><h2 id="recap-title">${t('recap')}</h2>${(paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}${takeaway ? `<p class="lesson-takeaway"><strong>${esc(t('takeaway'))}.</strong> ${esc(takeaway)}</p>` : ''}</section>`;
-  }
-
   function quizMarkup() {
     const questions = section.quiz || [];
     return `<section class="day-quiz" aria-labelledby="quiz-title">
@@ -227,7 +221,7 @@
       ? `<figure class="lesson-hero"><img src="assets/explorers/chapter-${String(section.id).padStart(2, '0')}.png" width="1536" height="864" alt="" loading="eager" decoding="async"></figure>`
       : '';
     const minutes = lesson.minutes ? `<span>${lesson.minutes} ր · ${t('video')}</span>` : '';
-    $('#lesson').innerHTML = `${art}<div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${minutes}</div><h1 class="lesson-title">${esc(title)}</h1>${first && description ? `<p class="lesson-deck">${esc(description)}</p>` : ''}${videoStage()}<div class="lesson-body">${recap()}</div>`;
+    $('#lesson').innerHTML = `${art}<div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${minutes}</div><h1 class="lesson-title">${esc(title)}</h1>${first && description ? `<p class="lesson-deck">${esc(description)}</p>` : ''}${videoStage()}`;
     $('#reader-status').textContent = `${sectionTitle}: ${title}`;
   }
 
