@@ -71,7 +71,8 @@
     });
     window.euaLanguageToggle.syncLanguageButtons(language);
     document.getElementById("standards-grid").innerHTML = standards[language].map((item, index) => `<article class="standard-card"><span>0${index + 1}</span><h3>${esc(item[0])}</h3><p>${esc(item[1])}</p></article>`).join("");
-    document.getElementById("team-grid").innerHTML = team[language].map((member) => `<article class="team-card"><div class="team-photo-placeholder" aria-hidden="true"></div><div class="team-card-meta"><span class="team-position">${esc(member[0])}</span><h3>${esc(member[1])}</h3><p class="team-headline">${esc(member[2])}</p><p class="team-bio">${esc(member[3])}</p><ul class="team-expertise">${member[4].map((item) => `<li>${esc(item)}</li>`).join("")}</ul><a class="team-profile" href="#" data-placeholder-link>${esc(text.profileLink)}</a></div></article>`).join("");
+    const teamGrid = document.getElementById("team-grid");
+    if (teamGrid) teamGrid.innerHTML = team[language].map((member) => `<article class="team-card"><div class="team-photo-placeholder" aria-hidden="true"></div><div class="team-card-meta"><span class="team-position">${esc(member[0])}</span><h3>${esc(member[1])}</h3><p class="team-headline">${esc(member[2])}</p><p class="team-bio">${esc(member[3])}</p><ul class="team-expertise">${member[4].map((item) => `<li>${esc(item)}</li>`).join("")}</ul><a class="team-profile" href="#" data-placeholder-link>${esc(text.profileLink)}</a></div></article>`).join("");
     document.querySelectorAll("[data-placeholder-link]").forEach((link) => link.addEventListener("click", (event) => event.preventDefault()));
   }
 

@@ -123,18 +123,20 @@
           "id": "5",
           "youtube": "Hnx-ztdEO0k",
           "minutes": 3,
-          "title_en": "Four limits: invention, bias, staleness, and gaps",
-          "title_hy": "Չորս սահմանափակում՝ հորինվածը, կողմնակալությունը, հնությունը, բացակայությունը",
+          "title_en": "Four limits of AI",
+          "title_hy": "ԱԲ-ի չորս սահմանափակումները",
+          "subtitle_en": "Invented facts, bias, outdated knowledge, and missing information",
+          "subtitle_hy": "Հորինված փաստեր, կողմնակալություն, հնացած գիտելիք, բացակայող տեղեկություն",
           "recap_en": [
-            "Embeddings place similar meanings near each other in numbers, which helps a model work with language. That is not the same as understanding a private fact about your organisation.",
-            "An assistant may use trained knowledge, the current conversation, an uploaded file, a search result, or another tool. Each source has different freshness, permission, and error risks. Uploading a document is not retraining the model."
+            "Embeddings place similar meanings near each other as numbers, and the attention mechanism helps the model judge which earlier words matter now. When an answer must rest on a specific document, the system first finds the relevant passages and hands them to the model with the question. A source raises the chance of a correct answer, but does not guarantee it.",
+            "Four limits follow. Invented facts: the model can write a non-existent name, quotation, or number in a confident tone. Bias: it inherited the imbalance of the texts it learned from. Outdated knowledge: it does not know what changed after training unless it searches. Missing information: it does not know your organisation or project, and fills the gap with a guess."
           ],
           "recap_hy": [
-            "Էմբեդինգը մոտ իմաստները թվերով մոտեցնում է իրար, ինչը օգնում է լեզվի հետ աշխատելուն։ Դա ձեր կազմակերպության գաղտնի փաստը հասկանալը չէ։",
-            "Օգնականը կարող է օգտվել սովորած գիտելիքից, ընթացիկ զրույցից, վերբեռնված ֆայլից, որոնման արդյունքից կամ այլ գործիքից։ Յուրաքանչյուր աղբյուր ունի տարբեր թարմություն, թույլտվություն և սխալի ռիսկ։ Փաստաթուղթ վերբեռնելը մոդելի վերաուսուցում չէ։"
+            "Էմբեդինգը մոտ իմաստները թվերով մոտեցնում է իրար, իսկ ուշադրության մեխանիզմն օգնում է մոդելին որոշել, թե նախորդ բառերից որոնք են հիմա կարևոր։ Երբ պատասխանը պետք է հենվի կոնկրետ փաստաթղթի վրա, համակարգը նախ գտնում է համապատասխան հատվածները, ապա դրանք հարցի հետ տալիս է մոդելին։ Աղբյուրը մեծացնում է ճիշտ պատասխանի հավանականությունը, բայց չի երաշխավորում այն։",
+            "Այստեղից բխում են չորս սահմանափակումներ։ Հորինված փաստեր. մոդելը կարող է վստահ տոնով գրել գոյություն չունեցող անուն, մեջբերում կամ թիվ։ Կողմնակալություն. այն ժառանգել է իր կարդացած տեքստերի անհավասարակշռությունը։ Հնացած գիտելիք. ուսուցման ավարտից հետո փոխվածը չգիտի, եթե չի որոնում։ Բացակայող տեղեկություն. ձեր կազմակերպության կամ նախագծի մանրամասները չգիտի և բացը լրացնում է ենթադրությամբ։"
           ],
-          "takeaway_en": "Ask where this sentence came from: training, your file, a search, or a guess.",
-          "takeaway_hy": "Հարցրեք՝ այս նախադասությունը որտեղից է. ուսուցում, ձեր ֆայլ, որոնում, թե կռահում։",
+          "takeaway_en": "A confident tone is not proof of accuracy. Know where AI is strong and where you must check.",
+          "takeaway_hy": "Վստահ տոնը ճշտության ապացույց չէ։ Իմացեք՝ որտեղ է ԱԲ-ն ուժեղ, և որտեղ պետք է ստուգել։",
           "duration_sec": 203,
           "duration_label": "3:23"
         },

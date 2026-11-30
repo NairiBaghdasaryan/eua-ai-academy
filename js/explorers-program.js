@@ -5,13 +5,13 @@
   const BOOK_CHAPTERS = new Set(['guide-1', 'guide-2', '7', '8']);
   const PROGRESS_KEY = 'eua-explorers-progress';
   const QUIZ_KEY = 'eua-explorers-quiz';
-  const CONTENT_VERSION = '20261130-todo1';
+  const CONTENT_VERSION = '20261130-nav1';
   const COURSE_LANG = 'hy';
   const CHECK_ID = 'check';
 
   const UI = {
     hy: {
-      skip: 'Անցնել դասին', brand: 'ՀԵՀ ԱԲ ակադեմիա', allCourses: 'Բոլոր դասընթացները', account: 'Իմ ուսուցումը ↗',
+      skip: 'Անցնել դասին', brand: 'ՀԵՀ ԱԲ ակադեմիա', allCourses: 'Բոլոր դասընթացները', account: 'Իմ ուսուցումը',
       title: 'ԱԲ բացահայտողներ', motto: 'Մարդկային դատողությունն առաջնային է։', contents: 'Դասընթացի բովանդակությունը', about: 'Ակադեմիայի մասին',
       start: 'Սկսեք այստեղից', chapters: 'Դասընթացը', end: 'Ավարտ', part: 'Բաժին', video: 'տեսանյութ', lessonOf: 'տեսանյութ',
       previous: '← Նախորդը', next: 'Հաջորդը →', breadcrumb: 'Նավարկման ուղի', navigation: 'Դասերի նավարկում',
@@ -30,7 +30,9 @@
       mainIdea: 'Հիմնական միտքը',
       recapSummary: 'Ամփոփում',
       markWatched: 'Նշել որպես դիտված',
-      watched: 'Դիտված է',
+      watched: '✓ Դիտված է',
+      nextLesson: 'Հաջորդ դասը →',
+      nextCheck: 'Անցնել ինքնաստուգմանը →',
       reviewVideo: 'Կրկին դիտել տեսանյութը',
       totalTime: 'ընդամենը'
     }
@@ -220,7 +222,7 @@
         const thumb = s.group === 'course'
           ? `<img class="chapter-thumb" src="assets/explorers/chapter-${String(s.id).padStart(2, '0')}.png" alt="" width="64" height="64" loading="lazy" decoding="async">`
           : '';
-        html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${thumb}${s.group === 'course' ? `<span class="chapter-number">${String(s.id).padStart(2, '0')}</span>` : ''}<span class="chapter-summary-text">${esc(title)}</span>${meta}</summary><ul>`;
+        html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${thumb}<span class="chapter-summary-text"><span class="chapter-summary-title">${s.group === 'course' ? `${esc(s.id)}. ` : ''}${esc(title)}</span>${meta}</span></summary><ul>`;
         html += s.lessons.map((l, i) => {
           const watched = progress[lessonKey(s, l)] ? ' is-watched' : '';
           const dur = durationLabel(l);
@@ -234,6 +236,25 @@
       }
     }
     $('#course-navigation').innerHTML = html;
+    revealCurrentLink();
+  }
+
+  /* Keep the current lesson visible in the sticky sidebar without moving the page. */
+  function revealCurrentLink() {
+    const sidebar = $('.course-sidebar');
+    const current = $('#course-navigation [aria-current="page"]');
+    if (!sidebar || !current || typeof current.getBoundingClientRect !== 'function' || !(sidebar.scrollHeight > sidebar.clientHeight)) return;
+    const box = sidebar.getBoundingClientRect();
+    const link = current.getBoundingClientRect();
+    if (link.top < box.top + 12 || link.bottom > box.bottom - 12) {
+      sidebar.scrollTop += link.top - box.top - (sidebar.clientHeight - link.height) / 2;
+    }
+  }
+
+  function nextItem() {
+    const items = sequence();
+    const index = items.findIndex(x => x.m.id === section.id && x.l.id === (mode === 'quiz' ? CHECK_ID : lesson.id));
+    return index >= 0 ? items[index + 1] : null;
   }
 
   function videoStage() {
@@ -242,9 +263,17 @@
     const progress = readMap(PROGRESS_KEY);
     const done = progress[lessonKey(section, lesson)];
     if (src) {
-      return `<div class="video-stage"><iframe id="lesson-video" src="${esc(src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="video-actions"><button type="button" class="small-button mark-watched" id="mark-watched-btn" ${done ? 'disabled' : ''}>${esc(done ? t('watched') : t('markWatched'))}</button></p>`;
+      return `<div class="video-stage"><iframe id="lesson-video" src="${esc(src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${videoActions(done)}`;
     }
     return `<div class="video-stage video-stage-pending" role="status"><div class="video-pending"><strong>${esc(t('pendingTitle'))}</strong><p>${esc(t('pendingCopy'))}</p></div></div>`;
+  }
+
+  function videoActions(done) {
+    const next = nextItem();
+    const nextLink = next
+      ? `<a class="video-next" id="video-next-link" href="${esc(route(next.m.id, next.l.id))}">${esc(t(next.kind === 'quiz' ? 'nextCheck' : 'nextLesson'))}</a>`
+      : '';
+    return `<div class="video-actions"><button type="button" class="mark-watched${done ? ' is-done' : ''}" id="mark-watched-btn" ${done ? 'disabled' : ''}>${esc(done ? t('watched') : t('markWatched'))}</button>${nextLink}</div>`;
   }
 
   function lessonSupport() {
@@ -252,7 +281,7 @@
     const paragraphs = lesson.recap_hy || lesson.recap_en || [];
     if (!takeaway && !paragraphs.length) return '';
     const recap = paragraphs.length
-      ? `<details class="lesson-recap-fold"><summary>${t('recapSummary')}</summary>${paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</details>`
+      ? `<details class="lesson-recap-fold" open><summary>${t('recapSummary')}</summary>${paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</details>`
       : '';
     return `<section class="lesson-support" aria-label="${esc(t('recapSummary'))}">${takeaway ? `<p class="lesson-takeaway"><strong>${esc(t('mainIdea'))}.</strong> ${esc(takeaway)}</p>` : ''}${recap}</section>`;
   }
@@ -304,8 +333,10 @@
       ? `<p class="lesson-deck lesson-deck--section">${esc(description)}</p>`
       : '';
     const chapterStripe = section.group === 'course' ? ` lesson-head--day-${section.id}` : '';
+    const subtitleText = pick(lesson, 'subtitle_en', 'subtitle_hy');
+    const subtitle = subtitleText ? `<p class="lesson-subtitle">${esc(subtitleText)}</p>` : '';
     $('#lesson').className = 'lesson-view lesson-view--video';
-    $('#lesson').innerHTML = `<div class="lesson-head${chapterStripe}"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${kickerMeta ? `<span>${esc(kickerMeta)}</span>` : ''}</div><h1 class="lesson-title">${esc(title)}</h1>${deck}</div>${videoStage()}${lessonSupport()}`;
+    $('#lesson').innerHTML = `<div class="lesson-head${chapterStripe}"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${kickerMeta ? `<span>${esc(kickerMeta)}</span>` : ''}</div><h1 class="lesson-title">${esc(title)}</h1>${subtitle}${deck}</div>${videoStage()}${lessonSupport()}`;
     $('#reader-status').textContent = `${sectionTitle}: ${title}`;
   }
 
@@ -414,6 +445,7 @@
   }
 
   document.addEventListener('click', event => {
+    if (event.target.closest('#video-next-link') && mode === 'video' && section && lesson) markWatched(section, lesson);
     const link = event.target.closest('a');
     if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
       const url = new URL(link.href, location.href);
@@ -436,6 +468,7 @@
       markWatched(section, lesson);
       markBtn.textContent = t('watched');
       markBtn.disabled = true;
+      markBtn.classList.add('is-done');
       navigation();
     }
   });
