@@ -78,3 +78,14 @@
 .purpose-label { letter-spacing: .04em; font-size: .8rem; }
 @media (max-width: 560px) { .about-author-body { grid-template-columns: 1fr; } }
 .about-cta .button-primary, .about-contact-link { white-space: nowrap; }
+.purpose-heading { padding-top: 72px; padding-bottom: 8px; }
+.purpose-heading h2 { margin: 0; font-size: var(--type-display); line-height: 1.15; letter-spacing: -.03em; }
+.purpose-card { min-height: 0; padding-top: 44px; }
+.purpose-card h3 { max-width: 540px; margin: 40px 0 20px; font-size: var(--type-subhead); line-height: 1.2; letter-spacing: -.02em; }
+.purpose-card p + p { margin-top: 16px; }
+.purpose-link { display: inline-block; margin-top: 26px; color: var(--gold); font-weight: 700; text-underline-offset: 4px; }
+.purpose-label span:only-child { margin-right: auto; }
+.standards-title { margin: 0; font-size: var(--type-display); line-height: 1.15; letter-spacing: -.03em; }
+.standard-card { min-height: 0; }
+.standard-card h3 { margin-top: 36px; }
+.about-author-body p:last-of-type { margin: 10px 0 14px; }
