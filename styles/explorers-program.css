@@ -1,0 +1,31 @@
+.reader-header .account-link{margin-left:auto}
+@media(min-width:1051px){.reader-header .academy-link{margin-left:auto}.reader-header .account-link{margin-left:0}}
+#lesson{max-width:920px}
+.video-lang-note{margin:0 0 12px;font:.9rem/1.55 var(--sans);color:var(--muted)}
+.video-stage{aspect-ratio:16/9;background:#071c3b;border-radius:10px;overflow:hidden;margin:0 0 32px}
+.video-stage iframe{display:block;width:100%;height:100%;border:0}
+.video-stage-pending{display:grid;place-items:center;padding:28px}
+.video-pending{max-width:34rem;text-align:center;color:#d5e1f2;font-family:var(--sans)}
+.video-pending strong{display:block;color:var(--gold);font-size:1.15rem;margin-bottom:8px}
+.video-pending p{margin:0;line-height:1.65}
+.lesson-recap{font-family:var(--reading);font-size:1.1rem;line-height:1.85;margin:0 0 8px}
+.lesson-recap h2{font-family:var(--sans);font-size:var(--type-card);letter-spacing:-.02em;margin:0 0 14px}
+.lesson-takeaway{padding:16px 18px;background:#edf3fc;border-left:4px solid var(--blue);font-family:var(--sans);font-size:1rem;line-height:1.7}
+.sidebar-link.is-watched,.chapter-nav a.is-watched{position:relative}
+.chapter-nav a.is-watched:before,.sidebar-link.is-watched:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#2f7d4a;vertical-align:middle}
+.day-quiz{font-family:var(--sans);border:1px solid var(--line);border-top:4px solid var(--gold);padding:28px;margin:8px 0 32px}
+.day-quiz h2{margin:0 0 8px;font-size:var(--type-card)}
+.day-quiz .check-note{color:var(--muted);font-size:.9375rem;line-height:1.6;margin:0 0 20px}
+.quiz-field{margin:0 0 22px;padding:0;border:0}
+.quiz-field legend{font-weight:650;line-height:1.55;margin-bottom:10px;padding:0}
+.quiz-option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:0 0 8px;background:#f7f9fc;border:1px solid #d5dee8;border-radius:6px;line-height:1.45;cursor:pointer}
+.quiz-option input{margin-top:3px}
+.quiz-field.is-correct .quiz-option:has(input:checked){background:#e8f6ec;border-color:#2f7d4a}
+.quiz-field.is-wrong .quiz-option:has(input:checked){background:#fff4e5;border-color:#b17b00}
+.quiz-feedback{margin:8px 0 0;font-size:.92rem;font-weight:650}
+.quiz-field.is-correct .quiz-feedback{color:#1d5c32}
+.quiz-field.is-wrong .quiz-feedback{color:#7a4b00}
+.quiz-submit{margin-top:8px}
+.quiz-score{margin:16px 0 0;font-weight:700;font-size:1.05rem}
+@media(max-width:760px){.video-stage{margin-bottom:24px}.lesson-recap{font-size:1.05rem}.day-quiz{padding:22px}}
+@media print{.video-stage{display:none}}
