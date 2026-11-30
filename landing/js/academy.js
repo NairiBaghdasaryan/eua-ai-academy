@@ -89,9 +89,10 @@
     document.querySelectorAll("[data-language]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
+    const inPersonSection = document.getElementById("in-person");
     const offlineGridA = document.getElementById("offline-course-grid-a");
     const offlineGridB = document.getElementById("offline-course-grid-b");
-    if (offlineGridA && offlineGridB) {
+    if (offlineGridA && offlineGridB && inPersonSection && !inPersonSection.hidden) {
       const renderOfflineCard = (course, index) => `
         <a class="offline-card" href="in-person.html?course=${course[0]}">
           <div class="offline-card-top"><span>${String(index + 1).padStart(2, "0")}</span></div>
