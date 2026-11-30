@@ -4,41 +4,29 @@
 
   const BOOK_CHAPTERS = new Set(['guide-1', 'guide-2', '7', '8']);
   const PROGRESS_KEY = 'eua-explorers-progress';
-  const CONTENT_VERSION = '20261130-yt2';
+  const QUIZ_KEY = 'eua-explorers-quiz';
+  const CONTENT_VERSION = '20261130-yt6';
   const COURSE_LANG = 'hy';
+  const CHECK_ID = 'check';
 
   const UI = {
-    en: {
-      skip: 'Skip to lesson', brand: 'EUA AI Academy', allCourses: 'All courses', account: 'My learning ↗',
-      title: 'AI Explorers', motto: 'Human judgment first.', contents: 'Course contents', about: 'About the academy',
-      start: 'Start here', chapters: 'The course', end: 'Finish', part: 'Part', video: 'video',
-      previous: '← Previous video', next: 'Next video →', breadcrumb: 'Breadcrumb', navigation: 'Lesson navigation',
-      retry: 'Try again', loadError: 'The lesson could not be loaded. Check your connection and try again.',
-      working: 'Loading lesson…', recap: 'After the video', takeaway: 'Keep this',
-      check: 'Check your understanding', checkNote: 'Write your reasoning, then compare it with the explanation. This is a self-check, not a graded assessment. Responses stay in this tab only.',
-      answer: 'Compare with the explanation', response: 'Your reasoning',
-      pendingTitle: 'Video coming next',
-      pendingCopy: 'The recording for this lesson will appear here as soon as the YouTube link is added. You can still read the recap and try the check below.',
-      videoLang: 'This video is in Armenian. An English recap follows.',
-      handbook: 'Reading notes',
-      watched: 'Watched',
-      overview: 'Overview'
-    },
     hy: {
       skip: 'Անցնել դասին', brand: 'ՀԵՀ ԱԲ ակադեմիա', allCourses: 'Բոլոր դասընթացները', account: 'Իմ ուսուցումը ↗',
       title: 'ԱԲ բացահայտողներ', motto: 'Մարդկային դատողությունն առաջնային է։', contents: 'Դասընթացի բովանդակությունը', about: 'Ակադեմիայի մասին',
       start: 'Սկսեք այստեղից', chapters: 'Դասընթացը', end: 'Ավարտ', part: 'Բաժին', video: 'տեսանյութ',
-      previous: '← Նախորդ տեսանյութը', next: 'Հաջորդ տեսանյութը →', breadcrumb: 'Նավարկման ուղի', navigation: 'Դասերի նավարկում',
+      previous: '← Նախորդը', next: 'Հաջորդը →', breadcrumb: 'Նավարկման ուղի', navigation: 'Դասերի նավարկում',
       retry: 'Կրկին փորձել', loadError: 'Դասը չհաջողվեց բեռնել։ Ստուգեք կապը և կրկին փորձեք։',
       working: 'Դասը բեռնվում է…', recap: 'Տեսանյութից հետո', takeaway: 'Պահեք սա',
-      check: 'Ստուգեք ձեր ըմբռնումը', checkNote: 'Գրեք հիմնավորումը, ապա համեմատեք բացատրության հետ։ Սա ինքնաստուգում է, ոչ գնահատվող քննություն։ Պատասխանները մնում են միայն այս ներդիրում։',
-      answer: 'Համեմատել բացատրության հետ', response: 'Ձեր հիմնավորումը',
+      check: 'Ինքնաստուգում', checkNote: 'Ընտրեք մեկ պատասխան յուրաքանչյուր հարցի համար, ապա ստուգեք։ Սա ուսումնական վարժություն է, ոչ գնահատվող քննություն։',
+      submit: 'Ստուգել պատասխանները', score: 'Արդյունք', of: 'ից', tryAgain: 'Կրկին փորձել',
       pendingTitle: 'Տեսանյութը շուտով',
-      pendingCopy: 'Այս դասի ձայնագրությունը կհայտնվի այստեղ, հենց որ ավելացվի YouTube հղումը։ Կարող եք կարդալ ամփոփումը և կատարել ստուգումը։',
-      videoLang: 'Տեսանյութը հայերեն է։',
-      handbook: 'Ընթերցանության նշումներ',
-      watched: 'Դիտված',
-      overview: 'Ակնարկ'
+      pendingCopy: 'Այս դասի ձայնագրությունը կհայտնվի այստեղ, հենց որ ավելացվի YouTube հղումը։ Կարող եք կարդալ ամփոփումը։',
+      checkTitle: 'Օրվա ինքնաստուգում',
+      checkDeck: 'Հինգ հարց՝ այս բաժնի հիմնական գաղափարների համար։',
+      needAll: 'Խնդրում ենք պատասխանել բոլոր հարցերին։',
+      correct: 'Ճիշտ է',
+      review: 'Սխալ է',
+      handbook: 'Ընթերցանության նշումներ'
     }
   };
 
@@ -51,9 +39,8 @@
 
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-  const t = key => UI[language][key];
-  const responses = new Map();
-  let language = COURSE_LANG, program, section, lesson, requestVersion = 0;
+  const t = key => UI.hy[key];
+  let language = COURSE_LANG, program, section, lesson, mode = 'video', requestVersion = 0;
 
   function lockCourseLanguage() {
     language = COURSE_LANG;
@@ -61,16 +48,20 @@
   }
 
   function pick(obj, enKey, hyKey) {
-    return language === 'hy' ? (obj[hyKey] || obj[enKey] || '') : (obj[enKey] || obj[hyKey] || '');
+    return obj[hyKey] || obj[enKey] || '';
   }
 
   function lessonKey(mod, unit) {
     return `${mod.id}:${unit.id}`;
   }
 
-  function readProgress() {
+  function quizKey(mod) {
+    return `quiz:${mod.id}`;
+  }
+
+  function readMap(key) {
     try {
-      const raw = localStorage.getItem(PROGRESS_KEY);
+      const raw = localStorage.getItem(key);
       const parsed = raw ? JSON.parse(raw) : {};
       return parsed && typeof parsed === 'object' ? parsed : {};
     } catch (_) {
@@ -78,10 +69,20 @@
     }
   }
 
+  function writeMap(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* optional */ }
+  }
+
   function markWatched(mod, unit) {
-    const progress = readProgress();
+    const progress = readMap(PROGRESS_KEY);
     progress[lessonKey(mod, unit)] = true;
-    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (_) { /* optional */ }
+    writeMap(PROGRESS_KEY, progress);
+  }
+
+  function markQuizDone(mod, score, total) {
+    const progress = readMap(QUIZ_KEY);
+    progress[quizKey(mod)] = { score, total, at: Date.now() };
+    writeMap(QUIZ_KEY, progress);
   }
 
   function youtubeEmbed(raw) {
@@ -91,8 +92,17 @@
     return match ? `https://www.youtube-nocookie.com/embed/${match[1]}` : '';
   }
 
+  function hasQuiz(mod) {
+    return mod.group === 'course' && Array.isArray(mod.quiz) && mod.quiz.length > 0;
+  }
+
   function sequence() {
-    return program.modules.flatMap(m => m.lessons.map(l => ({ m, l })));
+    const items = [];
+    for (const m of program.modules) {
+      for (const l of m.lessons) items.push({ m, l, kind: 'video' });
+      if (hasQuiz(m)) items.push({ m, l: { id: CHECK_ID, title_hy: t('check'), title_en: 'Self-check' }, kind: 'quiz' });
+    }
+    return items;
   }
 
   function groupLabel(mod) {
@@ -113,7 +123,6 @@
   function updateChrome() {
     document.documentElement.lang = language;
     document.querySelectorAll('[data-ui]').forEach(el => { el.textContent = t(el.dataset.ui); });
-    document.querySelectorAll('[data-language]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.language === COURSE_LANG)));
     const nav = $('#course-navigation');
     if (nav) nav.setAttribute('aria-label', t('contents'));
     const crumbs = $('#breadcrumbs');
@@ -125,14 +134,13 @@
     const notice = $('#access-notice');
     if (notice && window.EuaReaderDemo) {
       notice.hidden = false;
-      notice.textContent = language === 'hy'
-        ? 'Դեմո նախադիտում․ սա իրական հաշվի մուտք չէ։ Նյութերը հրապարակային են։'
-        : 'Demo preview: this is not a real account login. Course files are public.';
+      notice.textContent = 'Դեմո նախադիտում․ սա իրական հաշվի մուտք չէ։ Նյութերը հրապարակային են։';
     }
   }
 
   function navigation() {
-    const progress = readProgress();
+    const progress = readMap(PROGRESS_KEY);
+    const quizzes = readMap(QUIZ_KEY);
     let html = '', previousGroup;
     for (const s of program.modules) {
       const group = s.group === 'course' ? 'chapters' : s.group === 'end' ? 'end' : 'start';
@@ -142,17 +150,22 @@
       }
       const active = s.id === section.id;
       const title = pick(s, 'title_en', 'title_hy');
-      if (s.lessons.length === 1) {
+      if (s.lessons.length === 1 && !hasQuiz(s)) {
         const watched = progress[lessonKey(s, s.lessons[0])] ? ' is-watched' : '';
-        html += `<a class="sidebar-link${watched}" href="${esc(route(s.id, s.lessons[0].id))}" ${active ? 'aria-current="page"' : ''}>${esc(title)}</a>`;
+        html += `<a class="sidebar-link${watched}" href="${esc(route(s.id, s.lessons[0].id))}" ${active && mode === 'video' ? 'aria-current="page"' : ''}>${esc(title)}</a>`;
       } else {
-        html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${s.group === 'course' ? `<span class="chapter-number">${String(s.id).padStart(2, '0')}</span>` : ''}<span>${esc(title)}</span></summary><ul>${s.lessons.map((l, i) => {
+        html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${s.group === 'course' ? `<span class="chapter-number">${String(s.id).padStart(2, '0')}</span>` : ''}<span>${esc(title)}</span></summary><ul>`;
+        html += s.lessons.map((l, i) => {
           const watched = progress[lessonKey(s, l)] ? ' is-watched' : '';
-          return `<li><a class="${watched.trim()}" href="${esc(route(s.id, l.id))}" ${active && l.id === lesson.id ? 'aria-current="page"' : ''}>${s.group === 'course' ? `${i + 1}. ` : ''}${esc(pick(l, 'title_en', 'title_hy'))}</a></li>`;
-        }).join('')}</ul></details>`;
+          return `<li><a class="${watched.trim()}" href="${esc(route(s.id, l.id))}" ${active && mode === 'video' && l.id === lesson.id ? 'aria-current="page"' : ''}>${s.group === 'course' ? `${i + 1}. ` : ''}${esc(pick(l, 'title_en', 'title_hy'))}</a></li>`;
+        }).join('');
+        if (hasQuiz(s)) {
+          const done = quizzes[quizKey(s)] ? ' is-watched' : '';
+          html += `<li><a class="${done.trim()}" href="${esc(route(s.id, CHECK_ID))}" ${active && mode === 'quiz' ? 'aria-current="page"' : ''}>${esc(t('check'))}</a></li>`;
+        }
+        html += '</ul></details>';
       }
     }
-    html += `<p class="nav-label">${t('handbook')}</p><a class="sidebar-link" href="handbook.html">${esc(t('handbook'))}</a>`;
     $('#course-navigation').innerHTML = html;
   }
 
@@ -160,10 +173,7 @@
     const src = youtubeEmbed(lesson.youtube || lesson.youtube_id || lesson.embed_url);
     const title = pick(lesson, 'title_en', 'title_hy');
     if (src) {
-      const note = language === 'en'
-        ? `<p class="video-lang-note">${esc(t('videoLang'))}</p>`
-        : '';
-      return `${note}<div class="video-stage"><iframe src="${esc(src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+      return `<div class="video-stage"><iframe src="${esc(src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
     }
     return `<div class="video-stage video-stage-pending" role="status"><div class="video-pending"><strong>${esc(t('pendingTitle'))}</strong><p>${esc(t('pendingCopy'))}</p></div></div>`;
   }
@@ -174,38 +184,94 @@
     return `<section class="lesson-recap" aria-labelledby="recap-title"><h2 id="recap-title">${t('recap')}</h2>${(paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}${takeaway ? `<p class="lesson-takeaway"><strong>${esc(t('takeaway'))}.</strong> ${esc(takeaway)}</p>` : ''}</section>`;
   }
 
-  function selfCheck() {
-    const practice = lesson.practice;
-    if (!practice) return '';
-    const key = `${language}-${section.id}-${lesson.id}`;
-    const question = practice.q_hy || practice.q_en;
-    const answer = practice.a_hy || practice.a_en;
-    return `<section class="self-check" aria-labelledby="self-check-title"><h2 id="self-check-title">${t('check')}</h2><p class="check-note">${t('checkNote')}</p><div class="question"><label for="answer-0">${esc(question)}</label><textarea id="answer-0" data-response="${esc(key)}" placeholder="${t('response')}">${esc(responses.get(key) || '')}</textarea><details><summary>${t('answer')}</summary><p>${esc(answer)}</p></details></div></section>`;
+  function quizMarkup() {
+    const questions = section.quiz || [];
+    return `<section class="day-quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">${esc(t('checkTitle'))}</h2>
+      <p class="check-note">${esc(t('checkNote'))}</p>
+      <form id="day-quiz-form" class="day-quiz-form">
+        ${questions.map((q, qi) => {
+          const options = q.options_hy || q.options_en || [];
+          return `<fieldset class="quiz-field" data-quiz-index="${qi}">
+            <legend>${qi + 1}. ${esc(q.q_hy || q.q_en)}</legend>
+            ${options.map((opt, oi) => `<label class="quiz-option"><input type="radio" name="q${qi}" value="${oi}" required><span>${esc(opt)}</span></label>`).join('')}
+            <p class="quiz-feedback" hidden></p>
+          </fieldset>`;
+        }).join('')}
+        <button type="submit" class="small-button quiz-submit">${esc(t('submit'))}</button>
+        <p id="quiz-score" class="quiz-score" role="status" aria-live="polite"></p>
+      </form>
+    </section>`;
   }
 
-  function render() {
-    updateChrome();
-    navigation();
+  function renderPagination() {
+    const items = sequence();
+    const index = items.findIndex(x => x.m.id === section.id && x.l.id === (mode === 'quiz' ? CHECK_ID : lesson.id));
+    $('#lesson-pagination').innerHTML = [items[index - 1], items[index + 1]].map((item, i) => {
+      if (!item) return '<span></span>';
+      const label = item.kind === 'quiz' ? t('check') : pick(item.l, 'title_en', 'title_hy');
+      return `<a class="${i ? 'next' : 'previous'}" href="${esc(route(item.m.id, item.l.id))}"><small>${t(i ? 'next' : 'previous')}</small><span>${esc(label)}</span></a>`;
+    }).join('');
+  }
+
+  function renderVideo() {
     const title = pick(lesson, 'title_en', 'title_hy');
     const sectionTitle = pick(section, 'title_en', 'title_hy');
     const description = pick(section, 'description_en', 'description_hy');
     const first = section.lessons[0].id === lesson.id;
     document.title = `${title} | ${t('title')} | ${t('brand')}`;
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = `${t('title')}: ${sectionTitle}. ${description || title} - Nairi Baghdasaryan, PhD.`;
+    if (meta) meta.content = `${t('title')}: ${sectionTitle}. ${description || title}`;
     $('#breadcrumbs').innerHTML = `<a href="${esc(route('welcome', 'intro'))}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a>`;
     const art = section.group === 'course'
       ? `<figure class="lesson-hero"><img src="assets/explorers/chapter-${String(section.id).padStart(2, '0')}.png" width="1536" height="864" alt="" loading="eager" decoding="async"></figure>`
       : '';
-    const minutes = lesson.minutes ? `<span>${lesson.minutes} ${language === 'hy' ? 'ր' : 'min'} · ${t('video')}</span>` : '';
-    $('#lesson').innerHTML = `${art}<div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${minutes}</div><h1 class="lesson-title">${esc(title)}</h1>${first && description ? `<p class="lesson-deck">${esc(description)}</p>` : ''}${videoStage()}<div class="lesson-body">${recap()}${selfCheck()}</div>`;
-    $('#lesson').setAttribute('aria-busy', 'false');
-    const items = sequence();
-    const index = items.findIndex(x => x.m.id === section.id && x.l.id === lesson.id);
-    $('#lesson-pagination').innerHTML = [items[index - 1], items[index + 1]].map((item, i) => item
-      ? `<a class="${i ? 'next' : 'previous'}" href="${esc(route(item.m.id, item.l.id))}"><small>${t(i ? 'next' : 'previous')}</small><span>${esc(pick(item.l, 'title_en', 'title_hy'))}</span></a>`
-      : '<span></span>').join('');
+    const minutes = lesson.minutes ? `<span>${lesson.minutes} ր · ${t('video')}</span>` : '';
+    $('#lesson').innerHTML = `${art}<div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${minutes}</div><h1 class="lesson-title">${esc(title)}</h1>${first && description ? `<p class="lesson-deck">${esc(description)}</p>` : ''}${videoStage()}<div class="lesson-body">${recap()}</div>`;
     $('#reader-status').textContent = `${sectionTitle}: ${title}`;
+  }
+
+  function renderQuiz() {
+    const sectionTitle = pick(section, 'title_en', 'title_hy');
+    document.title = `${t('check')} · ${sectionTitle} | ${t('title')}`;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.content = `${sectionTitle}: ${t('checkDeck')}`;
+    $('#breadcrumbs').innerHTML = `<a href="${esc(route('welcome', 'intro'))}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a><span aria-hidden="true">/</span><span>${esc(t('check'))}</span>`;
+    const art = `<figure class="lesson-hero"><img src="assets/explorers/chapter-${String(section.id).padStart(2, '0')}.png" width="1536" height="864" alt="" loading="eager" decoding="async"></figure>`;
+    $('#lesson').innerHTML = `${art}<div class="lesson-kicker"><span>${esc(partLabel(section))}</span><span>${t('check')}</span></div><h1 class="lesson-title">${esc(t('checkTitle'))}</h1><p class="lesson-deck">${esc(t('checkDeck'))}</p><div class="lesson-body">${quizMarkup()}</div>`;
+    $('#reader-status').textContent = `${sectionTitle}: ${t('check')}`;
+  }
+
+  function render() {
+    updateChrome();
+    navigation();
+    if (mode === 'quiz') renderQuiz();
+    else renderVideo();
+    $('#lesson').setAttribute('aria-busy', 'false');
+    renderPagination();
+  }
+
+  function gradeQuiz(form) {
+    const questions = section.quiz || [];
+    let score = 0;
+    questions.forEach((q, qi) => {
+      const field = form.querySelector(`[data-quiz-index="${qi}"]`);
+      const selected = form.querySelector(`input[name="q${qi}"]:checked`);
+      const feedback = field?.querySelector('.quiz-feedback');
+      const chosen = selected ? Number(selected.value) : -1;
+      const ok = chosen === q.correct;
+      if (ok) score += 1;
+      field?.classList.toggle('is-correct', ok);
+      field?.classList.toggle('is-wrong', !ok);
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.textContent = ok ? t('correct') : t('review');
+      }
+      field?.querySelectorAll('input').forEach(input => { input.disabled = true; });
+    });
+    markQuizDone(section, score, questions.length);
+    navigation();
+    return { score, total: questions.length };
   }
 
   async function load(focus = false) {
@@ -214,7 +280,7 @@
       const access = window.EuaCourseAccess ? await window.EuaCourseAccess : { allowed: false, reason: 'login' };
       if (!access?.allowed) {
         const el = $('#lesson');
-        if (el) el.innerHTML = `<p class="loading-message">${language === 'hy' ? 'Ուղղորդվում է մուտքի էջ…' : 'Redirecting to log in…'}</p>`;
+        if (el) el.innerHTML = `<p class="loading-message">Ուղղորդվում է մուտքի էջ…</p>`;
         return;
       }
       window.EuaReaderDemo = access.demo;
@@ -233,9 +299,17 @@
       }
       if (version !== requestVersion) return;
       section = program.modules.find(s => s.id === query.get('chapter')) || program.modules[0];
-      lesson = section.lessons.find(l => l.id === query.get('lesson')) || section.lessons[0];
-      markWatched(section, lesson);
-      history.replaceState(null, '', route(section.id, lesson.id));
+      const lessonId = query.get('lesson');
+      if (lessonId === CHECK_ID && hasQuiz(section)) {
+        mode = 'quiz';
+        lesson = { id: CHECK_ID };
+        history.replaceState(null, '', route(section.id, CHECK_ID));
+      } else {
+        mode = 'video';
+        lesson = section.lessons.find(l => l.id === lessonId) || section.lessons[0];
+        markWatched(section, lesson);
+        history.replaceState(null, '', route(section.id, lesson.id));
+      }
       render();
       if (focus) {
         $('#lesson').focus({ preventScroll: true });
@@ -268,8 +342,24 @@
     if (event.target.closest('#retry-load')) load();
   });
 
-  document.addEventListener('input', event => {
-    if (event.target.matches('[data-response]')) responses.set(event.target.dataset.response, event.target.value);
+  document.addEventListener('submit', event => {
+    const form = event.target.closest('#day-quiz-form');
+    if (!form) return;
+    event.preventDefault();
+    const unanswered = (section.quiz || []).some((_, qi) => !form.querySelector(`input[name="q${qi}"]:checked`));
+    const scoreEl = $('#quiz-score');
+    if (unanswered) {
+      if (scoreEl) scoreEl.textContent = t('needAll');
+      return;
+    }
+    const { score, total } = gradeQuiz(form);
+    if (scoreEl) scoreEl.textContent = `${t('score')}: ${score} ${t('of')} ${total}`;
+    const submit = form.querySelector('.quiz-submit');
+    if (submit) {
+      submit.textContent = t('tryAgain');
+      submit.type = 'button';
+      submit.onclick = () => load(true);
+    }
   });
 
   window.addEventListener('popstate', () => load(true));
