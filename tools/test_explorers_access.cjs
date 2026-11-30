@@ -116,7 +116,7 @@ const {checkAccess}=require('../landing/js/course-access.js');
   assert.doesNotMatch(node('#lesson').innerHTML,/video-stage-pending/);
   assert.match(node('#lesson').innerHTML,/Ամենօրյա ԱԲ-ը ձեր շուրջը/);
   assert.doesNotMatch(node('#lesson').innerHTML,/Everyday AI around you/);
-  assert.doesNotMatch(node('#lesson').innerHTML,/day-quiz|self-check|Ինքնաստուգում/);
+  assert.doesNotMatch(node('#lesson').innerHTML,/day-quiz|lesson-recap|lesson-takeaway|Պահեք սա|Ստուգեք ձեր ըմբռնումը|Համեմատել բացատրության հետ/);
   assert.match(node('#course-navigation').innerHTML,/Հասկանալ ԱԲ-ը/);
   assert.match(node('#course-navigation').innerHTML,/Ինքնաստուգում/);
   assert.match(node('#lesson-pagination').innerHTML,/Ինչ է ԱԲ-ի հովանու տակ/);
