@@ -5,7 +5,7 @@
   const BOOK_CHAPTERS = new Set(['guide-1', 'guide-2', '7', '8']);
   const PROGRESS_KEY = 'eua-explorers-progress';
   const QUIZ_KEY = 'eua-explorers-quiz';
-  const CONTENT_VERSION = '20261130-ux';
+  const CONTENT_VERSION = '20261130-art';
   const COURSE_LANG = 'hy';
   const CHECK_ID = 'check';
 
@@ -170,7 +170,10 @@
       } else {
         const day = s.group === 'course' ? dayProgress(s) : null;
         const meta = day ? `<span class="chapter-meta">${day.done}/${day.total}</span>` : '';
-        html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${s.group === 'course' ? `<span class="chapter-number">${String(s.id).padStart(2, '0')}</span>` : ''}<span class="chapter-summary-text">${esc(title)}</span>${meta}</summary><ul>`;
+        const thumb = s.group === 'course'
+          ? `<img class="chapter-thumb" src="assets/explorers/chapter-${String(s.id).padStart(2, '0')}.png" alt="" width="64" height="64" loading="lazy" decoding="async">`
+          : '';
+        html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${thumb}${s.group === 'course' ? `<span class="chapter-number">${String(s.id).padStart(2, '0')}</span>` : ''}<span class="chapter-summary-text">${esc(title)}</span>${meta}</summary><ul>`;
         html += s.lessons.map((l, i) => {
           const watched = progress[lessonKey(s, l)] ? ' is-watched' : '';
           return `<li><a class="${watched.trim()}" href="${esc(route(s.id, l.id))}" ${active && mode === 'video' && l.id === lesson.id ? 'aria-current="page"' : ''}>${s.group === 'course' ? `${i + 1}. ` : ''}${esc(pick(l, 'title_en', 'title_hy'))}</a></li>`;
@@ -234,16 +237,14 @@
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = `${t('title')}: ${sectionTitle}. ${description || title}`;
     $('#breadcrumbs').innerHTML = `<a href="${esc(route('welcome', 'intro'))}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(title)}</span>`;
-    const art = section.group === 'course'
-      ? `<figure class="lesson-hero lesson-hero--compact"><img src="assets/explorers/chapter-${String(section.id).padStart(2, '0')}.png" width="1536" height="864" alt="" loading="lazy" decoding="async"></figure>`
-      : '';
     const minutes = lesson.minutes ? `${lesson.minutes} ր` : '';
     const kickerMeta = [position, minutes].filter(Boolean).join(' · ');
     const deck = (first && description)
       ? `<p class="lesson-deck lesson-deck--section">${esc(description)}</p>`
       : '';
+    const chapterStripe = section.group === 'course' ? ` lesson-head--day-${section.id}` : '';
     $('#lesson').className = 'lesson-view lesson-view--video';
-    $('#lesson').innerHTML = `${art}<div class="lesson-head"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${kickerMeta ? `<span>${esc(kickerMeta)}</span>` : ''}</div><h1 class="lesson-title">${esc(title)}</h1>${deck}</div>${videoStage()}`;
+    $('#lesson').innerHTML = `<div class="lesson-head${chapterStripe}"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span>${kickerMeta ? `<span>${esc(kickerMeta)}</span>` : ''}</div><h1 class="lesson-title">${esc(title)}</h1>${deck}</div>${videoStage()}`;
     $('#reader-status').textContent = `${sectionTitle}: ${title}`;
   }
 
@@ -253,9 +254,8 @@
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = `${sectionTitle}: ${t('checkDeck')}`;
     $('#breadcrumbs').innerHTML = `<a href="${esc(route('welcome', 'intro'))}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a><span aria-hidden="true">/</span><span>${esc(t('check'))}</span>`;
-    const art = `<figure class="lesson-hero"><img src="assets/explorers/chapter-${String(section.id).padStart(2, '0')}.png" width="1536" height="864" alt="" loading="eager" decoding="async"></figure>`;
     $('#lesson').className = 'lesson-view lesson-view--quiz';
-    $('#lesson').innerHTML = `${art}<div class="lesson-head"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span><span>${t('check')}</span></div><h1 class="lesson-title">${esc(t('checkTitle'))}</h1><p class="lesson-deck lesson-deck--section">${esc(t('checkDeck'))}</p></div><div class="lesson-body">${quizMarkup()}</div>`;
+    $('#lesson').innerHTML = `<div class="lesson-head lesson-head--day-${section.id}"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span><span>${t('check')}</span></div><h1 class="lesson-title">${esc(t('checkTitle'))}</h1><p class="lesson-deck lesson-deck--section">${esc(t('checkDeck'))}</p></div><div class="lesson-body">${quizMarkup()}</div>`;
     $('#reader-status').textContent = `${sectionTitle}: ${t('check')}`;
   }
 

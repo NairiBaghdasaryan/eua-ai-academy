@@ -13,8 +13,8 @@
 .explorers-overview .curriculum-modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;margin-top:0;border:0;align-items:start}
 .chapter-card{min-width:0;overflow:hidden;background:white;border-radius:5px;box-shadow:0 6px 22px #071c3b24;transition:transform 180ms ease,box-shadow 180ms ease}
 .chapter-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px #071c3b38}
-.chapter-art-link{display:block;overflow:hidden;background:#edc34e;aspect-ratio:16/9}
-.chapter-art{display:block;width:100%;height:100%;object-fit:cover}
+.chapter-art-link{display:block;overflow:hidden;background:#edf3fc;max-height:120px;aspect-ratio:2.4/1}
+.chapter-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
 .chapter-card-body{padding:26px 25px 22px}
 .chapter-label{margin:0 0 8px;color:#29415d;font-size:.875rem}
 .chapter-card h3{margin:0 0 28px;min-height:64px;font-size:var(--type-card);line-height:1.25;letter-spacing:-.025em;color:#071c3b}
