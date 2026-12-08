@@ -1,6 +1,6 @@
 # EUA AI Academy - Landing Page
 
-Minimal bilingual academy and course-discovery experience for **ai.eua.am**.
+Minimal bilingual academy and course-discovery experience for **https://eua.academy** (GitHub Pages + custom domain).
 
 ## Structure
 
@@ -20,26 +20,11 @@ python -m http.server 8080
 
 Open http://localhost:8080
 
-## Deploy to Netlify
+## Deploy (GitHub Pages — production)
 
-1. Create site from this `landing/` folder
-2. Build command: *(none - static)*
-3. Publish directory: `.`
-4. Add custom domain `ai.eua.am`
-5. DNS: CNAME `ai` → `[your-site].netlify.app`
-
-## Deploy to Vercel
-
-```powershell
-cd landing
-npx vercel --prod
-```
-
-Add `ai.eua.am` in Vercel project settings → Domains.
-
-## Deploy to EUA server
-
-Copy contents of `landing/` to static web root for `ai.eua.am` virtual host.
+1. Commit changes under `landing/`.
+2. Push **`main`**, then sync **`gh-pages`** (site files at repo root + `CNAME` for `eua.academy`).
+3. In the repo **Settings → Pages**, set custom domain to `eua.academy` and configure DNS — see [CUSTOM-DOMAIN-EUA-ACADEMY.md](../docs/CUSTOM-DOMAIN-EUA-ACADEMY.md).
 
 ## Before go-live
 
