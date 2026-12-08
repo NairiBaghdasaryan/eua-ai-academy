@@ -114,8 +114,8 @@ function seedCatalog() {
   db.prepare("INSERT OR IGNORE INTO promo_codes (code, discount_percent, active) VALUES ('EUA100-DEMO', 100, 1)").run();
 }
 
+seedCatalog();
 seedUsers();
 seedCourseMaterials();
-seedCatalog();
 db.pragma("optimize");
 console.log(`AI Explorers ready: ${catalog.modules.length} modules, ${catalog.lesson_count} lessons, ${catalog.modules.length * 3} quiz questions`);
