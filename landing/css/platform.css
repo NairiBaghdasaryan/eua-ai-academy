@@ -545,3 +545,23 @@ a { color: var(--blue); }
 @media (max-width: 360px) {
   .dashboard-nav button { min-width: 0; padding-inline: 6px; font-size: .8rem; line-height: 1.25; white-space: normal; }
 }
+
+.dash-promo {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.dash-promo input {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.dash-enroll-error {
+  margin: 8px 0 0;
+  color: var(--danger);
+  font-size: 0.85rem;
+}

@@ -65,7 +65,7 @@
           <label for="password" data-copy="password">Password</label>
           <input type="password" id="password" autocomplete="current-password" placeholder="••••••••" data-copy-placeholder="passwordPlaceholder">
         </div>
-        <p class="auth-hint" data-copy="demoHint">Demo access: leave the fields empty and continue.</p>
+        <p class="auth-hint hidden" id="demo-hint" data-copy="demoHint">Preview only: add ?demo=1 on the static preview site.</p>
         <button type="button" class="btn btn-primary btn-full" id="btn-login" data-copy="login">Continue to academy</button>
         <p class="auth-switch"><span data-copy="noAccount">Need an account?</span> <a href="#" id="show-register" data-copy="register">Register</a></p>
       </div>
@@ -91,9 +91,17 @@
         <p class="auth-switch"><span data-copy="haveAccount">Already have an account?</span> <a href="#" id="show-login" data-copy="loginLink">Log in</a></p>
       </div>
 
+      <div id="register-success" class="hidden" role="status">
+        <p data-copy="promoIssued">Your personal promo code (save it):</p>
+        <p class="auth-promo-code" id="issued-promo-code"></p>
+        <p data-copy="promoNext">On the next page, enter this code to unlock AI Explorers.</p>
+        <button type="button" class="btn btn-primary btn-full" id="btn-continue-dashboard" data-copy="login">Continue to academy</button>
+      </div>
+
       <p class="error-msg hidden" id="auth-error" role="alert"></p>
     </div>
   </main>
+  <script src="js/platform-mode.js"></script>
   <script src="js/course-catalog.js"></script>
   <script src="js/demo-data.js"></script>
   <script src="js/login.js"></script>

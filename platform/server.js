@@ -2,6 +2,7 @@ const express = require("express");
 const session = require("express-session");
 const cookieParser = require("cookie-parser");
 const bcrypt = require("bcryptjs");
+const crypto = require("crypto");
 const path = require("path");
 const db = require("./db");
 require("./seed");
@@ -10,7 +11,9 @@ const LANDING_DIR = path.join(__dirname, "..", "landing");
 const PLATFORM_PUBLIC_DIR = path.join(__dirname, "public");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 8080;
+const ISSUE_PROMO_ON_REGISTER = process.env.ISSUE_PROMO_ON_REGISTER !== "0";
 const PASS_THRESHOLD = 0.7;
 const PAYMENT_CHECKOUT_URL = process.env.PAYMENT_CHECKOUT_URL || "";
 
@@ -29,7 +32,12 @@ app.use(
     secret: process.env.SESSION_SECRET || "eua-ai-change-in-production",
     resave: false,
     saveUninitialized: false,
-    cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true },
+    cookie: {
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+    },
   })
 );
 app.use(express.static(LANDING_DIR));
@@ -67,6 +75,15 @@ function youtubeEmbedUrl(url) {
 
 // --- Auth ---
 
+function createPersonalPromoCode(userId) {
+  const code = `EXPLORERS-${userId}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+  db.prepare(`
+    INSERT INTO promo_codes (code, discount_percent, active, max_uses)
+  VALUES (?, 100, 1, 1)
+  `).run(code);
+  return code;
+}
+
 app.post("/api/auth/register", (req, res) => {
   const email = cleanText(req.body.email, 254).toLowerCase();
   const password = typeof req.body.password === "string" ? req.body.password : "";
@@ -87,7 +104,8 @@ app.post("/api/auth/register", (req, res) => {
   req.session.userId = r.lastInsertRowid;
   req.session.role = "student";
   req.session.name = name;
-  res.json({ ok: true, name });
+  const promo_code = ISSUE_PROMO_ON_REGISTER ? createPersonalPromoCode(r.lastInsertRowid) : null;
+  res.json({ ok: true, name, promo_code });
 });
 
 app.post("/api/auth/login", (req, res) => {
@@ -448,6 +466,45 @@ app.put("/api/admin/quiz/:questionId", requireAdmin, (req, res) => {
     "UPDATE quiz_questions SET question_en = ?, question_hy = ?, options_json = ?, options_hy_json = ?, correct_index = ? WHERE id = ?"
   ).run(question_en, question_hy, JSON.stringify(options), JSON.stringify(localizedOptions), correct_index, id);
   res.json({ ok: true });
+});
+
+app.get("/api/admin/students", requireAdmin, (req, res) => {
+  const students = db.prepare(`
+    SELECT u.id, u.email, u.first_name, u.last_name, u.name, u.phone, u.created_at,
+           e.status AS enrollment_status, e.promo_code, e.enrolled_at
+    FROM users u
+    LEFT JOIN enrollments e ON e.user_id = u.id AND e.course_slug = 'ai-explorers'
+    WHERE u.role = 'student'
+    ORDER BY datetime(u.created_at) DESC
+  `).all();
+  res.json({ students });
+});
+
+app.post("/api/admin/promo-codes", requireAdmin, (req, res) => {
+  const code = cleanText(req.body.code, 80).toUpperCase();
+  const discount = Number.parseInt(req.body.discount_percent, 10);
+  const maxUses = req.body.max_uses == null || req.body.max_uses === ""
+    ? null
+    : Number.parseInt(req.body.max_uses, 10);
+  if (!code || Number.isNaN(discount) || discount < 0 || discount > 100)
+    return res.status(400).json({ error: "Code and discount_percent (0–100) are required" });
+  db.prepare(`
+    INSERT INTO promo_codes (code, discount_percent, active, max_uses)
+    VALUES (?, ?, 1, ?)
+    ON CONFLICT(code) DO UPDATE SET
+      discount_percent = excluded.discount_percent,
+      active = 1,
+      max_uses = excluded.max_uses
+  `).run(code, discount, maxUses);
+  res.json({ ok: true, code });
+});
+
+app.get("/api/admin/promo-codes", requireAdmin, (req, res) => {
+  const codes = db.prepare(`
+    SELECT code, discount_percent, active, max_uses, use_count, expires_at
+    FROM promo_codes ORDER BY code
+  `).all();
+  res.json({ codes });
 });
 
 app.get("/api/admin/stats", requireAdmin, (req, res) => {

@@ -31,7 +31,8 @@
       availableTitle: "Open for enrollment", comingTitle: "Coming soon", comingCopy: "We will let you know when these courses open.",
       emptyTitle: "No courses yet", emptyCopy: "Choose a course from the academy catalogue to begin.", browse: "Browse all courses",
       modules: "modules", tests: "tests", video: "video", slides: "slides & reading",
-      loadError: "We could not load your courses. Check your connection and try again.", retry: "Try again"
+      loadError: "We could not load your courses. Check your connection and try again.", retry: "Try again",
+      promoLabel: "Promo code", promoPlaceholder: "Enter code", enrollError: "Enrollment failed. Check the promo code."
     },
     hy: {
       skip: "Անցնել բովանդակությանը", brand: "ՀԵՀ ԱԲ ակադեմիա", myCourses: "Իմ դասընթացները", profile: "Անձնական տվյալներ", logout: "Ելք", account: "Հաշիվ",
@@ -53,7 +54,8 @@
       availableTitle: "Բաց է գրանցման համար", comingTitle: "Շուտով", comingCopy: "Կտեղեկացնենք, երբ այս դասընթացները բացվեն։",
       emptyTitle: "Դեռ դասընթաց չկա", emptyCopy: "Սկսելու համար ընտրեք դասընթաց ակադեմիայի ցանկից։", browse: "Դիտել բոլոր դասընթացները",
       modules: "մոդուլ", tests: "թեստ", video: "տեսանյութ", slides: "սլայդներ և տեքստ",
-      loadError: "Չհաջողվեց բեռնել ձեր դասընթացները։ Ստուգեք կապը և կրկին փորձեք։", retry: "Կրկին փորձել"
+      loadError: "Չհաջողվեց բեռնել ձեր դասընթացները։ Ստուգեք կապը և կրկին փորձեք։", retry: "Կրկին փորձել",
+      promoLabel: "Զեղչի կոդ", promoPlaceholder: "Մուտքագրեք կոդը", enrollError: "Գրանցումը չհաջողվեց։ Ստուգեք զեղչի կոդը։"
     }
   }[language];
 
@@ -83,15 +85,16 @@
         ...options
       });
       const data = await response.json().catch(() => ({}));
-      if (response.status === 401) {
+      if (response.status === 401) throw new Error(data.error || ui.failed);
+      if (!response.ok) throw new Error(data.error || ui.failed);
+      if (window.EuaPlatform) window.EuaPlatform._apiLive = true;
+      return data;
+    } catch (error) {
+      if (window.EuaPlatform?.allowDemo()) {
         window.EuaDemo?.enterDemo();
         return window.EuaDemo.handle(path, options);
       }
-      if (!response.ok) throw new Error(data.error || ui.failed);
-      return data;
-    } catch (_error) {
-      window.EuaDemo?.enterDemo();
-      return window.EuaDemo.handle(path, options);
+      throw error;
     }
   }
 
@@ -245,6 +248,10 @@
 
   function cardMarkup(course, enrolled) {
     const [title, audience, summary] = localized(course);
+    const needsPromo = !enrolled && course.slug === EXPLORERS;
+    const promoField = needsPromo
+      ? `<label class="dash-promo"><span>${ui.promoLabel}</span><input type="text" data-promo-for="${escapeHtml(course.slug)}" autocomplete="off" placeholder="${escapeHtml(ui.promoPlaceholder)}" maxlength="80"></label><p class="dash-enroll-error hidden" data-enroll-error="${escapeHtml(course.slug)}" role="alert"></p>`
+      : "";
     const action = enrolled
       ? `<a class="btn btn-primary" href="course.html?lang=hy">${ui.continueCourse}</a>${telegramLink(course)}`
       : `<button class="btn btn-primary" type="button" data-enroll="${escapeHtml(course.slug)}">${ui.enroll}</button>`;
@@ -253,6 +260,7 @@
       <h3>${escapeHtml(title)}</h3>
       <p>${escapeHtml(summary)}</p>
       <div class="course-meta">${courseMeta(course)}</div>
+      ${promoField}
       <div class="dashboard-card-actions">${action}</div>
     </article>`;
   }
@@ -311,19 +319,51 @@
     container.innerHTML = html;
     container.querySelectorAll("[data-enroll]").forEach((button) => button.addEventListener("click", () => enroll(button.dataset.enroll)));
     updateStatus(enrolled.length, progress);
+    prefillPromoAndMaybeEnroll();
+  }
+
+  function promoFor(courseSlug) {
+    const input = document.querySelector(`[data-promo-for="${courseSlug}"]`);
+    let code = input?.value.trim() || "";
+    if (!code) {
+      try { code = sessionStorage.getItem("eua-pending-promo") || ""; } catch (_error) { /* optional */ }
+    }
+    return code;
   }
 
   async function enroll(courseSlug) {
+    const errorEl = document.querySelector(`[data-enroll-error="${courseSlug}"]`);
+    errorEl?.classList.add("hidden");
+    const promo_code = courseSlug === EXPLORERS ? promoFor(courseSlug) : "";
+    if (courseSlug === EXPLORERS && !promo_code) {
+      if (errorEl) { errorEl.textContent = ui.promoPlaceholder; errorEl.classList.remove("hidden"); }
+      document.querySelector(`[data-promo-for="${courseSlug}"]`)?.focus();
+      return;
+    }
     try {
       await api("/api/enrollments", {
         method: "POST",
-        body: JSON.stringify({ course_slug: courseSlug, promo_code: "" })
+        body: JSON.stringify({ course_slug: courseSlug, promo_code })
       });
+      try { sessionStorage.removeItem("eua-pending-promo"); } catch (_error) { /* optional */ }
       profile = await api("/api/profile");
       renderCourses();
     } catch (error) {
-      console.error(error);
+      if (errorEl) { errorEl.textContent = error.message || ui.enrollError; errorEl.classList.remove("hidden"); }
     }
+  }
+
+  function prefillPromoAndMaybeEnroll() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("enroll") !== EXPLORERS) return;
+    try {
+      const pending = sessionStorage.getItem("eua-pending-promo");
+      if (pending) {
+        const input = document.querySelector(`[data-promo-for="${EXPLORERS}"]`);
+        if (input && !input.value) input.value = pending;
+      }
+    } catch (_error) { /* optional */ }
+    if (params.get("auto") === "1") enroll(EXPLORERS);
   }
 
   function populateProfile() {
@@ -426,11 +466,6 @@
       $("dashboard-learning").innerHTML = `<div class="dash-empty" role="alert"><p>${ui.loadError}</p><button class="btn btn-primary" type="button" id="retry-load">${ui.retry}</button></div>`;
       $("retry-load").addEventListener("click", load);
     });
-  }
-
-  if (!window.EuaDemo?.isDemo()) {
-    /* Static hosting has no account API: the dashboard runs as the labelled demo. */
-    if (/\.github\.io$/i.test(location.hostname)) window.EuaDemo?.enterDemo();
   }
 
   /* Returning from a lesson (including via the back button) should show fresh progress. */

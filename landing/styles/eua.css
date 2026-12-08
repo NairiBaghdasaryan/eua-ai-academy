@@ -2071,6 +2071,20 @@ html[lang="hy"] .auth-aside h1 {
   font-size: 0.86rem;
 }
 
+.auth-promo-code {
+  margin: 12px 0;
+  padding: 14px 16px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: #0d2d58;
+  background: #f3ecd4;
+  border: 1px dashed #c9a227;
+  border-radius: 10px;
+  user-select: all;
+}
+
 @media (max-width: 920px) {
   .auth-main {
     grid-template-columns: 1fr;

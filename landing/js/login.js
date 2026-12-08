@@ -3,6 +3,7 @@
 
   let language = localStorage.getItem("eua-ai-language") === "en" ? "en" : "hy";
   let mode = "login";
+  const EXPLORERS = "ai-explorers";
   const copy = {
     en: {
       skip: "Skip to log in",
@@ -21,14 +22,18 @@
       formEyebrow: "My academy",
       title: "Log in",
       titleRegister: "Create your account",
-      lead: "Enter the demo academy with one click, or sign in with your account when the platform is available.",
-      leadRegister: "Create an account for the full platform. On this demo site, registration opens the shared academy.",
+      lead: "Sign in with the email and password you used when registering.",
+      leadRegister: "Register with your name and email. You will receive a personal promo code to unlock AI Explorers.",
       email: "Email",
       emailRequired: "Email",
       emailPlaceholder: "name@example.com",
       password: "Password",
       passwordPlaceholder: "••••••••",
-      demoHint: "Demo access: leave the fields empty and continue.",
+      demoHint: "Preview only: add ?demo=1 to the URL on the static preview site.",
+      requiredLogin: "Enter your email and password.",
+      requiredRegister: "Fill in name, email, and a password of at least 6 characters.",
+      promoIssued: "Your personal promo code (save it):",
+      promoNext: "On the next page, enter this code to unlock AI Explorers.",
       login: "Continue to academy",
       loginLink: "Log in",
       noAccount: "Need an account?",
@@ -58,14 +63,18 @@
       formEyebrow: "Իմ ակադեմիան",
       title: "Մուտք",
       titleRegister: "Ստեղծել հաշիվ",
-      lead: "Մեկ սեղմումով մտեք դեմո ակադեմիա, կամ մուտք գործեք ձեր հաշվով, երբ հարթակը հասանելի է։",
-      leadRegister: "Ստեղծեք հաշիվ ամբողջական հարթակի համար։ Այս դեմո կայքում գրանցումը բացում է համօգտագործվող ակադեմիան։",
+      lead: "Մուտք գործեք գրանցման ժամանակ օգտագործած էլ. փոստով և գաղտնաբառով։",
+      leadRegister: "Գրանցվեք անունով և էլ. փոստով։ Կստանաք անձնական զեղչի կոդ՝ «ԱԲ բացահայտողներ»-ը բացելու համար։",
       email: "Էլ. փոստ",
       emailRequired: "Էլ. փոստ",
       emailPlaceholder: "name@example.com",
       password: "Գաղտնաբառ",
       passwordPlaceholder: "••••••••",
-      demoHint: "Դեմո մուտք․ դաշտերը թողեք դատարկ և շարունակեք։",
+      demoHint: "Միայն նախադիտման համար․ ավելացրեք ?demo=1 հղման վերջում (GitHub Pages)։",
+      requiredLogin: "Մուտքագրեք էլ. փոստը և գաղտնաբառը։",
+      requiredRegister: "Լրացրեք անունը, էլ. փոստը և առնվազն 6 նիշանոց գաղտնաբառը։",
+      promoIssued: "Ձեր անձնական զեղչի կոդը (պահպանեք).",
+      promoNext: "Հաջորդ էջում մուտքագրեք այս կոդը՝ «ԱԲ բացահայտողներ»-ը բացելու համար։",
       login: "Շարունակել դեպի ակադեմիա",
       loginLink: "Մուտք",
       noAccount: "Հաշիվ պե՞տք է։",
@@ -140,6 +149,10 @@
   }
 
   function enterDemoAcademy() {
+    if (!window.EuaPlatform?.allowDemo()) {
+      showError(copy[language].failed);
+      return;
+    }
     window.EuaDemo?.enterDemo();
     window.location.href = destination();
   }
@@ -178,7 +191,7 @@
     const password = document.getElementById("password")?.value || "";
 
     if (!email || !password) {
-      enterDemoAcademy();
+      showError(copy[language].requiredLogin);
       return;
     }
 
@@ -196,7 +209,47 @@
   });
 
   document.getElementById("btn-register")?.addEventListener("click", async () => {
-    enterDemoAcademy();
+    const firstName = document.getElementById("reg-first-name")?.value.trim() || "";
+    const lastName = document.getElementById("reg-last-name")?.value.trim() || "";
+    const email = document.getElementById("reg-email")?.value.trim() || "";
+    const password = document.getElementById("reg-password")?.value || "";
+    if (!firstName || !lastName || !email || password.length < 6) {
+      showError(copy[language].requiredRegister);
+      return;
+    }
+    try {
+      const data = await api("/api/auth/register", {
+        method: "POST",
+        body: JSON.stringify({
+          first_name: firstName,
+          last_name: lastName,
+          email,
+          password,
+          name: `${firstName} ${lastName}`.trim()
+        })
+      });
+      window.EuaDemo?.exitDemo();
+      if (data.promo_code) {
+        try { sessionStorage.setItem("eua-pending-promo", data.promo_code); } catch (_error) { /* optional */ }
+        const success = document.getElementById("register-success");
+        const codeEl = document.getElementById("issued-promo-code");
+        if (success && codeEl) {
+          document.getElementById("login-panel")?.classList.add("hidden");
+          document.getElementById("register-panel")?.classList.add("hidden");
+          codeEl.textContent = data.promo_code;
+          success.classList.remove("hidden");
+          return;
+        }
+      }
+      window.location.href = `dashboard.html?enroll=${EXPLORERS}`;
+    } catch (error) {
+      if (error.message === "offline") enterDemoAcademy();
+      else showError(error.message);
+    }
+  });
+
+  document.getElementById("btn-continue-dashboard")?.addEventListener("click", () => {
+    window.location.href = `dashboard.html?enroll=${EXPLORERS}`;
   });
 
   document.getElementById("login-panel")?.addEventListener("keydown", (e) => {
@@ -214,6 +267,7 @@
   });
 
   applyLanguage();
+  if (window.EuaPlatform?.allowDemo()) document.getElementById("demo-hint")?.classList.remove("hidden");
 
   if (window.EuaDemo?.isDemo()) {
     window.location.href = destination();

@@ -25,8 +25,14 @@ npm start
 2. Paste YouTube URL for each lesson → Save
 3. Students watch at `/#curriculum`
 
+## Accounts and promo codes
+
+- **Register** (`/login.html`) stores `first_name`, `last_name`, `email` in SQLite and returns a **personal 100% promo code** (one use).
+- **Dashboard** — enter the code to enroll in **AI Explorers** (`POST /api/enrollments`).
+- **Admin** — `GET /api/admin/students`, `GET|POST /api/admin/promo-codes`.
+
 ## Deploy
 
-Set `SESSION_SECRET` in production. Point `learn.ai.eua.am` or `ai.eua.am` to this Node process behind nginx with HTTPS.
+**Production (real users):** run this server on a VPS; point **eua.academy** DNS to the server (not GitHub Pages). See [PRODUCTION-HOSTING.md](../docs/PRODUCTION-HOSTING.md).
 
-Database: `platform/data/eua-ai.db` - back up regularly.
+Set `SESSION_SECRET` and `NODE_ENV=production`. Database: `platform/data/eua-ai.db` — back up regularly.
