@@ -25,7 +25,7 @@
         <p class="auth-lead">Paste YouTube links for each lesson. Changes appear instantly for students.</p>
         <div class="form-group">
           <label for="admin-email">Email</label>
-          <input type="email" id="admin-email" value="admin@eua.am">
+          <input type="email" id="admin-email" autocomplete="username">
         </div>
         <div class="form-group">
           <label for="admin-password">Password</label>
@@ -71,6 +71,29 @@
               </tr>
             </thead>
             <tbody id="lessons-body"></tbody>
+          </table>
+        </div>
+
+        <div class="section-heading" id="students">
+          <p class="eyebrow">Learners</p>
+          <h2>Registered users</h2>
+          <p>Everyone who created an account, newest first, with their AI Explorers enrollment.</p>
+          <p><button type="button" class="btn btn-secondary" id="btn-export-students">Download CSV</button></p>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="students-table">
+            <thead>
+              <tr>
+                <th>First name</th>
+                <th>Last name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Registered (UTC)</th>
+                <th>AI Explorers</th>
+                <th>Promo code used</th>
+              </tr>
+            </thead>
+            <tbody id="students-body"></tbody>
           </table>
         </div>
       </div>

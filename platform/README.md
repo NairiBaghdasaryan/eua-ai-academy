@@ -17,7 +17,7 @@ npm start
 | http://localhost:8080/login.html | Student login |
 | http://localhost:8080/admin.html | Admin - YouTube URLs |
 
-**Admin:** `admin@eua.am` / `admin123`
+**Local demo accounts** (created in development only, never in production): admin `admin@eua.am` / `admin123`, student `student@eua.am` / `student123`.
 
 ## Admin workflow
 
@@ -27,12 +27,12 @@ npm start
 
 ## Accounts and promo codes
 
-- **Register** (`/login.html`) stores `first_name`, `last_name`, `email` in SQLite and returns a **personal 100% promo code** (one use).
-- **Dashboard** — enter the code to enroll in **AI Explorers** (`POST /api/enrollments`).
+- **Register** (`/login.html`) stores `first_name`, `last_name`, `email` in SQLite.
+- **Dashboard** — enter the shared promo code `EUA2027AI` to enroll in **AI Explorers** (`POST /api/enrollments`).
 - **Admin** — `GET /api/admin/students`, `GET|POST /api/admin/promo-codes`.
 
 ## Deploy
 
 **Production (real users):** run this server on a VPS; point **eua.academy** DNS to the server (not GitHub Pages). See [PRODUCTION-HOSTING.md](../docs/PRODUCTION-HOSTING.md).
 
-Set `SESSION_SECRET` and `NODE_ENV=production`. Database: `platform/data/eua-ai.db` — back up regularly.
+Set `NODE_ENV=production`, `SESSION_SECRET` (32+ characters), and `ADMIN_EMAIL` / `ADMIN_PASSWORD` for the first admin; the server refuses to start in production without them. Database: `platform/data/eua-ai.db` — back up regularly.

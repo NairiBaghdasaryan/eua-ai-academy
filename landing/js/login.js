@@ -23,7 +23,7 @@
       title: "Log in",
       titleRegister: "Create your account",
       lead: "Sign in with the email and password you used when registering.",
-      leadRegister: "Register with your name and email. You will receive a personal promo code to unlock AI Explorers.",
+      leadRegister: "Register with your name and email. On the next page, enter your promo code to unlock AI Explorers.",
       email: "Email",
       emailRequired: "Email",
       emailPlaceholder: "name@example.com",
@@ -44,6 +44,7 @@
       create: "Create account",
       haveAccount: "Already have an account?",
       failed: "Request failed",
+      tooMany: "Too many attempts. Please wait a few minutes and try again.",
       offline: "Opening the shared demo…"
     },
     hy: {
@@ -64,7 +65,7 @@
       title: "Մուտք",
       titleRegister: "Ստեղծել հաշիվ",
       lead: "Մուտք գործեք գրանցման ժամանակ օգտագործած էլ. փոստով և գաղտնաբառով։",
-      leadRegister: "Գրանցվեք անունով և էլ. փոստով։ Կստանաք անձնական զեղչի կոդ՝ «ԱԲ բացահայտողներ»-ը բացելու համար։",
+      leadRegister: "Գրանցվեք անունով և էլ. փոստով։ Հաջորդ էջում մուտքագրեք ձեր զեղչի կոդը՝ «ԱԲ բացահայտողներ»-ը բացելու համար։",
       email: "Էլ. փոստ",
       emailRequired: "Էլ. փոստ",
       emailPlaceholder: "name@example.com",
@@ -85,6 +86,7 @@
       create: "Ստեղծել հաշիվ",
       haveAccount: "Արդեն ունե՞ք հաշիվ։",
       failed: "Հարցումը չհաջողվեց",
+      tooMany: "Չափազանց շատ փորձեր։ Սպասեք մի քանի րոպե և նորից փորձեք։",
       offline: "Բացվում է համօգտագործվող դեմոն…"
     }
   };
@@ -170,6 +172,7 @@
     }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
+      if (res.status === 429) throw new Error(copy[language].tooMany);
       if (res.status === 404 || res.status >= 500) throw new Error("offline");
       throw new Error(data.error || copy[language].failed);
     }

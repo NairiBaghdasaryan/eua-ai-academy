@@ -2,12 +2,60 @@ const bcrypt = require("bcryptjs");
 const db = require("./db");
 const catalog = require("../landing/js/course-catalog");
 
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
+// Shared 100% code for AI Explorers (codes are matched case-insensitively).
+const SHARED_PROMO_CODE = "EUA2027AI";
+const DEMO_ACCOUNTS = [
+  ["admin@eua.am", "admin123"],
+  ["student@eua.am", "student123"]
+];
+
+function refuseToStart(message) {
+  console.error(`Refusing to start: ${message}`);
+  process.exit(1);
+}
+
+// Production never creates accounts with published passwords. The first admin comes from
+// ADMIN_EMAIL / ADMIN_PASSWORD, and demo accounts left over from a development database
+// are either re-secured (admin) or locked (student).
+function seedProductionUsers() {
+  const adminEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || "";
+  const passwordUsable = adminPassword.length >= 12;
+  const setHash = db.prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+
+  for (const [email, password] of DEMO_ACCOUNTS) {
+    const user = db.prepare("SELECT id, role, password_hash FROM users WHERE email = ?").get(email);
+    if (!user || !bcrypt.compareSync(password, user.password_hash)) continue;
+    if (user.role === "admin") {
+      if (!passwordUsable)
+        refuseToStart(`${email} still has the default password. Set ADMIN_PASSWORD (at least 12 characters) to replace it.`);
+      setHash.run(bcrypt.hashSync(adminPassword, 10), user.id);
+      console.log(`Replaced the default password for ${email} with ADMIN_PASSWORD.`);
+    } else {
+      setHash.run(bcrypt.hashSync(require("crypto").randomBytes(32).toString("hex"), 10), user.id);
+      console.log(`Locked demo account ${email} (it had the published demo password).`);
+    }
+  }
+
+  if (db.prepare("SELECT COUNT(*) AS c FROM users WHERE role = 'admin'").get().c > 0) return;
+  if (!adminEmail || !passwordUsable)
+    refuseToStart("no admin account exists. Set ADMIN_EMAIL and ADMIN_PASSWORD (at least 12 characters) to create one.");
+  const existing = db.prepare("SELECT id FROM users WHERE email = ? COLLATE NOCASE").get(adminEmail);
+  if (existing) refuseToStart(`ADMIN_EMAIL ${adminEmail} already belongs to a non-admin account.`);
+  db.prepare("INSERT INTO users (email, password_hash, name, role) VALUES (?, ?, ?, 'admin')")
+    .run(adminEmail, bcrypt.hashSync(adminPassword, 10), "Platform Admin");
+  console.log(`Created admin ${adminEmail} from ADMIN_EMAIL / ADMIN_PASSWORD.`);
+}
+
 function seedUsers() {
+  if (IS_PRODUCTION) return seedProductionUsers();
+
   if (db.prepare("SELECT COUNT(*) AS c FROM users").get().c === 0) {
     const hash = bcrypt.hashSync("admin123", 10);
     db.prepare("INSERT INTO users (email, password_hash, name, role) VALUES (?, ?, ?, ?)")
       .run("admin@eua.am", hash, "Platform Admin", "admin");
-    console.log("Created admin: admin@eua.am / admin123  (change before production!)");
+    console.log("Created local demo admin: admin@eua.am / admin123");
   }
 
   const studentEmail = "student@eua.am";
@@ -17,8 +65,8 @@ function seedUsers() {
     ).run(studentEmail, bcrypt.hashSync("student123", 10), "Test Student", "Test", "Student");
     db.prepare(`
       INSERT OR IGNORE INTO enrollments (user_id, course_slug, status, payment_status, amount_amd, promo_code)
-      VALUES (?, 'ai-explorers', 'active', 'discounted', 0, 'EUA100-DEMO')
-    `).run(result.lastInsertRowid);
+      VALUES (?, 'ai-explorers', 'active', 'discounted', 0, ?)
+    `).run(result.lastInsertRowid, SHARED_PROMO_CODE);
     console.log("Created student: student@eua.am / student123");
   }
 }
@@ -111,7 +159,9 @@ function seedCatalog() {
     ["government", "AI for Public Sector & Governance", "Public service professionals", "coming_soon", "Apply AI responsibly in public-sector work.", 270, 5, 14, 5, 65000, 4]
   ].forEach((course) => upsertCourse.run(...course));
 
-  db.prepare("INSERT OR IGNORE INTO promo_codes (code, discount_percent, active) VALUES ('EUA100-DEMO', 100, 1)").run();
+  db.prepare("INSERT OR IGNORE INTO promo_codes (code, discount_percent, active) VALUES (?, 100, 1)").run(SHARED_PROMO_CODE);
+  // Retire the earlier shared code; enrollments already made with it stay active.
+  db.prepare("UPDATE promo_codes SET active = 0 WHERE code = 'EUA100-DEMO'").run();
 }
 
 seedCatalog();

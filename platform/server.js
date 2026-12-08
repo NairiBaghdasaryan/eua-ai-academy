@@ -5,7 +5,16 @@ const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
 const path = require("path");
 const db = require("./db");
+
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
+const SESSION_SECRET = process.env.SESSION_SECRET || "";
+if (IS_PRODUCTION && SESSION_SECRET.length < 32) {
+  console.error("Refusing to start: set SESSION_SECRET to a random value of at least 32 characters in production.");
+  process.exit(1);
+}
+
 require("./seed");
+const SqliteSessionStore = require("./session-store");
 
 const LANDING_DIR = path.join(__dirname, "..", "landing");
 const PLATFORM_PUBLIC_DIR = path.join(__dirname, "public");
@@ -13,7 +22,8 @@ const PLATFORM_PUBLIC_DIR = path.join(__dirname, "public");
 const app = express();
 app.set("trust proxy", 1);
 const PORT = process.env.PORT || 8080;
-const ISSUE_PROMO_ON_REGISTER = process.env.ISSUE_PROMO_ON_REGISTER !== "0";
+// Off by default: learners enrol with the shared code from seed.js, not a per-user one.
+const ISSUE_PROMO_ON_REGISTER = process.env.ISSUE_PROMO_ON_REGISTER === "1";
 const PASS_THRESHOLD = 0.7;
 const PAYMENT_CHECKOUT_URL = process.env.PAYMENT_CHECKOUT_URL || "";
 
@@ -29,13 +39,14 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || "eua-ai-change-in-production",
+    store: new SqliteSessionStore(),
+    secret: SESSION_SECRET || "eua-ai-local-development-only",
     resave: false,
     saveUninitialized: false,
     cookie: {
       maxAge: 7 * 24 * 60 * 60 * 1000,
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: IS_PRODUCTION,
       sameSite: "lax",
     },
   })
@@ -84,6 +95,56 @@ function createPersonalPromoCode(userId) {
   return code;
 }
 
+// In-memory attempt counter: enough for one server process, resets on restart.
+function createLimiter(maxAttempts, windowMs) {
+  const hits = new Map();
+  setInterval(() => {
+    const now = Date.now();
+    for (const [key, entry] of hits) if (entry.resetAt <= now) hits.delete(key);
+  }, windowMs).unref();
+  return {
+    blocked(key) {
+      const entry = hits.get(key);
+      return !!entry && entry.resetAt > Date.now() && entry.count >= maxAttempts;
+    },
+    hit(key) {
+      const now = Date.now();
+      const entry = hits.get(key);
+      if (!entry || entry.resetAt <= now) hits.set(key, { count: 1, resetAt: now + windowMs });
+      else entry.count += 1;
+    },
+    clear(key) {
+      hits.delete(key);
+    },
+  };
+}
+
+const FIFTEEN_MINUTES = 15 * 60 * 1000;
+const loginFailuresByEmail = createLimiter(10, FIFTEEN_MINUTES);
+const loginFailuresByIp = createLimiter(50, FIFTEEN_MINUTES);
+const registrationsByIp = createLimiter(20, 60 * 60 * 1000);
+
+function tooManyAttempts(res) {
+  return res.status(429).json({
+    error: "Too many attempts. Please wait a few minutes and try again.",
+    code: "RATE_LIMITED",
+  });
+}
+
+// Issue a fresh session id on sign-in so a pre-login cookie cannot be reused.
+function startSession(req, res, user, done) {
+  req.session.regenerate((error) => {
+    if (error) return res.status(500).json({ error: "Could not start session" });
+    req.session.userId = user.id;
+    req.session.role = user.role;
+    req.session.name = user.name;
+    req.session.save((saveError) => {
+      if (saveError) return res.status(500).json({ error: "Could not start session" });
+      done();
+    });
+  });
+}
+
 app.post("/api/auth/register", (req, res) => {
   const email = cleanText(req.body.email, 254).toLowerCase();
   const password = typeof req.body.password === "string" ? req.body.password : "";
@@ -95,32 +156,45 @@ app.post("/api/auth/register", (req, res) => {
   if (!validEmail(email)) return res.status(400).json({ error: "Enter a valid email address" });
   if (password.length < 6)
     return res.status(400).json({ error: "Password must be at least 6 characters" });
-  const existing = db.prepare("SELECT id FROM users WHERE email = ?").get(email);
+  if (registrationsByIp.blocked(req.ip)) return tooManyAttempts(res);
+  const existing = db.prepare("SELECT id FROM users WHERE email = ? COLLATE NOCASE").get(email);
   if (existing) return res.status(409).json({ error: "Email already registered" });
+  registrationsByIp.hit(req.ip);
   const hash = bcrypt.hashSync(password, 10);
   const r = db
     .prepare("INSERT INTO users (email, password_hash, name, first_name, last_name, role) VALUES (?, ?, ?, ?, ?, 'student')")
     .run(email, hash, name, firstName || null, lastName || null);
-  req.session.userId = r.lastInsertRowid;
-  req.session.role = "student";
-  req.session.name = name;
   const promo_code = ISSUE_PROMO_ON_REGISTER ? createPersonalPromoCode(r.lastInsertRowid) : null;
-  res.json({ ok: true, name, promo_code });
+  startSession(req, res, { id: r.lastInsertRowid, role: "student", name }, () =>
+    res.json({ ok: true, name, promo_code })
+  );
 });
 
 app.post("/api/auth/login", (req, res) => {
-  const { email, password } = req.body;
-  const user = db.prepare("SELECT * FROM users WHERE email = ?").get(email);
-  if (!user || !bcrypt.compareSync(password, user.password_hash))
+  const email = cleanText(req.body.email, 254).toLowerCase();
+  const password = typeof req.body.password === "string" ? req.body.password : "";
+  if (!email || !password)
+    return res.status(400).json({ error: "Email and password required" });
+  // COLLATE NOCASE also matches accounts stored before emails were lowercased.
+  if (loginFailuresByEmail.blocked(email) || loginFailuresByIp.blocked(req.ip))
+    return tooManyAttempts(res);
+  const user = db.prepare("SELECT * FROM users WHERE email = ? COLLATE NOCASE").get(email);
+  if (!user || !bcrypt.compareSync(password, user.password_hash)) {
+    loginFailuresByEmail.hit(email);
+    loginFailuresByIp.hit(req.ip);
     return res.status(401).json({ error: "Invalid email or password" });
-  req.session.userId = user.id;
-  req.session.role = user.role;
-  req.session.name = user.name;
-  res.json({ ok: true, name: user.name, role: user.role });
+  }
+  loginFailuresByEmail.clear(email);
+  startSession(req, res, user, () =>
+    res.json({ ok: true, name: user.name, role: user.role })
+  );
 });
 
 app.post("/api/auth/logout", (req, res) => {
-  req.session.destroy(() => res.json({ ok: true }));
+  req.session.destroy(() => {
+    res.clearCookie("connect.sid");
+    res.json({ ok: true });
+  });
 });
 
 app.get("/api/auth/me", (req, res) => {
@@ -521,7 +595,17 @@ app.get("/api/admin/modules", requireAdmin, (req, res) => {
   res.json({ modules: db.prepare("SELECT * FROM modules WHERE active = 1 ORDER BY sort_order").all() });
 });
 
-app.listen(PORT, () => {
+// API errors are always JSON, never an HTML stack trace.
+app.use("/api", (_req, res) => res.status(404).json({ error: "Not found" }));
+app.use((error, req, res, next) => {
+  if (res.headersSent || !req.path.startsWith("/api/")) return next(error);
+  const status = error.status >= 400 && error.status < 500 ? error.status : 500;
+  if (status === 500) console.error(error);
+  res.status(status).json({ error: status === 500 ? "Server error" : "Invalid request" });
+});
+
+// HOST=127.0.0.1 keeps the app reachable only through the HTTPS proxy on the same machine.
+app.listen(PORT, process.env.HOST || "0.0.0.0", () => {
   console.log(`EUA AI Academy running at http://localhost:${PORT}`);
   console.log(`  Academy: http://localhost:${PORT}/`);
   console.log(`  Learning: http://localhost:${PORT}/course.html`);

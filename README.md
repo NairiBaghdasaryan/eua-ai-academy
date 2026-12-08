@@ -41,7 +41,7 @@ Open **http://localhost:8080** — everything on one site:
 | http://localhost:8080/login.html | Student login |
 | http://localhost:8080/admin.html | Admin — paste YouTube links |
 
-Admin: `admin@eua.am` / `admin123`
+Local demo admin (development only): `admin@eua.am` / `admin123`. Production admin comes from `ADMIN_EMAIL` / `ADMIN_PASSWORD` — see [docs/PRODUCTION-HOSTING.md](docs/PRODUCTION-HOSTING.md).
 
 ## Execution guides
 
