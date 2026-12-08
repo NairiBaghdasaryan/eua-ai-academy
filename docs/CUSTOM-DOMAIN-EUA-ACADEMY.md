@@ -15,6 +15,40 @@ Optional: add `www.eua.academy` as a second custom domain in the same panel afte
 
 Use the registrar where **eua.academy** was purchased (e.g. Namecheap, Cloudflare, AWS Route 53).
 
+### Namecheap (step by step)
+
+1. Sign in at [namecheap.com](https://www.namecheap.com) → **Domain List** → **Manage** next to **eua.academy**.
+2. Open the **Advanced DNS** tab.
+3. In **HOST RECORDS**, remove or edit anything that blocks GitHub:
+   - Delete **URL Redirect** rows for `@` or `www` (parking / “redirect to www”) if present.
+   - Delete old **A** / **CNAME** for `@` or `www` that point somewhere else (unless you use them for email only — see below).
+4. Add **four A records** for the apex (click **Add New Record** for each):
+
+   | Type | Host | Value | TTL |
+   |------|------|--------|-----|
+   | A Record | `@` | `185.199.108.153` | Automatic |
+   | A Record | `@` | `185.199.109.153` | Automatic |
+   | A Record | `@` | `185.199.110.153` | Automatic |
+   | A Record | `@` | `185.199.111.153` | Automatic |
+
+   In Namecheap, **Host** is literally `@` for the bare domain `eua.academy`.
+
+5. *(Optional)* **www** → GitHub: one **CNAME Record**:
+
+   | Type | Host | Value | TTL |
+   |------|------|--------|-----|
+   | CNAME Record | `www` | `nairibaghdasaryan.github.io.` | Automatic |
+
+   Trailing dot on the target is fine; Namecheap often adds it automatically.
+
+6. Click the green **checkmark** to save each record. Changes usually propagate within **5–30 minutes** (sometimes up to a few hours).
+
+7. **Nameservers:** leave **Namecheap BasicDNS** (or PremiumDNS) unless you moved DNS to Cloudflare; GitHub works with Namecheap DNS.
+
+8. **Email:** if you later add **MX** records for `@eua.academy` mail, keep the four **A** records above; MX does not replace them.
+
+9. Return to GitHub **Settings → Pages**, enter `eua.academy`, wait for “DNS check successful”, then **Enforce HTTPS**.
+
 ### Apex: `eua.academy` (required)
 
 | Type | Host / name | Value |
