@@ -96,3 +96,8 @@
 .detail-header .language-toggle button { color: rgba(255,255,255,.7); }
 .detail-header .language-toggle button:hover { color: white; background: rgba(255,255,255,.08); }
 .site-header.detail-header { position: sticky; top: 0; inset: auto; top: 0; }
+
+/* Interest forms: hidden bot trap, and the thank-you state after sending. */
+.form-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.reminder-form.is-sent > :not(.form-status) { display: none; }
+.reminder-form.is-sent .form-status { font-size: 1.05rem; font-weight: 600; line-height: 1.5; }

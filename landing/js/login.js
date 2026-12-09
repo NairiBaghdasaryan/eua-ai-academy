@@ -261,7 +261,13 @@
       }
       window.location.href = `dashboard.html?enroll=${EXPLORERS}`;
     } catch (error) {
-      if (error.message === "static") enterDemoAcademy(true);
+      if (error.message === "static") {
+        // No server yet: keep the person's contact details (never the password), then open the course.
+        try {
+          await window.EuaInterest?.sendToSheet({ first_name: firstName, last_name: lastName, email, course: "AI Explorers", form_type: "Sign-up" });
+        } catch (_error) { /* the course still opens */ }
+        enterDemoAcademy(true);
+      }
       else if (error.message === "offline") enterDemoAcademy();
       else showError(error.message);
     }

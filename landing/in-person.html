@@ -8,7 +8,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>In-person course · EUA AI Academy</title>
   <link rel="stylesheet" href="styles/academy.css?v=20261209-ui6">
-  <link rel="stylesheet" href="styles/course-detail.css">
+  <link rel="stylesheet" href="styles/course-detail.css?v=20261209-gf1">
   <link rel="stylesheet" href="styles/in-person.css">
 </head>
 <body>
@@ -66,6 +66,7 @@
       <div class="shell reminder-grid">
         <div><p class="eyebrow" data-copy="enrollEyebrow">Enrollment interest</p><h2 data-copy="enrollTitle">Join the next cohort.</h2><p data-copy="enrollCopy">Classes are limited to 20 participants. Submit your interest and the EUA AI Academy team will contact you with dates, tuition, and admission details.</p><div class="enrollment-note"><strong data-copy="includedTitle">Included</strong><span data-copy="includedCopy">8 contact hours, guided practice, reusable templates, final-project feedback, and a completion record.</span></div></div>
         <form class="reminder-form" id="inperson-form">
+          <div class="form-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="field"><label for="first-name" data-copy="firstName">First name *</label><input id="first-name" name="first_name" autocomplete="given-name" required maxlength="80"></div>
           <div class="field"><label for="last-name" data-copy="lastName">Last name *</label><input id="last-name" name="last_name" autocomplete="family-name" required maxlength="80"></div>
           <div class="field field-wide"><label for="email" data-copy="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
@@ -81,6 +82,7 @@
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><span>© <span id="year"></span> <span data-copy="brand">EUA AI Academy</span></span><a href="https://www.eua.am/en" target="_blank" rel="noopener">eua.am</a><a href="mailto:info@eua.am">info@eua.am</a></div></footer>
   <script src="js/language-toggle.js" defer></script>
-  <script src="js/in-person.js" defer></script>
+  <script src="js/interest-sheet.js?v=20261209-gf1" defer></script>
+  <script src="js/in-person.js?v=20261209-gf1" defer></script>
 </body>
 </html>
