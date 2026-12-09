@@ -28,7 +28,7 @@
       emailRequired: "Email",
       emailPlaceholder: "name@example.com",
       password: "Password",
-      passwordPlaceholder: "••••••••",
+      show: "Show", hide: "Hide", loginSubmit: "Log in",
       demoHint: "Preview only: add ?demo=1 to the URL on the static preview site.",
       requiredLogin: "Enter your email and password.",
       requiredRegister: "Fill in name, email, and a password of at least 6 characters.",
@@ -70,7 +70,7 @@
       emailRequired: "Էլ. փոստ",
       emailPlaceholder: "name@example.com",
       password: "Գաղտնաբառ",
-      passwordPlaceholder: "••••••••",
+      show: "Ցույց տալ", hide: "Թաքցնել", loginSubmit: "Մուտք գործել",
       demoHint: "Միայն նախադիտման համար․ ավելացրեք ?demo=1 հղման վերջում (GitHub Pages)։",
       requiredLogin: "Մուտքագրեք էլ. փոստը և գաղտնաբառը։",
       requiredRegister: "Լրացրեք անունը, էլ. փոստը և առնվազն 6 նիշանոց գաղտնաբառը։",
@@ -111,7 +111,19 @@
     document.querySelectorAll("[data-language]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
+    document.querySelectorAll("[data-toggle-password]").forEach((button) => {
+      button.textContent = button.getAttribute("aria-pressed") === "true" ? text.hide : text.show;
+    });
   }
+
+  document.querySelectorAll("[data-toggle-password]").forEach((button) => button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.togglePassword);
+    if (!input) return;
+    const reveal = input.type === "password";
+    input.type = reveal ? "text" : "password";
+    button.setAttribute("aria-pressed", String(reveal));
+    button.textContent = reveal ? copy[language].hide : copy[language].show;
+  }));
 
   function setMode(next) {
     mode = next;
@@ -189,7 +201,8 @@
     setMode("login");
   });
 
-  document.getElementById("btn-login")?.addEventListener("click", async () => {
+  document.getElementById("login-panel")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
     const email = document.getElementById("email")?.value.trim() || "";
     const password = document.getElementById("password")?.value || "";
 
@@ -211,7 +224,8 @@
     }
   });
 
-  document.getElementById("btn-register")?.addEventListener("click", async () => {
+  document.getElementById("register-panel")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
     const firstName = document.getElementById("reg-first-name")?.value.trim() || "";
     const lastName = document.getElementById("reg-last-name")?.value.trim() || "";
     const email = document.getElementById("reg-email")?.value.trim() || "";
@@ -255,21 +269,8 @@
     window.location.href = `dashboard.html?enroll=${EXPLORERS}`;
   });
 
-  document.getElementById("login-panel")?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      document.getElementById("btn-login")?.click();
-    }
-  });
-
-  document.getElementById("register-panel")?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      document.getElementById("btn-register")?.click();
-    }
-  });
-
   applyLanguage();
+  if (new URLSearchParams(window.location.search).get("mode") === "register") setMode("register");
   if (window.EuaPlatform?.allowDemo()) document.getElementById("demo-hint")?.classList.remove("hidden");
 
   if (window.EuaDemo?.isDemo()) {

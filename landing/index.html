@@ -15,8 +15,9 @@
   <meta name="twitter:description" content="AI learning, built around your role.">
   <meta name="twitter:image" content="https://eua.academy/assets/og.png">
   <link rel="canonical" href="https://eua.academy/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>EUA AI Academy</title>
-  <link rel="stylesheet" href="styles/academy.css?v=20261130-mob1">
+  <link rel="stylesheet" href="styles/academy.css?v=20261209-ui1">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -26,7 +27,7 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html" aria-label="EUA AI Academy home">
         <span class="brand-mark" aria-hidden="true">EUA</span>
-        <span>EUA AI Academy</span>
+        <span data-copy="brand">EUA AI Academy</span>
       </a>
       <nav class="nav" aria-label="Primary navigation">
         <a href="#courses" data-copy="navCourses">Courses</a>
@@ -51,12 +52,17 @@
           <p class="hero-copy" data-copy="heroCopy">Practical courses for the way you study, teach, and serve.</p>
           <a class="button button-primary" href="#courses" data-copy="explore">Explore courses <span aria-hidden="true">↓</span></a>
         </div>
+        <a class="hero-feature" href="ai-explorers.html">
+          <img src="assets/explorers/chapter-01.png" alt="" width="1536" height="864">
+          <span class="hero-feature-body">
+            <span class="hero-feature-status" data-copy="available">Enrollment open</span>
+            <strong data-copy="explorersTitle">AI Explorers</strong>
+            <span class="hero-feature-meta" data-copy="featureMeta">6 parts · 40 short videos · in Armenian</span>
+            <span class="hero-feature-link" data-copy="featureLink">View the course →</span>
+          </span>
+        </a>
       </div>
       <div class="hero-campus-background" aria-hidden="true"><img src="assets/eua-campus.png" alt="" width="500" height="343" fetchpriority="high"></div>
-      <div class="hero-orbit" aria-hidden="true">
-        <span class="orbit orbit-one"><span class="orbit-dot dot-one"></span></span>
-        <span class="orbit orbit-two"><span class="orbit-dot dot-two"></span></span>
-      </div>
     </section>
 
     <section class="course-section" id="courses">
@@ -68,28 +74,47 @@
           </div>
           <p data-copy="coursesSubtitle">Choose your path.</p>
         </div>
+        <a class="course-feature" href="ai-explorers.html">
+          <img src="assets/explorers/chapter-01.png" alt="" width="1536" height="864" loading="lazy">
+          <div class="course-feature-body">
+            <span class="catalog-status catalog-status-open" data-copy="available">Enrollment open</span>
+            <h3 data-copy="explorersTitle">AI Explorers</h3>
+            <p data-copy="explorersCopy">An Armenian video course on understanding, using, and checking AI.</p>
+            <ul class="course-feature-facts">
+              <li data-copy="factParts">6 parts</li>
+              <li data-copy="factVideos">40 short videos</li>
+              <li data-copy="factChecks">Self-check after each part</li>
+            </ul>
+            <span class="button button-navy" data-copy="featureLink">View the course →</span>
+          </div>
+        </a>
+        <h3 class="upcoming-title" data-copy="upcomingTitle">In preparation</h3>
         <div class="course-grid">
-          <a class="course-card course-card-featured" href="ai-explorers.html">
-            <span class="course-icon" aria-hidden="true">01</span>
-            <div><span class="catalog-status catalog-status-open" data-copy="available">Enrollment open</span><h3 data-copy="explorersTitle">AI Explorers</h3><p data-copy="explorersCopy">An Armenian video course on understanding, using, and checking AI.</p></div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </a>
           <a class="course-card" href="track.html?track=students">
-            <span class="course-icon" aria-hidden="true">02</span>
-            <div><span class="catalog-status" data-copy="comingSoon">Coming soon</span><h3 data-copy="studentsTitle">AI for Students</h3><p data-copy="studentsCopy">Study smarter. Research better. Create responsibly.</p></div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
+            <span class="catalog-status" data-copy="comingSoon">Coming soon</span><h3 data-copy="studentsTitle">AI for Students</h3><p data-copy="studentsCopy">Study smarter. Research better. Create responsibly.</p>
           </a>
           <a class="course-card" href="track.html?track=educators">
-            <span class="course-icon" aria-hidden="true">03</span>
-            <div><span class="catalog-status" data-copy="comingSoon">Coming soon</span><h3 data-copy="educatorsTitle">AI for Educators</h3><p data-copy="educatorsCopy">Bring thoughtful AI practice into the classroom.</p></div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
+            <span class="catalog-status" data-copy="comingSoon">Coming soon</span><h3 data-copy="educatorsTitle">AI for Educators</h3><p data-copy="educatorsCopy">Bring thoughtful AI practice into the classroom.</p>
           </a>
           <a class="course-card" href="track.html?track=government">
-            <span class="course-icon" aria-hidden="true">04</span>
-            <div><span class="catalog-status" data-copy="comingSoon">Coming soon</span><h3 data-copy="governmentTitle">AI for Public Sector &amp; Governance</h3><p data-copy="governmentCopy">Use AI with confidence, care, and public purpose.</p></div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
+            <span class="catalog-status" data-copy="comingSoon">Coming soon</span><h3 data-copy="governmentTitle">AI for Public Sector &amp; Governance</h3><p data-copy="governmentCopy">Use AI with confidence, care, and public purpose.</p>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="how">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow" data-copy="stepsEyebrow">Three steps</p>
+          <h2 data-copy="stepsTitle">How to start.</h2>
+        </div>
+        <ol class="steps-grid">
+          <li><span class="step-number" aria-hidden="true">1</span><h3 data-copy="step1Title">Create an account</h3><p data-copy="step1Copy">Register with your name and email. It takes a minute.</p></li>
+          <li><span class="step-number" aria-hidden="true">2</span><h3 data-copy="step2Title">Enter your code</h3><p data-copy="step2Copy">On the My academy page, enter your enrollment code to open the course.</p></li>
+          <li><span class="step-number" aria-hidden="true">3</span><h3 data-copy="step3Title">Watch and check yourself</h3><p data-copy="step3Copy">Watch the short videos at your own pace and take the self-check after each part.</p></li>
+        </ol>
+        <a class="button button-navy" href="login.html?mode=register" data-copy="stepsCta">Create an account →</a>
       </div>
     </section>
 
@@ -152,14 +177,15 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <span>© <span id="year"></span> EUA AI Academy</span>
+      <span>© <span id="year"></span> <span data-copy="brand">EUA AI Academy</span> · <span data-copy="heroEyebrow">European University of Armenia</span></span>
       <nav class="footer-social" aria-label="Social media" hidden aria-hidden="true">
         <a href="#" data-placeholder-link>LinkedIn</a><a href="#" data-placeholder-link>Instagram</a><a href="#" data-placeholder-link>Facebook</a><a href="#" data-placeholder-link>X</a><a href="#" data-placeholder-link>YouTube</a><a href="#" data-placeholder-link>Telegram</a>
       </nav>
+      <a href="about.html" data-copy="navAbout">About</a>
       <a href="https://www.eua.am/en" target="_blank" rel="noopener">eua.am</a>
       <a href="mailto:info@eua.am">info@eua.am</a>
     </div>
   </footer>
-  <script src="js/academy.js" defer></script>
+  <script src="js/academy.js?v=20261209-ui1" defer></script>
 </body>
 </html>

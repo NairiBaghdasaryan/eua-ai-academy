@@ -33,7 +33,9 @@
     const id=youtubeId(program?.modules?.[0]?.lessons?.[0]?.youtube);
     if(!id)return;
     box.dataset.ready='1';
-    box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1" title="${esc(copy.previewTitle)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    const frame=auto=>`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1${auto?'&autoplay=1':''}" title="${esc(copy.previewTitle)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    box.innerHTML=`<button type="button" class="preview-poster" aria-label="${esc(copy.previewTitle)}"><img src="assets/explorers/chapter-01.png" alt="" width="1536" height="864"><span class="preview-play" aria-hidden="true"></span><span class="preview-label">${esc(copy.previewTitle)}</span></button>`;
+    box.querySelector('button').addEventListener('click',()=>{box.innerHTML=frame(true);});
   }
   function render(){
     const t=copy;document.documentElement.lang='hy';document.title=t.title+' · '+t.brand;

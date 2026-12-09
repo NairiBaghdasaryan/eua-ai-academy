@@ -2,6 +2,13 @@
   "use strict";
   const copy = {
     en: {
+      brand: "EUA AI Academy", featureMeta: "6 parts · 40 short videos · in Armenian", featureLink: "View the course <span aria-hidden=\"true\">→</span>",
+      factParts: "6 parts", factVideos: "40 short videos", factChecks: "Self-check after each part", upcomingTitle: "In preparation",
+      stepsEyebrow: "Three steps", stepsTitle: "How to start.",
+      step1Title: "Create an account", step1Copy: "Register with your name and email. It takes a minute.",
+      step2Title: "Enter your code", step2Copy: "On the My academy page, enter your enrollment code to open the course.",
+      step3Title: "Watch and check yourself", step3Copy: "Watch the short videos at your own pace and take the self-check after each part.",
+      stepsCta: "Create an account <span aria-hidden=\"true\">→</span>",
       skip: "Skip to content", navCourses: "Online AI courses", navInPerson: "In person", navAbout: "About", login: "Log in", languageLabel: "Language selection",
       heroEyebrow: "European University of Armenia", heroTitle: "AI learning,<br><em>built around you.</em>",
       heroCopy: "Practical courses for the way you study, teach, and serve.", explore: "Explore courses <span aria-hidden=\"true\">↓</span>",
@@ -24,6 +31,13 @@
       formatWeeks: "weeks", formatDays: "days per week", formatSession: "per session", formatPeople: "participants maximum", viewOutline: "View course outline"
     },
     hy: {
+      brand: "ՀԵՀ ԱԲ ակադեմիա", featureMeta: "6 բաժին · 40 կարճ տեսադաս · հայերեն", featureLink: "Դիտել դասընթացը <span aria-hidden=\"true\">→</span>",
+      factParts: "6 բաժին", factVideos: "40 կարճ տեսադաս", factChecks: "Ինքնաստուգում յուրաքանչյուր բաժնից հետո", upcomingTitle: "Պատրաստվում են",
+      stepsEyebrow: "Երեք քայլ", stepsTitle: "Ինչպես սկսել։",
+      step1Title: "Ստեղծեք հաշիվ", step1Copy: "Գրանցվեք անունով և էլ. փոստով։ Դա կտևի մեկ րոպե։",
+      step2Title: "Մուտքագրեք ձեր կոդը", step2Copy: "«Իմ ակադեմիան» էջում մուտքագրեք գրանցման կոդը՝ դասընթացը բացելու համար։",
+      step3Title: "Դիտեք և ստուգեք ինքներդ ձեզ", step3Copy: "Դիտեք կարճ տեսադասերը ձեր տեմպով և յուրաքանչյուր բաժնից հետո կատարեք ինքնաստուգումը։",
+      stepsCta: "Ստեղծել հաշիվ <span aria-hidden=\"true\">→</span>",
       skip: "Անցնել բովանդակությանը", navCourses: "Առցանց ԱԲ դասընթացներ", navInPerson: "Առկա ուսուցում", navAbout: "Մեր մասին", login: "Մուտք", languageLabel: "Լեզվի ընտրություն",
       heroEyebrow: "Հայաստանի Եվրոպական Համալսարան", heroTitle: "ԱԲ կրթություն՝<br><em>ձեզ համար։</em>",
       heroCopy: "Գործնական դասընթացներ՝ սովորելու, դասավանդելու և ծառայելու համար։", explore: "Տեսնել դասընթացները <span aria-hidden=\"true\">↓</span>",

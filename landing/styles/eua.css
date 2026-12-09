@@ -2237,3 +2237,16 @@ html[lang="hy"] .auth-aside h1 {
     align-items: flex-start;
   }
 }
+
+/* 2026-12 polish: show-password control, form first on small screens, calmer Armenian type. */
+.password-field { position: relative; }
+.password-field input { padding-right: 96px; }
+.password-toggle { position: absolute; top: 50%; right: 6px; min-height: 36px; padding: 6px 10px; color: #124da1; background: transparent; border: 0; border-radius: 8px; cursor: pointer; font: inherit; font-size: .82rem; font-weight: 700; transform: translateY(-50%); }
+.password-toggle:hover { background: rgba(18, 77, 161, .08); }
+html[lang="hy"] .auth-belief { font-family: inherit; font-style: normal; }
+html[lang="hy"] .auth-aside-eyebrow, html[lang="hy"] .auth-card .eyebrow, html[lang="hy"] .auth-pillar-label { font-size: .8rem; letter-spacing: .05em; }
+@media (max-width: 920px) {
+  .auth-card { order: -1; }
+  .auth-pillars, .auth-belief { display: none; }
+  .auth-main { padding-top: 24px; }
+}
