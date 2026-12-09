@@ -78,19 +78,21 @@
 
   async function api(path, options = {}) {
     if (window.EuaDemo?.isDemo()) return window.EuaDemo.handle(path, options);
+    let staticHost = false;
     try {
       const response = await fetch(path, {
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
         ...options
       });
+      staticHost = Boolean(window.EuaPlatform?.noServer?.(response));
       const data = await response.json().catch(() => ({}));
       if (response.status === 401) throw new Error(data.error || ui.failed);
       if (!response.ok) throw new Error(data.error || ui.failed);
       if (window.EuaPlatform) window.EuaPlatform._apiLive = true;
       return data;
     } catch (error) {
-      if (window.EuaPlatform?.allowDemo()) {
+      if (staticHost || window.EuaPlatform?.allowDemo()) {
         window.EuaDemo?.enterDemo();
         return window.EuaDemo.handle(path, options);
       }

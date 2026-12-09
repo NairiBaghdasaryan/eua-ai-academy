@@ -161,8 +161,8 @@
     errEl.classList.remove("hidden");
   }
 
-  function enterDemoAcademy() {
-    if (!window.EuaPlatform?.allowDemo()) {
+  function enterDemoAcademy(staticHost) {
+    if (!staticHost && !window.EuaPlatform?.allowDemo()) {
       showError(copy[language].failed);
       return;
     }
@@ -181,6 +181,7 @@
     } catch (_error) {
       throw new Error("offline");
     }
+    if (window.EuaPlatform?.noServer?.(res)) throw new Error("static");
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       if (res.status === 429) throw new Error(copy[language].tooMany);
@@ -218,7 +219,8 @@
       window.EuaDemo?.exitDemo();
       window.location.href = destination();
     } catch (error) {
-      if (error.message === "offline") enterDemoAcademy();
+      if (error.message === "static") enterDemoAcademy(true);
+      else if (error.message === "offline") enterDemoAcademy();
       else showError(error.message);
     }
   });
@@ -259,7 +261,8 @@
       }
       window.location.href = `dashboard.html?enroll=${EXPLORERS}`;
     } catch (error) {
-      if (error.message === "offline") enterDemoAcademy();
+      if (error.message === "static") enterDemoAcademy(true);
+      else if (error.message === "offline") enterDemoAcademy();
       else showError(error.message);
     }
   });
