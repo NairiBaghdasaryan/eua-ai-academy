@@ -304,12 +304,16 @@
     const text = ui[language];
     const data = Object.fromEntries(new FormData(form).entries());
     data.course_slug = slug;
+    const trapped = Boolean(data.website);
+    delete data.website;
     status.className = "form-status";
     status.textContent = text.saving;
     try {
-      const response = await fetch("/api/in-person-interest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      if (!response.ok) throw new Error();
+      // The sheet has no role/organization columns, so they travel in the message.
+      const note = [data.role && `Role: ${data.role}`, data.organization && `Organization: ${data.organization}`, data.message].filter(Boolean).join(" | ");
+      if (!trapped) await window.EuaInterest.submit("/api/in-person-interest", data, { ...data, message: note, course: slug, form_type: "In-person interest" });
       form.reset();
+      form.classList.add("is-sent");
       status.className = "form-status success";
       status.textContent = text.success;
     } catch (_error) {

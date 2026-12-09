@@ -7,7 +7,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Course · EUA AI Academy</title>
   <link rel="stylesheet" href="styles/academy.css?v=20261209-ui6">
-  <link rel="stylesheet" href="styles/course-detail.css">
+  <link rel="stylesheet" href="styles/course-detail.css?v=20261209-gf1">
 </head>
 <body>
   <header class="site-header detail-header">
@@ -40,6 +40,7 @@
       <div class="shell reminder-grid">
         <div><p class="eyebrow" data-copy="courseReminders">Course reminders</p><h2 data-copy="reachYou">Tell us where to reach you.</h2><p data-copy="privacy">We will use these details only for updates about this course.</p></div>
         <form class="reminder-form" id="reminder-form">
+          <div class="form-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="field"><label for="first-name" data-copy="firstName">First name *</label><input id="first-name" name="first_name" autocomplete="given-name" required maxlength="80"></div>
           <div class="field"><label for="last-name" data-copy="lastName">Last name *</label><input id="last-name" name="last_name" autocomplete="family-name" required maxlength="80"></div>
           <div class="field field-wide"><label for="email" data-copy="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
@@ -53,6 +54,7 @@
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><span>© 2026 <span data-copy="brand">EUA AI Academy</span></span><a href="mailto:info@eua.am">info@eua.am</a></div></footer>
   <script src="js/language-toggle.js" defer></script>
-  <script src="js/track.js" defer></script>
+  <script src="js/interest-sheet.js?v=20261209-gf1" defer></script>
+  <script src="js/track.js?v=20261209-gf1" defer></script>
 </body>
 </html>
