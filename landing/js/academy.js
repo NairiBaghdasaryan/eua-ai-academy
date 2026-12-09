@@ -40,7 +40,7 @@
       stepsCta: "Ստեղծել հաշիվ <span aria-hidden=\"true\">→</span>",
       skip: "Անցնել բովանդակությանը", navCourses: "Առցանց ԱԲ դասընթացներ", navInPerson: "Առկա ուսուցում", navAbout: "Մեր մասին", login: "Մուտք", languageLabel: "Լեզվի ընտրություն",
       heroEyebrow: "Հայաստանի Եվրոպական Համալսարան", heroTitle: "ԱԲ կրթություն՝<br><em>ձեզ համար։</em>",
-      heroCopy: "Գործնական դասընթացներ՝ սովորելու, դասավանդելու և ծառայելու համար։", explore: "Տեսնել դասընթացները <span aria-hidden=\"true\">↓</span>",
+      heroCopy: "Սովորեք կիրառել ԱԲ-ը ձեր ուսման, դասավանդման և աշխատանքի մեջ։", explore: "Տեսնել դասընթացները <span aria-hidden=\"true\">↓</span>",
       coursesEyebrow: "Սովորեք առցանց", coursesTitle: "Առցանց ԱԲ դասընթացներ։", coursesSubtitle: "Ընտրեք ձեր ուղին։", explorersCopy: "Հայերեն տեսադասընթաց՝ ԱԲ-ը հասկանալ, կիրառել և ստուգել։",
       available: "Գրանցումը բաց է", comingSoon: "Շուտով",
       explorersTitle: "ԱԲ բացահայտողներ",
