@@ -95,3 +95,4 @@
 .detail-header .language-toggle { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); }
 .detail-header .language-toggle button { color: rgba(255,255,255,.7); }
 .detail-header .language-toggle button:hover { color: white; background: rgba(255,255,255,.08); }
+.site-header.detail-header { position: sticky; top: 0; inset: auto; top: 0; }

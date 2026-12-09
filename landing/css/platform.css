@@ -565,3 +565,7 @@ a { color: var(--blue); }
   color: var(--danger);
   font-size: 0.85rem;
 }
+.dash-header .language-toggle { display: flex; flex: none; gap: 2px; padding: 3px; border: 1px solid rgba(255,255,255,.22); border-radius: 10px; background: rgba(255,255,255,.08); }
+.dash-header .language-toggle button { min-width: 38px; min-height: 34px; padding: 6px 8px; color: rgba(255,255,255,.72); background: transparent; border: 0; border-radius: 7px; cursor: pointer; font: inherit; font-size: .72rem; font-weight: 850; }
+.dash-header .language-toggle button:hover { color: white; background: rgba(255,255,255,.08); }
+.dash-header .language-toggle button[aria-pressed="true"] { color: var(--dash-navy); background: var(--dash-gold); }

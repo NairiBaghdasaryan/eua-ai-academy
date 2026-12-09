@@ -128,7 +128,7 @@
   }
 
   function lessonUrl(moduleId, lessonId) {
-    return "course.html?" + new URLSearchParams({ chapter: moduleId, lesson: lessonId, lang: "hy" }).toString();
+    return "course.html?" + new URLSearchParams({ chapter: moduleId, lesson: lessonId, lang: language }).toString();
   }
 
   /* Progress comes from the lesson player, which stores watched videos and self-check scores in this browser. */
@@ -188,7 +188,7 @@
           <p class="dash-kicker">${ui.continueKicker}</p>
           <h2>${escapeHtml(title)}</h2>
           <p class="dash-hero-copy">${escapeHtml(summary)}</p>
-          <div class="dash-hero-actions"><a class="btn btn-primary" href="course.html?lang=hy">${ui.continueCourse}</a>${telegramLink(course)}</div>
+          <div class="dash-hero-actions"><a class="btn btn-primary" href="course.html?lang=${language}">${ui.continueCourse}</a>${telegramLink(course)}</div>
         </div>
       </article>`;
     }
@@ -253,7 +253,7 @@
       ? `<label class="dash-promo"><span>${ui.promoLabel}</span><input type="text" data-promo-for="${escapeHtml(course.slug)}" autocomplete="off" placeholder="${escapeHtml(ui.promoPlaceholder)}" maxlength="80"></label><p class="dash-enroll-error hidden" data-enroll-error="${escapeHtml(course.slug)}" role="alert"></p>`
       : "";
     const action = enrolled
-      ? `<a class="btn btn-primary" href="course.html?lang=hy">${ui.continueCourse}</a>${telegramLink(course)}`
+      ? `<a class="btn btn-primary" href="course.html?lang=${language}">${ui.continueCourse}</a>${telegramLink(course)}`
       : `<button class="btn btn-primary" type="button" data-enroll="${escapeHtml(course.slug)}">${ui.enroll}</button>`;
     return `<article class="dashboard-course-card ${enrolled ? "is-enrolled" : ""}">
       <div class="dashboard-card-top"><span class="dash-audience">${escapeHtml(audience)}</span><span class="dash-pill">${enrolled ? ui.enrolled : ui.available}</span></div>
@@ -421,6 +421,15 @@
     showView("profile");
     $("dashboard-main").focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
+  });
+
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    button.addEventListener("click", () => {
+      if (button.dataset.language === language) return;
+      try { localStorage.setItem(LANGUAGE_KEY, button.dataset.language); } catch (_error) { /* optional */ }
+      window.location.reload();
+    });
   });
 
   $("btn-language").addEventListener("click", () => {

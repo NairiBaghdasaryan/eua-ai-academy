@@ -115,3 +115,4 @@ html[lang=hy]{--reading:"Sylfaen","Noto Serif Armenian","Segoe UI",serif}html[la
 .revise-history li{margin:0 0 10px}
 .trouble-panel{padding:14px 16px;background:#fff;border:1px solid #d5dee8;border-radius:6px;line-height:1.55;margin:0 0 8px}
 @media(max-width:760px){.format-trio{grid-template-columns:1fr}}
+.reader-header .language-toggle{flex:none}.reader-header .language-toggle button{cursor:pointer;font-family:inherit}.reader-header .language-toggle+.account-link{margin-left:0}

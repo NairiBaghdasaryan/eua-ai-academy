@@ -6,11 +6,53 @@
   const PROGRESS_KEY = 'eua-explorers-progress';
   const QUIZ_KEY = 'eua-explorers-quiz';
   const CONTENT_VERSION = '20261130-slack1';
-  const COURSE_LANG = 'hy';
+  const COURSE_LANG = (() => { try { return localStorage.getItem('eua-ai-language') === 'en' ? 'en' : 'hy'; } catch (_) { return 'hy'; } })();
   const CHECK_ID = 'check';
 
   const UI = {
+    en: {
+      skip: 'Skip to lesson', brand: 'EUA AI Academy', allCourses: 'All courses', account: 'My learning',
+      title: 'AI Explorers', motto: 'Human judgment first.', contents: 'Course contents', about: 'About the academy',
+      start: 'Start here', chapters: 'The course', end: 'Finish', part: 'Part', video: 'video', lessonOf: 'video',
+      previous: '← Previous', next: 'Next →', breadcrumb: 'Breadcrumb', navigation: 'Lesson navigation',
+      retry: 'Try again', loadError: 'The lesson could not be loaded. Check your connection and try again.',
+      working: 'Loading the lesson…',
+      check: 'Self-check', checkNote: 'Choose one answer for each question, then check. This is a learning exercise, not a graded exam.',
+      submit: 'Check answers', score: 'Result', of: 'of', tryAgain: 'Try again',
+      pendingTitle: 'Video coming soon',
+      pendingCopy: 'The recording for this lesson will appear here as soon as it is published.',
+      checkTitle: 'Self-check',
+      checkDeck: 'Five questions on the main ideas of this part.',
+      needAll: 'Please answer all the questions.',
+      correct: 'Correct',
+      review: 'Not quite',
+      handbook: 'Reading notes',
+      mainIdea: 'Main idea',
+      recapSummary: 'Summary',
+      markWatched: 'Mark as watched',
+      watched: '✓ Watched',
+      nextLesson: 'Next lesson →',
+      nextCheck: 'Go to the self-check →',
+      reviewVideo: 'Watch the video again',
+      totalTime: 'total',
+      communityAsk: 'Have a question or a comment?',
+      communityWrite: 'Write to us on Slack ↗',
+      communityJoinTitle: 'Join the course Slack community',
+      communityJoinCopy: 'Ask questions, share your thoughts and follow the news there.',
+      communityJoinButton: 'Join Slack ↗',
+      communityFeedbackTitle: 'How did the course go?',
+      communityFeedbackCopy: 'Your feedback helps us improve this course and the next ones.',
+      communityFeedbackButton: 'Share feedback on Slack ↗',
+      communityQuiz: 'How did this part go?',
+      videoLanguage: 'The videos are in Armenian. Summaries and self-checks are available in English.',
+      demoNotice: 'Demo preview: this is not a real account sign-in. The materials are public.',
+      redirecting: 'Redirecting to the log-in page…',
+      correctAnswer: 'The correct answer is'
+    },
     hy: {
+      demoNotice: 'Դեմո նախադիտում․ սա իրական հաշվի մուտք չէ։ Նյութերը հրապարակային են։',
+      redirecting: 'Ուղղորդվում է մուտքի էջ…',
+      correctAnswer: 'Ճիշտ պատասխանը՝',
       skip: 'Անցնել դասին', brand: 'ՀԵՀ ԱԲ ակադեմիա', allCourses: 'Բոլոր դասընթացները', account: 'Իմ ուսուցումը',
       title: 'ԱԲ բացահայտողներ', motto: 'Մարդկային դատողությունն առաջնային է։', contents: 'Դասընթացի բովանդակությունը', about: 'Ակադեմիայի մասին',
       start: 'Սկսեք այստեղից', chapters: 'Դասընթացը', end: 'Ավարտ', part: 'Բաժին', video: 'տեսանյութ', lessonOf: 'տեսանյութ',
@@ -56,16 +98,16 @@
 
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-  const t = key => UI.hy[key];
+  const t = key => (UI[COURSE_LANG][key] !== undefined ? UI[COURSE_LANG][key] : UI.hy[key]);
+  const EN = COURSE_LANG === 'en';
   let language = COURSE_LANG, program, section, lesson, mode = 'video', requestVersion = 0;
 
   function lockCourseLanguage() {
     language = COURSE_LANG;
-    try { localStorage.setItem('eua-ai-language', COURSE_LANG); } catch (_) { /* optional */ }
   }
 
   function pick(obj, enKey, hyKey) {
-    return obj[hyKey] || obj[enKey] || '';
+    return EN ? (obj[enKey] || obj[hyKey] || '') : (obj[hyKey] || obj[enKey] || '');
   }
 
   function lessonKey(mod, unit) {
@@ -118,7 +160,7 @@
 
   function durationLabel(unit) {
     if (unit.duration_label) return unit.duration_label;
-    if (unit.minutes) return `${unit.minutes} ր`;
+    if (unit.minutes) return `${unit.minutes} ${EN ? 'min' : 'ր'}`;
     return '';
   }
 
@@ -130,6 +172,7 @@
     if (!sec) return '';
     const m = Math.floor(sec / 60);
     const s = sec % 60;
+    if (EN) return s ? `${m}m ${s}s` : `${m} min`;
     return s ? `${m}ր ${s}վ` : `${m} ր`;
   }
 
@@ -203,7 +246,7 @@
     const notice = $('#access-notice');
     if (notice && window.EuaReaderDemo) {
       notice.hidden = false;
-      notice.textContent = 'Դեմո նախադիտում․ սա իրական հաշվի մուտք չէ։ Նյութերը հրապարակային են։';
+      notice.textContent = t('demoNotice');
     }
   }
 
@@ -304,7 +347,7 @@
 
   function lessonSupport() {
     const takeaway = pick(lesson, 'takeaway_en', 'takeaway_hy');
-    const paragraphs = lesson.recap_hy || lesson.recap_en || [];
+    const paragraphs = (EN ? (lesson.recap_en || lesson.recap_hy) : (lesson.recap_hy || lesson.recap_en)) || [];
     if (!takeaway && !paragraphs.length) return '';
     const recap = paragraphs.length
       ? `<details class="lesson-recap-fold" open><summary>${t('recapSummary')}</summary>${paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</details>`
@@ -320,10 +363,10 @@
       <p class="check-note">${esc(t('checkNote'))}</p>
       <form id="day-quiz-form" class="day-quiz-form">
         ${questions.map((q, qi) => {
-          const baseOptions = q.options_hy || q.options_en || [];
+          const baseOptions = (EN ? (q.options_en || q.options_hy) : (q.options_hy || q.options_en)) || [];
           const shuffled = shuffleOptions(baseOptions, Number(q.correct) || 0, seedBase * 997 + qi * 131);
           return `<fieldset class="quiz-field" data-quiz-index="${qi}" data-correct="${shuffled.correct}" data-lesson="${esc(q.lesson || '')}">
-            <legend>${qi + 1}. ${esc(q.q_hy || q.q_en)}</legend>
+            <legend>${qi + 1}. ${esc(EN ? (q.q_en || q.q_hy) : (q.q_hy || q.q_en))}</legend>
             ${shuffled.options.map((opt, oi) => `<label class="quiz-option"><input type="radio" name="q${qi}" value="${oi}" required><span>${esc(opt)}</span></label>`).join('')}
             <p class="quiz-feedback" hidden></p>
           </fieldset>`;
@@ -405,16 +448,16 @@
         if (ok) {
           feedback.textContent = t('correct');
         } else {
-          const options = q.options_hy || q.options_en || [];
+          const options = (EN ? (q.options_en || q.options_hy) : (q.options_hy || q.options_en)) || [];
           const correctText = (field?.querySelector(`input[value="${answer}"]`)?.nextElementSibling?.textContent)
             || options[q.correct]
             || '';
-          const explain = q.explain_hy || q.explain_en || '';
+          const explain = EN ? (q.explain_en || '') : (q.explain_hy || q.explain_en || '');
           const lessonId = q.lesson || field?.dataset.lesson;
           const link = lessonId
             ? ` <a href="${esc(route(section.id, lessonId))}">${esc(t('reviewVideo'))}</a>`
             : '';
-          feedback.innerHTML = `${esc(t('review'))}։ ${explain ? esc(explain) : esc(`Ճիշտ պատասխանը՝ «${correctText}»`)}${link}`;
+          feedback.innerHTML = `${esc(t('review'))}${EN ? '.' : '։'} ${explain ? esc(explain) : esc(EN ? `${t('correctAnswer')} “${correctText}”.` : `${t('correctAnswer')} «${correctText}»`)}${link}`;
         }
       }
       field?.querySelectorAll('input').forEach(input => { input.disabled = true; });
@@ -430,7 +473,7 @@
       const access = window.EuaCourseAccess ? await window.EuaCourseAccess : { allowed: false, reason: 'login' };
       if (!access?.allowed) {
         const el = $('#lesson');
-        if (el) el.innerHTML = `<p class="loading-message">Ուղղորդվում է մուտքի էջ…</p>`;
+        if (el) el.innerHTML = `<p class="loading-message">${esc(t('redirecting'))}</p>`;
         return;
       }
       window.EuaReaderDemo = access.demo;
@@ -524,4 +567,13 @@
 
   window.addEventListener('popstate', () => load(true));
   load();
+
+  document.querySelectorAll('[data-language]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.language === language));
+    button.addEventListener('click', () => {
+      if (button.dataset.language === language) return;
+      try { localStorage.setItem('eua-ai-language', button.dataset.language); } catch (_) { /* optional */ }
+      location.reload();
+    });
+  });
 }());

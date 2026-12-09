@@ -124,6 +124,10 @@
     localStorage.setItem("eua-ai-language", language);
     applyLanguage();
   }));
+  const siteHeader = document.querySelector(".site-header");
+  const markScrolled = () => siteHeader?.classList.toggle("is-scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", markScrolled, { passive: true });
+  markScrolled();
   document.getElementById("year").textContent = new Date().getFullYear();
   applyLanguage();
   document.querySelectorAll("[data-placeholder-link]").forEach((link) => link.addEventListener("click", (event) => event.preventDefault()));

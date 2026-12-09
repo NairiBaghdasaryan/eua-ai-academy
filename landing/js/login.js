@@ -149,8 +149,7 @@
     const name = target.pathname.slice(base.pathname.length);
     if (target.origin !== base.origin || !target.pathname.startsWith(base.pathname) || !["course.html", "handbook.html", "dashboard.html", "admin.html", "ai-explorers.html"].includes(name)) return "dashboard.html";
     if (name === "course.html") {
-      target.searchParams.set("lang", "hy");
-      try { localStorage.setItem("eua-ai-language", "hy"); } catch (_) { /* optional */ }
+      target.searchParams.set("lang", language);
     }
     if (name === "handbook.html") target.searchParams.set("lang", language === "hy" ? "hy" : language);
     return name + target.search;
