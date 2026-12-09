@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071c3b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Իմ ակադեմիան · ՀԵՀ ԱԲ ակադեմիա</title>
   <link rel="stylesheet" href="styles/tokens.css">
-  <link rel="stylesheet" href="css/platform.css?v=20261130-dash3">
+  <link rel="stylesheet" href="css/platform.css?v=20261209-ui2">
 </head>
 <body class="dashboard-page">
   <a class="dash-skip" href="#dashboard-main" data-copy="skip">Անցնել բովանդակությանը</a>
@@ -17,6 +18,7 @@
         <button class="active" type="button" data-view="courses" aria-current="page" data-copy="myCourses">Իմ դասընթացները</button>
         <button type="button" data-view="profile" data-copy="profile">Անձնական տվյալներ</button>
       </nav>
+      <div class="language-toggle" role="group" aria-label="Language"><button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-language="hy" aria-pressed="true" aria-label="Հայերեն">ՀՅ</button></div>
       <div class="user-menu">
         <button class="user-avatar" id="user-avatar" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-list" aria-label="Հաշիվ" data-copy-label="account"><span id="user-initials" aria-hidden="true"></span></button>
         <div class="user-menu-list" id="user-menu-list" hidden>
@@ -59,8 +61,9 @@
       </form>
     </section>
   </main>
+  <script src="js/platform-mode.js?v=20261209-ui5"></script>
   <script src="js/course-catalog.js"></script>
   <script src="js/demo-data.js"></script>
-  <script src="js/dashboard.js?v=20261130-slack1"></script>
+  <script src="js/dashboard.js?v=20261209-ui4"></script>
 </body>
 </html>

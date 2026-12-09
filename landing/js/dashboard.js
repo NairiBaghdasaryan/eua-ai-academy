@@ -31,7 +31,8 @@
       availableTitle: "Open for enrollment", comingTitle: "Coming soon", comingCopy: "We will let you know when these courses open.",
       emptyTitle: "No courses yet", emptyCopy: "Choose a course from the academy catalogue to begin.", browse: "Browse all courses",
       modules: "modules", tests: "tests", video: "video", slides: "slides & reading",
-      loadError: "We could not load your courses. Check your connection and try again.", retry: "Try again"
+      loadError: "We could not load your courses. Check your connection and try again.", retry: "Try again",
+      promoLabel: "Promo code", promoPlaceholder: "Enter code", enrollError: "Enrollment failed. Check the promo code."
     },
     hy: {
       skip: "Անցնել բովանդակությանը", brand: "ՀԵՀ ԱԲ ակադեմիա", myCourses: "Իմ դասընթացները", profile: "Անձնական տվյալներ", logout: "Ելք", account: "Հաշիվ",
@@ -53,7 +54,8 @@
       availableTitle: "Բաց է գրանցման համար", comingTitle: "Շուտով", comingCopy: "Կտեղեկացնենք, երբ այս դասընթացները բացվեն։",
       emptyTitle: "Դեռ դասընթաց չկա", emptyCopy: "Սկսելու համար ընտրեք դասընթաց ակադեմիայի ցանկից։", browse: "Դիտել բոլոր դասընթացները",
       modules: "մոդուլ", tests: "թեստ", video: "տեսանյութ", slides: "սլայդներ և տեքստ",
-      loadError: "Չհաջողվեց բեռնել ձեր դասընթացները։ Ստուգեք կապը և կրկին փորձեք։", retry: "Կրկին փորձել"
+      loadError: "Չհաջողվեց բեռնել ձեր դասընթացները։ Ստուգեք կապը և կրկին փորձեք։", retry: "Կրկին փորձել",
+      promoLabel: "Զեղչի կոդ", promoPlaceholder: "Մուտքագրեք կոդը", enrollError: "Գրանցումը չհաջողվեց։ Ստուգեք զեղչի կոդը։"
     }
   }[language];
 
@@ -76,22 +78,25 @@
 
   async function api(path, options = {}) {
     if (window.EuaDemo?.isDemo()) return window.EuaDemo.handle(path, options);
+    let staticHost = false;
     try {
       const response = await fetch(path, {
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
         ...options
       });
+      staticHost = Boolean(window.EuaPlatform?.noServer?.(response));
       const data = await response.json().catch(() => ({}));
-      if (response.status === 401) {
+      if (response.status === 401) throw new Error(data.error || ui.failed);
+      if (!response.ok) throw new Error(data.error || ui.failed);
+      if (window.EuaPlatform) window.EuaPlatform._apiLive = true;
+      return data;
+    } catch (error) {
+      if (staticHost || window.EuaPlatform?.allowDemo()) {
         window.EuaDemo?.enterDemo();
         return window.EuaDemo.handle(path, options);
       }
-      if (!response.ok) throw new Error(data.error || ui.failed);
-      return data;
-    } catch (_error) {
-      window.EuaDemo?.enterDemo();
-      return window.EuaDemo.handle(path, options);
+      throw error;
     }
   }
 
@@ -125,7 +130,7 @@
   }
 
   function lessonUrl(moduleId, lessonId) {
-    return "course.html?" + new URLSearchParams({ chapter: moduleId, lesson: lessonId, lang: "hy" }).toString();
+    return "course.html?" + new URLSearchParams({ chapter: moduleId, lesson: lessonId, lang: language }).toString();
   }
 
   /* Progress comes from the lesson player, which stores watched videos and self-check scores in this browser. */
@@ -185,7 +190,7 @@
           <p class="dash-kicker">${ui.continueKicker}</p>
           <h2>${escapeHtml(title)}</h2>
           <p class="dash-hero-copy">${escapeHtml(summary)}</p>
-          <div class="dash-hero-actions"><a class="btn btn-primary" href="course.html?lang=hy">${ui.continueCourse}</a>${telegramLink(course)}</div>
+          <div class="dash-hero-actions"><a class="btn btn-primary" href="course.html?lang=${language}">${ui.continueCourse}</a>${telegramLink(course)}</div>
         </div>
       </article>`;
     }
@@ -245,14 +250,19 @@
 
   function cardMarkup(course, enrolled) {
     const [title, audience, summary] = localized(course);
+    const needsPromo = !enrolled && course.slug === EXPLORERS;
+    const promoField = needsPromo
+      ? `<label class="dash-promo"><span>${ui.promoLabel}</span><input type="text" data-promo-for="${escapeHtml(course.slug)}" autocomplete="off" placeholder="${escapeHtml(ui.promoPlaceholder)}" maxlength="80"></label><p class="dash-enroll-error hidden" data-enroll-error="${escapeHtml(course.slug)}" role="alert"></p>`
+      : "";
     const action = enrolled
-      ? `<a class="btn btn-primary" href="course.html?lang=hy">${ui.continueCourse}</a>${telegramLink(course)}`
+      ? `<a class="btn btn-primary" href="course.html?lang=${language}">${ui.continueCourse}</a>${telegramLink(course)}`
       : `<button class="btn btn-primary" type="button" data-enroll="${escapeHtml(course.slug)}">${ui.enroll}</button>`;
     return `<article class="dashboard-course-card ${enrolled ? "is-enrolled" : ""}">
       <div class="dashboard-card-top"><span class="dash-audience">${escapeHtml(audience)}</span><span class="dash-pill">${enrolled ? ui.enrolled : ui.available}</span></div>
       <h3>${escapeHtml(title)}</h3>
       <p>${escapeHtml(summary)}</p>
       <div class="course-meta">${courseMeta(course)}</div>
+      ${promoField}
       <div class="dashboard-card-actions">${action}</div>
     </article>`;
   }
@@ -311,19 +321,51 @@
     container.innerHTML = html;
     container.querySelectorAll("[data-enroll]").forEach((button) => button.addEventListener("click", () => enroll(button.dataset.enroll)));
     updateStatus(enrolled.length, progress);
+    prefillPromoAndMaybeEnroll();
+  }
+
+  function promoFor(courseSlug) {
+    const input = document.querySelector(`[data-promo-for="${courseSlug}"]`);
+    let code = input?.value.trim() || "";
+    if (!code) {
+      try { code = sessionStorage.getItem("eua-pending-promo") || ""; } catch (_error) { /* optional */ }
+    }
+    return code;
   }
 
   async function enroll(courseSlug) {
+    const errorEl = document.querySelector(`[data-enroll-error="${courseSlug}"]`);
+    errorEl?.classList.add("hidden");
+    const promo_code = courseSlug === EXPLORERS ? promoFor(courseSlug) : "";
+    if (courseSlug === EXPLORERS && !promo_code) {
+      if (errorEl) { errorEl.textContent = ui.promoPlaceholder; errorEl.classList.remove("hidden"); }
+      document.querySelector(`[data-promo-for="${courseSlug}"]`)?.focus();
+      return;
+    }
     try {
       await api("/api/enrollments", {
         method: "POST",
-        body: JSON.stringify({ course_slug: courseSlug, promo_code: "" })
+        body: JSON.stringify({ course_slug: courseSlug, promo_code })
       });
+      try { sessionStorage.removeItem("eua-pending-promo"); } catch (_error) { /* optional */ }
       profile = await api("/api/profile");
       renderCourses();
     } catch (error) {
-      console.error(error);
+      if (errorEl) { errorEl.textContent = error.message || ui.enrollError; errorEl.classList.remove("hidden"); }
     }
+  }
+
+  function prefillPromoAndMaybeEnroll() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("enroll") !== EXPLORERS) return;
+    try {
+      const pending = sessionStorage.getItem("eua-pending-promo");
+      if (pending) {
+        const input = document.querySelector(`[data-promo-for="${EXPLORERS}"]`);
+        if (input && !input.value) input.value = pending;
+      }
+    } catch (_error) { /* optional */ }
+    if (params.get("auto") === "1") enroll(EXPLORERS);
   }
 
   function populateProfile() {
@@ -383,6 +425,15 @@
     window.scrollTo({ top: 0 });
   });
 
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    button.addEventListener("click", () => {
+      if (button.dataset.language === language) return;
+      try { localStorage.setItem(LANGUAGE_KEY, button.dataset.language); } catch (_error) { /* optional */ }
+      window.location.reload();
+    });
+  });
+
   $("btn-language").addEventListener("click", () => {
     try { localStorage.setItem(LANGUAGE_KEY, language === "hy" ? "en" : "hy"); } catch (_error) { /* optional */ }
     window.location.reload();
@@ -426,11 +477,6 @@
       $("dashboard-learning").innerHTML = `<div class="dash-empty" role="alert"><p>${ui.loadError}</p><button class="btn btn-primary" type="button" id="retry-load">${ui.retry}</button></div>`;
       $("retry-load").addEventListener("click", load);
     });
-  }
-
-  if (!window.EuaDemo?.isDemo()) {
-    /* Static hosting has no account API: the dashboard runs as the labelled demo. */
-    if (/\.github\.io$/i.test(location.hostname)) window.EuaDemo?.enterDemo();
   }
 
   /* Returning from a lesson (including via the back button) should show fresh progress. */

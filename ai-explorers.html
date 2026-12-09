@@ -5,28 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071c3b">
   <meta id="meta-description" name="description" content="ԱԲ բացահայտողներ՝ ՀԵՀ ԱԲ ակադեմիայի հայերեն տեսադասընթաց։">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>ԱԲ բացահայտողներ · ՀԵՀ ԱԲ ակադեմիա</title>
-  <link rel="stylesheet" href="styles/academy.css?v=20261130-mob1">
+  <link rel="stylesheet" href="styles/academy.css?v=20261209-ui2">
   <link rel="stylesheet" href="styles/course-detail.css">
-  <link rel="stylesheet" href="styles/explorers-overview.css?v=20261130-ov1">
-  <script src="js/explorers-overview.js?v=20261130-ov1" defer></script>
+  <link rel="stylesheet" href="styles/explorers-overview.css?v=20261209-ui2">
+  <script src="js/explorers-overview.js?v=20261209-ui2" defer></script>
 </head>
 <body class="explorers-overview">
   <a class="skip-link" href="#main" data-ui="skip">Անցնել բովանդակությանը</a>
   <header class="site-header detail-header"><div class="shell header-inner">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">EUA</span><span data-ui="brand">ՀԵՀ ԱԲ ակադեմիա</span></a>
     <nav class="nav"><a href="index.html#courses" data-ui="all">Բոլոր դասընթացները</a></nav>
-    <div class="header-actions"><a class="text-link" data-start href="login.html?return=course.html%3Flang%3Dhy" data-ui="login">Մուտք</a></div>
+    <div class="header-actions"><div class="language-toggle" role="group" aria-label="Language"><button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-language="hy" aria-pressed="true" aria-label="Հայերեն">ՀՅ</button></div><a class="text-link" data-start href="login.html?return=course.html%3Flang%3Dhy" data-ui="login">Մուտք</a></div>
   </div></header>
   <main id="main">
     <section class="detail-hero"><div class="shell">
       <a class="back-link" href="index.html#courses" data-ui="back">← Բոլոր դասընթացները</a>
       <div class="detail-hero-grid"><div><p class="eyebrow" data-ui="eyebrow">Հայերեն տեսադասընթաց</p><h1 data-ui="title">ԱԲ բացահայտողներ</h1><p class="detail-hero-copy" data-ui="intro">Վեց բաժիններում կծանոթանաք ԱԲ-ի աշխատանքի սկզբունքներին, կսովորեք հարցեր և առաջադրանքներ ձևակերպել, ստուգել պատասխանները և ընտրել համապատասխան գործիք։</p><a class="hero-author" href="#author"><img src="assets/authors/nairi-baghdasaryan.jpg" width="40" height="40" alt="" loading="lazy"><span data-ui="byline">Հեղինակ՝ Նաիրի Բաղդասարյան</span></a><div class="detail-action"><a class="button button-primary" data-start href="login.html?return=course.html%3Flang%3Dhy" data-ui="start">Մուտք գործել և սկսել →</a><span class="detail-note" data-ui="motto">Մարդկային դատողությունն առաջնային է։</span></div></div><div class="hero-preview" id="hero-preview"></div></div>
     </div></section>
-    <section class="course-facts"><div class="shell fact-grid"><div><strong id="fact-parts">6</strong><span data-ui="lessons">տեսաբաժին</span></div><div><strong id="fact-videos">40</strong><span data-ui="cases">կարճ տեսադաս</span></div><div><strong id="fact-duration">2 ժ 33 ր</strong><span data-ui="duration">ընդհանուր տևողություն</span></div><div><strong>Հայերեն</strong><span data-ui="languages">դասավանդման լեզու</span></div></div></section>
+    <section class="course-facts"><div class="shell fact-grid"><div><strong id="fact-parts">6</strong><span data-ui="lessons">տեսաբաժին</span></div><div><strong id="fact-videos">40</strong><span data-ui="cases">կարճ տեսադաս</span></div><div><strong id="fact-duration">2 ժ 33 ր</strong><span data-ui="duration">ընդհանուր տևողություն</span></div><div><strong data-ui="langName">Հայերեն</strong><span data-ui="languages">դասավանդման լեզու</span></div></div></section>
     <section class="detail-section"><div class="shell">
       <div class="detail-intro"><p class="eyebrow" data-ui="curriculum">Դասընթացի բովանդակությունը</p><div><h2 data-ui="learn">Հասկանալուց մինչև պատասխանատու կիրառում։</h2><p class="detail-intro-copy" data-ui="learnCopy">Դիտեք ձայնագրված դասերը հերթականությամբ։ Յուրաքանչյուր տեսանյութից հետո կարդացեք ամփոփումը և կատարեք ինքնաստուգումը։ YouTube հղումները նվագարկիչում կհայտնվեն հրապարակմանը զուգահեռ։</p></div></div>
-      <ol class="course-path" id="course-path"></ol>
       <div class="curriculum-modules" id="curriculum" aria-live="polite"><p data-ui="loading">Ծրագիրը բեռնվում է…</p></div>
       <div class="curriculum-enroll"><div><strong data-ui="ready">Պատրա՞ստ եք սկսել։</strong><span data-ui="readyCopy">Դասընթացը բացվում է մուտք գործելուց հետո։ Արդեն գրանցվա՞ծ եք։ «Իմ ակադեմիան» էջում ընտրեք «Շարունակել դասընթացը»։</span></div><a class="button button-primary" data-start href="login.html?return=course.html%3Flang%3Dhy" data-ui="start">Մուտք գործել և սկսել →</a></div>
     </div></section>

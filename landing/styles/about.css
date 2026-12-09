@@ -89,3 +89,4 @@
 .standard-card { min-height: 0; }
 .standard-card h3 { margin-top: 36px; }
 .about-author-body p:last-of-type { margin: 10px 0 14px; }
+.detail-header .nav-current { color: var(--gold); }

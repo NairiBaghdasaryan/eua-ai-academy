@@ -4,8 +4,11 @@
  */
 (function () {
   'use strict';
-  function isGitHubPages() {
-    try { return /\.github\.io$/i.test(location.hostname); } catch (_) { return false; }
+  function isStaticPreview() {
+    try {
+      if (window.EuaPlatform?.allowDemo && window.EuaPlatform.allowDemo()) return true;
+      return /\.github\.io$/i.test(location.hostname);
+    } catch (_) { return false; }
   }
   function markDemo() {
     try { sessionStorage.setItem('eua-demo', '1'); } catch (_) {}
@@ -13,7 +16,7 @@
   async function checkAccess({fetchSession, isDemo, staticDemoHost}) {
     if (isDemo()) return {allowed:true, demo:true};
     // Public GitHub Pages build has no platform API; it is the labelled static demo.
-    if (typeof staticDemoHost === 'function' ? staticDemoHost() : false) {
+    if (typeof staticDemoHost === 'function' ? staticDemoHost() : isStaticPreview()) {
       markDemo();
       return {allowed:true, demo:true};
     }
@@ -24,16 +27,20 @@
       const profile = await fetchSession('/api/profile');
       if (profile.courses?.some(c=>c.slug==='ai-explorers'&&c.enrollment_status==='active')) return {allowed:true, demo:false};
       return {allowed:false, reason:'enroll'};
-    } catch (_) { return {allowed:false, reason:'login'}; }
+    } catch (error) {
+      // No platform server at all (static hosting): open as the labelled demo.
+      if (error && error.noServer) { markDemo(); return {allowed:true, demo:true}; }
+      return {allowed:false, reason:'login'};
+    }
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = {checkAccess};
   if (typeof document === 'undefined') return;
   window.EuaCourseAccess = checkAccess({
     isDemo:()=>{try{return sessionStorage.getItem('eua-demo')==='1';}catch(_){return false;}},
-    staticDemoHost:isGitHubPages,
+    staticDemoHost:isStaticPreview,
     fetchSession:async path=>{
       const response=await fetch(path,{credentials:'same-origin',headers:{Accept:'application/json'}});
-      if(!response.ok || !response.headers.get('content-type')?.includes('application/json')) throw new Error('Session unavailable');
+      if(!response.ok || !response.headers.get('content-type')?.includes('application/json')){const error=new Error('Session unavailable');error.noServer=Boolean(window.EuaPlatform?.noServer?.(response));throw error;}
       return response.json();
     }
   }).then(result=>{

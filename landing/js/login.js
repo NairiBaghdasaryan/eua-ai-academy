@@ -3,6 +3,7 @@
 
   let language = localStorage.getItem("eua-ai-language") === "en" ? "en" : "hy";
   let mode = "login";
+  const EXPLORERS = "ai-explorers";
   const copy = {
     en: {
       skip: "Skip to log in",
@@ -21,14 +22,18 @@
       formEyebrow: "My academy",
       title: "Log in",
       titleRegister: "Create your account",
-      lead: "Enter the demo academy with one click, or sign in with your account when the platform is available.",
-      leadRegister: "Create an account for the full platform. On this demo site, registration opens the shared academy.",
+      lead: "Sign in with the email and password you used when registering.",
+      leadRegister: "Register with your name and email. On the next page, enter your promo code to unlock AI Explorers.",
       email: "Email",
       emailRequired: "Email",
       emailPlaceholder: "name@example.com",
       password: "Password",
-      passwordPlaceholder: "••••••••",
-      demoHint: "Demo access: leave the fields empty and continue.",
+      show: "Show", hide: "Hide", loginSubmit: "Log in",
+      demoHint: "Preview only: add ?demo=1 to the URL on the static preview site.",
+      requiredLogin: "Enter your email and password.",
+      requiredRegister: "Fill in name, email, and a password of at least 6 characters.",
+      promoIssued: "Your personal promo code (save it):",
+      promoNext: "On the next page, enter this code to unlock AI Explorers.",
       login: "Continue to academy",
       loginLink: "Log in",
       noAccount: "Need an account?",
@@ -39,6 +44,7 @@
       create: "Create account",
       haveAccount: "Already have an account?",
       failed: "Request failed",
+      tooMany: "Too many attempts. Please wait a few minutes and try again.",
       offline: "Opening the shared demo…"
     },
     hy: {
@@ -58,14 +64,18 @@
       formEyebrow: "Իմ ակադեմիան",
       title: "Մուտք",
       titleRegister: "Ստեղծել հաշիվ",
-      lead: "Մեկ սեղմումով մտեք դեմո ակադեմիա, կամ մուտք գործեք ձեր հաշվով, երբ հարթակը հասանելի է։",
-      leadRegister: "Ստեղծեք հաշիվ ամբողջական հարթակի համար։ Այս դեմո կայքում գրանցումը բացում է համօգտագործվող ակադեմիան։",
+      lead: "Մուտք գործեք գրանցման ժամանակ օգտագործած էլ. փոստով և գաղտնաբառով։",
+      leadRegister: "Գրանցվեք անունով և էլ. փոստով։ Հաջորդ էջում մուտքագրեք ձեր զեղչի կոդը՝ «ԱԲ բացահայտողներ»-ը բացելու համար։",
       email: "Էլ. փոստ",
       emailRequired: "Էլ. փոստ",
       emailPlaceholder: "name@example.com",
       password: "Գաղտնաբառ",
-      passwordPlaceholder: "••••••••",
-      demoHint: "Դեմո մուտք․ դաշտերը թողեք դատարկ և շարունակեք։",
+      show: "Ցույց տալ", hide: "Թաքցնել", loginSubmit: "Մուտք գործել",
+      demoHint: "Միայն նախադիտման համար․ ավելացրեք ?demo=1 հղման վերջում (GitHub Pages)։",
+      requiredLogin: "Մուտքագրեք էլ. փոստը և գաղտնաբառը։",
+      requiredRegister: "Լրացրեք անունը, էլ. փոստը և առնվազն 6 նիշանոց գաղտնաբառը։",
+      promoIssued: "Ձեր անձնական զեղչի կոդը (պահպանեք).",
+      promoNext: "Հաջորդ էջում մուտքագրեք այս կոդը՝ «ԱԲ բացահայտողներ»-ը բացելու համար։",
       login: "Շարունակել դեպի ակադեմիա",
       loginLink: "Մուտք",
       noAccount: "Հաշիվ պե՞տք է։",
@@ -76,6 +86,7 @@
       create: "Ստեղծել հաշիվ",
       haveAccount: "Արդեն ունե՞ք հաշիվ։",
       failed: "Հարցումը չհաջողվեց",
+      tooMany: "Չափազանց շատ փորձեր։ Սպասեք մի քանի րոպե և նորից փորձեք։",
       offline: "Բացվում է համօգտագործվող դեմոն…"
     }
   };
@@ -100,7 +111,19 @@
     document.querySelectorAll("[data-language]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
+    document.querySelectorAll("[data-toggle-password]").forEach((button) => {
+      button.textContent = button.getAttribute("aria-pressed") === "true" ? text.hide : text.show;
+    });
   }
+
+  document.querySelectorAll("[data-toggle-password]").forEach((button) => button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.togglePassword);
+    if (!input) return;
+    const reveal = input.type === "password";
+    input.type = reveal ? "text" : "password";
+    button.setAttribute("aria-pressed", String(reveal));
+    button.textContent = reveal ? copy[language].hide : copy[language].show;
+  }));
 
   function setMode(next) {
     mode = next;
@@ -126,8 +149,7 @@
     const name = target.pathname.slice(base.pathname.length);
     if (target.origin !== base.origin || !target.pathname.startsWith(base.pathname) || !["course.html", "handbook.html", "dashboard.html", "admin.html", "ai-explorers.html"].includes(name)) return "dashboard.html";
     if (name === "course.html") {
-      target.searchParams.set("lang", "hy");
-      try { localStorage.setItem("eua-ai-language", "hy"); } catch (_) { /* optional */ }
+      target.searchParams.set("lang", language);
     }
     if (name === "handbook.html") target.searchParams.set("lang", language === "hy" ? "hy" : language);
     return name + target.search;
@@ -139,7 +161,11 @@
     errEl.classList.remove("hidden");
   }
 
-  function enterDemoAcademy() {
+  function enterDemoAcademy(staticHost) {
+    if (!staticHost && !window.EuaPlatform?.allowDemo()) {
+      showError(copy[language].failed);
+      return;
+    }
     window.EuaDemo?.enterDemo();
     window.location.href = destination();
   }
@@ -155,8 +181,10 @@
     } catch (_error) {
       throw new Error("offline");
     }
+    if (window.EuaPlatform?.noServer?.(res)) throw new Error("static");
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
+      if (res.status === 429) throw new Error(copy[language].tooMany);
       if (res.status === 404 || res.status >= 500) throw new Error("offline");
       throw new Error(data.error || copy[language].failed);
     }
@@ -173,12 +201,13 @@
     setMode("login");
   });
 
-  document.getElementById("btn-login")?.addEventListener("click", async () => {
+  document.getElementById("login-panel")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
     const email = document.getElementById("email")?.value.trim() || "";
     const password = document.getElementById("password")?.value || "";
 
     if (!email || !password) {
-      enterDemoAcademy();
+      showError(copy[language].requiredLogin);
       return;
     }
 
@@ -190,30 +219,61 @@
       window.EuaDemo?.exitDemo();
       window.location.href = destination();
     } catch (error) {
-      if (error.message === "offline") enterDemoAcademy();
+      if (error.message === "static") enterDemoAcademy(true);
+      else if (error.message === "offline") enterDemoAcademy();
       else showError(error.message);
     }
   });
 
-  document.getElementById("btn-register")?.addEventListener("click", async () => {
-    enterDemoAcademy();
-  });
-
-  document.getElementById("login-panel")?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      document.getElementById("btn-login")?.click();
+  document.getElementById("register-panel")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const firstName = document.getElementById("reg-first-name")?.value.trim() || "";
+    const lastName = document.getElementById("reg-last-name")?.value.trim() || "";
+    const email = document.getElementById("reg-email")?.value.trim() || "";
+    const password = document.getElementById("reg-password")?.value || "";
+    if (!firstName || !lastName || !email || password.length < 6) {
+      showError(copy[language].requiredRegister);
+      return;
+    }
+    try {
+      const data = await api("/api/auth/register", {
+        method: "POST",
+        body: JSON.stringify({
+          first_name: firstName,
+          last_name: lastName,
+          email,
+          password,
+          name: `${firstName} ${lastName}`.trim()
+        })
+      });
+      window.EuaDemo?.exitDemo();
+      if (data.promo_code) {
+        try { sessionStorage.setItem("eua-pending-promo", data.promo_code); } catch (_error) { /* optional */ }
+        const success = document.getElementById("register-success");
+        const codeEl = document.getElementById("issued-promo-code");
+        if (success && codeEl) {
+          document.getElementById("login-panel")?.classList.add("hidden");
+          document.getElementById("register-panel")?.classList.add("hidden");
+          codeEl.textContent = data.promo_code;
+          success.classList.remove("hidden");
+          return;
+        }
+      }
+      window.location.href = `dashboard.html?enroll=${EXPLORERS}`;
+    } catch (error) {
+      if (error.message === "static") enterDemoAcademy(true);
+      else if (error.message === "offline") enterDemoAcademy();
+      else showError(error.message);
     }
   });
 
-  document.getElementById("register-panel")?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      document.getElementById("btn-register")?.click();
-    }
+  document.getElementById("btn-continue-dashboard")?.addEventListener("click", () => {
+    window.location.href = `dashboard.html?enroll=${EXPLORERS}`;
   });
 
   applyLanguage();
+  if (new URLSearchParams(window.location.search).get("mode") === "register") setMode("register");
+  if (window.EuaPlatform?.allowDemo()) document.getElementById("demo-hint")?.classList.remove("hidden");
 
   if (window.EuaDemo?.isDemo()) {
     window.location.href = destination();

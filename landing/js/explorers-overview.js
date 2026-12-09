@@ -1,26 +1,32 @@
 (function(){
   'use strict';
-  const copy={
+  const language=(()=>{try{return localStorage.getItem('eua-ai-language')==='en'?'en':'hy';}catch(_){return 'hy';}})();
+  const EN=language==='en';
+  const copy=EN?{
+    skip:'Skip to content',brand:'EUA AI Academy',all:'All courses',login:'Log in',back:'← All courses',title:'AI Explorers',eyebrow:'Video course in Armenian',motto:'Human judgment first.',byline:'By Nairi Baghdasaryan',intro:'In six parts you will learn how AI works, how to phrase questions and tasks, how to check the answers and how to choose the right tool. You will then see how AI can be used in everyday work and decide at which stage a human check is needed.',duration:'total duration',previewTitle:'Welcome to the course: introduction video',pathLabel:'The six parts of the course',start:'Log in and start →',format:'Video course in Armenian',lessons:'video parts',cases:'short videos',languages:'language of instruction',langName:'Armenian',curriculum:'Course contents',learn:'From understanding to responsible use.',learnCopy:'Watch the videos in order. Each part ends with a five-question self-check. The videos are in Armenian; summaries and self-checks are also available in English.',loading:'Loading the programme…',ready:'Ready to start?',readyCopy:'The course opens after you log in. Already registered? On the My academy page choose “Continue course”.',authorLabel:'Course author',authorName:'Nairi Baghdasaryan, PhD',affiliation:'Dean of the Faculty of Information Security and Artificial Intelligence (EUA)',approach:'Human judgment, evidence and responsible use are central to the whole course. The self-checks are for learning, not certification exams.',linkedin:'LinkedIn profile ↗',about:'About the academy',error:'The programme could not be loaded. Please reload the page.'
+  }:{
     skip:'Անցնել բովանդակությանը',brand:'ՀԵՀ ԱԲ ակադեմիա',all:'Բոլոր դասընթացները',login:'Մուտք',back:'← Բոլոր դասընթացները',title:'ԱԲ բացահայտողներ',eyebrow:'Հայերեն տեսադասընթաց',motto:'Մարդկային դատողությունն առաջնային է։',byline:'Հեղինակ՝ Նաիրի Բաղդասարյան',intro:'Վեց բաժիններում կծանոթանաք ԱԲ-ի աշխատանքի սկզբունքներին, կսովորեք հարցեր և առաջադրանքներ ձևակերպել, ստուգել պատասխանները և ընտրել համապատասխան գործիք։ Այնուհետև կտեսնեք, թե ինչպես կարելի է ԱԲ-ն կիրառել առօրյա աշխատանքում և որոշել՝ որ փուլում է անհրաժեշտ մարդու ստուգումը։',duration:'ընդհանուր տևողություն',previewTitle:'Բարի գալուստ դասընթաց. ողջույնի տեսանյութ',pathLabel:'Դասընթացի վեց բաժինները',start:'Մուտք գործել և սկսել →',format:'Հայերեն տեսադասընթաց',lessons:'տեսաբաժին',cases:'կարճ տեսադաս',languages:'դասավանդման լեզու',curriculum:'Դասընթացի բովանդակությունը',learn:'Հասկանալուց մինչև պատասխանատու կիրառում։',learnCopy:'Դիտեք տեսադասերը հերթականությամբ։ Յուրաքանչյուր բաժնի վերջում կա հինգ հարցանոց ինքնաստուգում։',loading:'Ծրագիրը բեռնվում է…',ready:'Պատրա՞ստ եք սկսել։',readyCopy:'Դասընթացը բացվում է մուտք գործելուց հետո։ Արդեն գրանցվա՞ծ եք։ «Իմ ակադեմիան» էջում ընտրեք «Շարունակել դասընթացը»։',authorLabel:'Դասընթացի հեղինակ',authorName:'Նաիրի Բաղդասարյան, տ․գ․թ',affiliation:'Տեղեկատվական անվտանգության և արհեստական բանականության ֆակուլտետի դեկան (ՀԵՀ)',approach:'Մարդկային դատողությունը, ապացույցները և պատասխանատու կիրառումը առանցքային են ամբողջ դասընթացում։ Յուրաքանչյուր օրվա ինքնաստուգումը ուսուցման համար է, ոչ հավաստագրման քննություն։',linkedin:'LinkedIn էջ ↗',about:'Ակադեմիայի մասին',error:'Ծրագիրը չհաջողվեց բեռնել։ Խնդրում ենք վերաբեռնել էջը։'
   };
-  const labels={chapter:'Բաժին',videos:'տեսադաս',showAll:n=>`Ցույց տալ բոլոր ${n} տեսադասերը`,check:'Ինքնաստուգում',checkMeta:'5 հարց',start:'Սկսել բաժինը',duration:'Տևողությունը'};
+  if(!EN)copy.langName='Հայերեն';
+  const labels=EN?{chapter:'Part',videos:'videos',showAll:n=>`Show all ${n} videos`,check:'Self-check',checkMeta:'5 questions',start:'Start this part',duration:'Duration'}:{chapter:'Բաժին',videos:'տեսադաս',showAll:n=>`Ցույց տալ բոլոր ${n} տեսադասերը`,check:'Ինքնաստուգում',checkMeta:'5 հարց',start:'Սկսել բաժինը',duration:'Տևողությունը'};
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  try{localStorage.setItem('eua-ai-language','hy');}catch(_){}
   let program;
-  function titleOf(item){return item.title_hy||item.title_en;}
-  function start(chapter,lesson){return 'login.html?return='+encodeURIComponent('course.html?'+new URLSearchParams({chapter,lesson,lang:'hy'}));}
+  function titleOf(item){return EN?(item.title_en||item.title_hy):(item.title_hy||item.title_en);}
+  function start(chapter,lesson){return 'login.html?return='+encodeURIComponent('course.html?'+new URLSearchParams({chapter,lesson,lang:language}));}
   function courseModules(){return (program?.modules||[]).filter(m=>m.group==='course');}
   function videoCount(){return (program?.modules||[]).reduce((n,m)=>n+m.lessons.length,0);}
   function moduleDuration(mod){
     const sec=(mod.lessons||[]).reduce((n,l)=>n+(l.duration_sec||(Number(l.minutes)||0)*60),0);
     if(!sec)return '';
     const m=Math.floor(sec/60), s=sec%60;
+    if(EN)return s?`${m}m ${s}s`:`${m} min`;
     return s?`${m}ր ${s}վ`:`${m} ր`;
   }
   function totalDuration(){
     const sec=(program?.modules||[]).reduce((n,m)=>n+m.lessons.reduce((k,l)=>k+(l.duration_sec||0),0),0);
     if(!sec)return '';
     const h=Math.floor(sec/3600), m=Math.round((sec%3600)/60);
+    if(EN)return h?`${h}h ${m}m`:`${m} min`;
     return h?`${h} ժ ${m} ր`:`${m} ր`;
   }
   function youtubeId(raw){
@@ -33,10 +39,12 @@
     const id=youtubeId(program?.modules?.[0]?.lessons?.[0]?.youtube);
     if(!id)return;
     box.dataset.ready='1';
-    box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1" title="${esc(copy.previewTitle)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    const frame=auto=>`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1${auto?'&autoplay=1':''}" title="${esc(copy.previewTitle)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    box.innerHTML=`<button type="button" class="preview-poster" aria-label="${esc(copy.previewTitle)}"><img src="assets/explorers/chapter-01.png" alt="" width="1536" height="864"><span class="preview-play" aria-hidden="true"></span><span class="preview-label">${esc(copy.previewTitle)}</span></button>`;
+    box.querySelector('button').addEventListener('click',()=>{box.innerHTML=frame(true);});
   }
   function render(){
-    const t=copy;document.documentElement.lang='hy';document.title=t.title+' · '+t.brand;
+    const t=copy;document.documentElement.lang=language;document.title=t.title+' · '+t.brand;
     document.querySelectorAll('[data-ui]').forEach(el=>{if(t[el.dataset.ui]!==undefined)el.textContent=t[el.dataset.ui];});
     const photo=document.querySelector('.author-photo');if(photo)photo.alt=t.authorName;
     const first=program?.modules?.[0];
@@ -60,11 +68,19 @@
     document.getElementById('curriculum').innerHTML=courseModules().map(s=>{
       const total=moduleDuration(s);
       const href=start(s.id,s.lessons[0].id);
-      const description=s.description_hy||s.description_en||'';
+      const description=(EN?(s.description_en||s.description_hy):(s.description_hy||s.description_en))||'';
       const quiz=Array.isArray(s.quiz)&&s.quiz.length?`<li><a href="${start(s.id,'check')}"><span>${labels.check}</span><span class="topic-time">${labels.checkMeta}</span></a></li>`:'';
       return `<article class="chapter-card" id="part-${esc(s.id)}"><a class="chapter-art-link" href="${href}" tabindex="-1" aria-hidden="true"><img class="chapter-art" src="assets/explorers/chapter-${s.id.padStart(2,'0')}.png" alt="" width="1536" height="864" loading="lazy"></a><div class="chapter-card-body"><p class="chapter-label">${labels.chapter} ${esc(s.id)}</p><h3><a href="${href}">${esc(titleOf(s))}</a></h3>${description?`<p class="chapter-description">${esc(description)}</p>`:''}<p class="chapter-meta-line">${s.lessons.length} ${labels.videos}${total?` · ${total}`:''}</p><details class="more-topics"><summary>${labels.showAll(s.lessons.length)}</summary><ul class="chapter-topics">${s.lessons.map((l,i)=>row(s,l,i)).join('')}${quiz}</ul></details><a class="chapter-start" href="${href}">${labels.start}<span aria-hidden="true">→</span></a></div></article>`;
     }).join('');
   }
   render();
+  document.querySelectorAll('[data-language]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.language === language));
+    button.addEventListener('click', () => {
+      if (button.dataset.language === language) return;
+      try { localStorage.setItem('eua-ai-language', button.dataset.language); } catch (_) { /* optional */ }
+      location.reload();
+    });
+  });
   fetch('content/explorers/video-program.json?v=20261130-ov1').then(r=>{if(!r.ok)throw new Error('load');return r.json();}).then(data=>{program=data;render();}).catch(()=>{document.getElementById('curriculum').textContent=copy.error;});
 }());

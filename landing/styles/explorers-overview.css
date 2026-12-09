@@ -101,3 +101,18 @@ html[lang=hy] .hero h1{letter-spacing:-.02em;line-height:1.22}
 @media(max-width:780px){.explorers-overview .detail-hero{padding:36px 0 44px}.explorers-overview .detail-hero-grid{grid-template-columns:1fr;gap:28px}.explorers-overview .detail-action .button{width:100%;justify-content:center}}
 @media(max-width:640px){.course-path{grid-template-columns:repeat(2,minmax(0,1fr))}.course-path a{flex-direction:row;align-items:center;min-height:52px;padding:10px 12px}.path-number{flex:none}.chapter-art-link{height:130px}}
 @media(prefers-reduced-motion:reduce){.course-path a{transition:none}}
+/* 2026-12 polish: poster for the preview video, equal-height chapter cards. */
+html[lang=hy] .explorers-overview .detail-note{font-style:normal}
+.hero-preview{position:relative}
+.preview-poster{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#0d2d58;cursor:pointer;color:#fff;font:inherit}
+.preview-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.preview-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,28,59,.78) 0,rgba(7,28,59,.08) 55%)}
+.preview-play{position:absolute;z-index:1;top:50%;left:50%;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%);box-shadow:0 12px 34px rgba(0,0,0,.4);transition:transform .16s}
+.preview-play::before{content:"";margin-left:6px;border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent var(--navy)}
+.preview-poster:hover .preview-play{transform:translate(-50%,-50%) scale(1.07)}
+.preview-label{position:absolute;z-index:1;left:20px;right:20px;bottom:16px;text-align:left;font-size:.95rem;font-weight:650;line-height:1.4}
+.explorers-overview .curriculum-modules{align-items:stretch}
+.chapter-card{display:flex;flex-direction:column}
+.chapter-card-body{flex:1;display:flex;flex-direction:column}
+.chapter-meta-line{margin-top:auto}
+@media(prefers-reduced-motion:reduce){.preview-play{transition:none}}

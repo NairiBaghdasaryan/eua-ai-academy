@@ -88,3 +88,11 @@
   .reminder-form { grid-template-columns: 1fr; }
   .field-wide { grid-column: auto; }
 }
+/* One navy header on every public page (matches home, dashboard and course player). */
+.detail-header { color: white; background: var(--navy); border-bottom: 1px solid rgba(255,255,255,.1); }
+.detail-header .nav a, .detail-header .text-link { color: rgba(255,255,255,.82); }
+.detail-header .nav a:hover, .detail-header .text-link:hover { color: white; }
+.detail-header .language-toggle { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); }
+.detail-header .language-toggle button { color: rgba(255,255,255,.7); }
+.detail-header .language-toggle button:hover { color: white; background: rgba(255,255,255,.08); }
+.site-header.detail-header { position: sticky; top: 0; inset: auto; top: 0; }
