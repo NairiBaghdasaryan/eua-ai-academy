@@ -219,7 +219,13 @@
       window.EuaDemo?.exitDemo();
       window.location.href = destination();
     } catch (error) {
-      if (error.message === "static") enterDemoAcademy(true);
+      if (error.message === "static") {
+        // No server yet: keep the email (never the password), then open the course.
+        try {
+          await window.EuaInterest?.sendToSheet({ email, course: "AI Explorers", form_type: "Log in" });
+        } catch (_error) { /* the course still opens */ }
+        enterDemoAcademy(true);
+      }
       else if (error.message === "offline") enterDemoAcademy();
       else showError(error.message);
     }
