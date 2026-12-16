@@ -98,6 +98,12 @@ a { color: inherit; }
 .program-card-main .program-length:hover { color: var(--navy); background: var(--gold); border-color: var(--gold); }
 .program-card-main .program-art { width: 150px; height: 150px; color: var(--blue); }
 
+.mba-section { padding: 0 0 110px; margin-top: -24px; color: white; background: #0d2d58; scroll-margin-top: 60px; }
+.mba-section .mba-eyebrow { margin: 0 0 8px; color: var(--gold); font-size: .85rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+.mba-card h2 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -.025em; }
+.program-length-muted { color: rgba(7,28,59,.85); background: transparent; border-color: rgba(7,28,59,.25); }
+.program-length-muted:hover { color: var(--navy); background: var(--gold); border-color: var(--gold); }
+
 .about-section { padding: 110px 0; color: white; background: var(--blue); }
 .about-grid { display: grid; grid-template-columns: .7fr 2fr .65fr; align-items: end; gap: 48px; }
 .about-grid .eyebrow { align-self: start; color: rgba(255,255,255,.72); }

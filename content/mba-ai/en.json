@@ -1,0 +1,114 @@
+{
+ "title": "MBA in Artificial Intelligence",
+ "subtitle": "Proposed curriculum for one academic year",
+ "intro": "This MBA prepares managers and founders to make decisions like this. Each student takes one business problem from an initial diagnosis through a supervised pilot to an individual thesis and oral defense.",
+ "facts": {
+  "Duration": "12 months of full-time, in-person study in Yerevan. Two semesters of 30 ECTS each, with 40 active weeks.",
+  "Curriculum": "Nine required management and AI courses, one elective, two research modules and an applied master’s thesis.",
+  "Choice": "Students develop a new venture or lead change in an existing organization. Both options require financial and operational evidence.",
+  "Workload": "1,800 academic hours, including 600 hours of scheduled teaching, supervision and assessment."
+ },
+ "sections": [
+  {
+   "title": "Who the MBA prepares",
+   "paragraphs": [
+    "The intended cohort includes managers, founders, analysts and technical specialists moving into business leadership. A graduate should be able to manage an AI product, direct process improvement or evaluate a venture investment.",
+    "A recognized bachelor’s degree or equivalent and preferably two years of professional experience. Evidence of running a venture or leading a substantial project may demonstrate readiness. The admissions panel would check prior study and language proficiency against the approved entry rules.",
+    "Applicants interpret a small profit statement, explain a misleading chart and describe a decision they have owned. Those needing practice receive a short preparatory exercise in spreadsheets, percentages and probability. Prior programming experience is optional.",
+    "Plan for Armenian instruction with English technical readings and bilingual cases. Confirm the formal language of teaching and assessment. Provide sample datasets and institution-managed tools for students without employer access."
+   ]
+  },
+  {
+   "title": "Courses and student workload",
+   "paragraphs": [
+    "Each student completes ten taught courses worth four credits each. Course 10 is a choice between two options. Research and the thesis account for the remaining 20 credits. All hours below are academic hours.",
+    "Guided hours cover classes, labs, supervised project studios and assessment. Independent study includes preparation, fieldwork, analysis and writing. Group studios account for most scheduled project hours. Individual supervision is a smaller part of that allocation.",
+    "The Study column shows independent hours. The two semesters share the same workload of 900 hours each. The proposed academic calendar uses 20 active weeks per semester at 45 academic hours per week. The final calendar must specify breaks and the duration of an academic hour."
+   ]
+  },
+  {
+   "title": "The year month by month",
+   "paragraphs": [
+    "The calendar assumes a September intake. Week numbers count active study weeks only. Each row identifies the decision students make and the evidence they bring to class. Semester one ends in February and semester two in August.",
+    "The remaining calendar weeks allow for holidays, reading breaks and the interval between semesters. Approval of exact dates rests with EUA."
+   ]
+  },
+  {
+   "title": "How a study week works",
+   "paragraphs": [
+    "In the first 18 weeks students take two courses together, changing the pair every six weeks. The same pattern continues for the first 12 weeks of semester two. Research runs alongside both pairs of courses and continues during the thesis period.",
+    "A course has two three-hour meetings per week. The first develops the method through a case. The second applies it in a lab, negotiation or decision review. The taught course pages group the twelve meetings into three two-week stages, each with a specific output.",
+    "Students can use a common case across courses. Each assessment answers a different question. Previously marked work earns no additional credit."
+   ]
+  },
+  {
+   "title": "Assessment and independent work",
+   "paragraphs": [
+    "The proposed assessment model combines individual analysis, observed group work and oral questioning. Faculty would use EUA’s approved grading scale, pass thresholds, reassessment rules and appeals process.",
+    "Pass all nine required courses, one elective, R1 and R2. Submit and pass the individual thesis and oral defense under the approved rules for final attestation. A well-supported decision to abandon a project can earn full marks.",
+    "Each brief identifies the work students must complete unaided. Where AI use is allowed, students submit a short record of the tool, task, relevant output, checks performed and edits made. Students must be able to explain every figure and reproduce a selected result.",
+    "Supervisors check source citations and inspect a sample of underlying records. Students use approved tools and data only. Confidential or personal records stay outside public model services. Invented interview evidence is unacceptable.",
+    "Before marking, faculty score two sample submissions and agree on the evidence expected. A second reader reviews borderline decisions and all theses. Record reasons for major differences and resolve them through the approved moderation process.",
+    "A supervisor may advise on methodology. Final grading rests with the appointed assessors. An external sponsor may comment on usefulness without controlling the academic mark."
+   ]
+  }
+ ],
+ "courses": [
+  {
+   "title": "Accounting and Managerial Economics",
+   "summary": "Why can a profitable business run short of cash? Students trace a transaction through the accounts, separate avoidable costs from allocated overhead and explain how a change in price affects demand and margin. A Yerevan training company receives prepaid tuition in September but pays instructors through May. A vendor offers automated tutoring at a flat annual fee. Determine which costs would disapp"
+  },
+  {
+   "title": "Data Analysis for Business Decisions",
+   "summary": "Which business figures can a manager trust? Students turn an ambiguous management question into a measurable outcome, build a reliable dataset and distinguish a plausible explanation from a causal claim. A clinic reports fewer missed appointments after introducing reminders. Its busiest location began offering Saturday hours in the same month. Use synthetic records to estimate the change and expla"
+  },
+  {
+   "title": "Corporate Finance and Investment",
+   "summary": "When does an AI investment earn its cost of capital? Students forecast incremental cash flow, discount risky returns and negotiate a funding decision that can be revised when pilot evidence arrives. A distributor wants to automate invoice matching. The supplier quotes a low cost per page but ignores the work needed to resolve exceptions. Students estimate the monthly cost in Armenian dram (AMD) an"
+  },
+  {
+   "title": "Machine Learning for Managers",
+   "summary": "What does a model error cost the business? Students distinguish prediction from generation, compare a model with a simple rule and choose a threshold that reflects capacity, costs and customer consequences. A retailer can contact only 100 customers a week. A vendor claims 95% accuracy at detecting likely cancellations. Students establish the cancellation rate, check the value of a correct interven"
+  },
+  {
+   "title": "Marketing and Customer Strategy",
+   "summary": "Who will pay for the proposed service and why? Students identify the customer, buyer and user, estimate the size of a reachable market and test whether an AI feature changes a purchasing decision. A guesthouse network is considering an AI itinerary service for visitors. The team compares interest from travelers with willingness to pay among hotel owners. It checks whether a high click rate transla"
+  },
+  {
+   "title": "Leadership and Organizational Behavior",
+   "summary": "How should a manager redesign work when AI enters a team? Students diagnose incentives, negotiate a change in responsibilities and prepare a staffing and learning plan that employees can challenge. A support center plans to reward employees for the number of AI drafts approved per hour. Reviewers worry that correcting a difficult answer will hurt their scores. Students renegotiate the performance "
+  },
+  {
+   "title": "Applied Research Design",
+   "summary": "In the opening studio, students compare a fixed rule, a prediction and a generated answer on one case. They flag invented details and identify data that must stay private. Each student writes a research proposal that a supervisor can evaluate and a business can act on. A finding of little value or harm is a valid result. For routine Armenian and English inquiries, does a draft assistant reduce med"
+  },
+  {
+   "title": "Operations and Competitive Strategy",
+   "summary": "Which part of the operating model deserves investment? Students connect competitive strategy with service design. They identify a bottleneck, compare process alternatives and choose which capabilities to keep in-house. A food exporter processes orders faster after automating intake, yet deliveries are still late. Examine the queue at the packing station, estimate overtime and compare a scheduling "
+  },
+  {
+   "title": "Generative AI and Process Automation",
+   "summary": "When should an assistant be allowed to take action? Students build a bounded workflow, compare it with a fixed rule and measure performance, human review time and cost. All integrations use a sandbox or simulated accounts. A test Telegram bot receives inquiries and an Instagram message simulator supplies a second channel. Compare a fixed routing rule with an agent that can choose a lookup tool. Te"
+  },
+  {
+   "title": "AI Governance and Business Law",
+   "summary": "Who is accountable when an AI system causes harm? Students prepare a review for management and counsel. They classify data and decision risks, compare vendor terms and set conditions for pausing or restarting a pilot. A supplier wants to retain conversations to improve its product. Students compare the proposal with a version using shorter retention and limited access. A simulated legal review ide"
+  },
+  {
+   "title": "New Venture Creation",
+   "summary": "Can the team find a first paying customer? Students turn a potential product into a testable venture. They distinguish expressions of interest from commitments and estimate the cash required to reach the next milestone. A startup offers bilingual booking support to small accommodation providers. Teams test a concierge service in which staff handle unusual requests. Students calculate how many paid"
+  },
+  {
+   "title": "Enterprise Transformation",
+   "summary": "How should a successful pilot expand across an organization? Students plan a rollout across departments with different incentives and systems. They allocate resources, negotiate service responsibilities and design an exit route if benefits fail to materialize. A university wants to extend an admissions assistant to several faculties. Policies differ, and one faculty lacks a maintained document lib"
+  },
+  {
+   "title": "Field Research and Pilot Evaluation",
+   "summary": "What did the pilot change and how do we know? Students implement the R1 protocol after approval. They compare the proposed intervention with a credible alternative and preserve enough evidence for an independent reviewer to challenge the result. A founder can compare two ways of delivering a service to prospective customers. An employee can test a revised process against the current one. A control"
+  },
+  {
+   "title": "Applied Master’s Thesis and Defense",
+   "summary": "Which decision can the student defend independently? Each candidate submits an individual thesis of approximately 8,000–10,000 words, an executive recommendation of up to two pages and an evidence file. The proposed length and assessment format are subject to academic approval."
+  }
+ ]
+}
