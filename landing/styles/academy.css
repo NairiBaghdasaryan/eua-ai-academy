@@ -57,7 +57,8 @@ a { color: inherit; }
 .section-heading h2, .about-grid h2 { margin: 0; font-size: var(--type-display); line-height: 1.12; letter-spacing: -.04em; }
 .online-heading { display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 70px; }
 .online-heading > p { max-width: 520px; margin: 0; color: var(--muted); font-size: var(--type-body); line-height: 1.7; }
-.about-grid h2 { color: var(--cream); }
+.about-section .about-grid h2 { color: var(--navy); }
+.about-section .about-grid h2 em { color: var(--blue); font-style: normal; }
 .course-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .course-card { position: relative; min-height: 270px; display: flex; flex-direction: column; justify-content: space-between; padding: 34px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; transition: color 180ms ease, background 180ms ease; }
 .course-card:hover { color: white; background: var(--navy); }
@@ -104,10 +105,12 @@ a { color: inherit; }
 .program-length-muted { color: rgba(7,28,59,.85); background: transparent; border-color: rgba(7,28,59,.25); }
 .program-length-muted:hover { color: var(--navy); background: var(--gold); border-color: var(--gold); }
 
-.about-section { padding: 110px 0; color: white; background: var(--blue); }
+.about-section { padding: 110px 0; color: var(--ink); background: var(--cream); border-top: 1px solid rgba(7, 28, 59, 0.08); }
 .about-grid { display: grid; grid-template-columns: .7fr 2fr .65fr; align-items: end; gap: 48px; }
-.about-grid .eyebrow { align-self: start; color: rgba(255,255,255,.72); }
-.about-grid p:not(.eyebrow) { max-width: 610px; margin: 22px 0 0; color: rgba(255,255,255,.82); font-size: var(--type-lead); }
+.about-section .about-grid .eyebrow { align-self: start; color: var(--blue); }
+.about-section .about-grid p:not(.eyebrow) { max-width: 610px; margin: 22px 0 0; color: var(--muted); font-size: var(--type-lead); }
+.about-section .button-light { color: white; background: var(--navy); }
+.about-section .button-light:hover { background: var(--blue); }
 .button-light { color: var(--navy); background: white; }
 
 .contact-modal {
