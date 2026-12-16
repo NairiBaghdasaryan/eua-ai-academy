@@ -268,3 +268,21 @@ a { color: inherit; }
 html { scroll-padding-top: 96px; }
 .site-header { position: fixed; transition: background 180ms ease, box-shadow 180ms ease; }
 .site-header.is-scrolled { background: rgba(7,28,59,.94); box-shadow: 0 6px 24px rgba(2,14,32,.28); backdrop-filter: blur(12px); }
+
+/* Small line drawings on the home page course cards. */
+.course-art { position: absolute; right: 34px; bottom: 34px; width: 116px; height: 116px; overflow: visible; color: var(--blue); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: color 180ms ease; }
+.course-art .art-gold { fill: var(--gold); stroke: var(--gold); }
+.course-art .art-dot { fill: currentColor; }
+.course-art .art-check { stroke: var(--navy); stroke-width: 3; }
+.course-card:hover .course-art { color: rgba(255,255,255,.82); }
+.course-art .art-move { transition: transform 600ms cubic-bezier(.3,.7,.3,1); }
+.course-art .art-needle { transform-origin: 60px 60px; }
+.course-art .art-tassel { transform-origin: 60px 42px; }
+.course-card:hover .art-needle { transform: rotate(45deg); }
+.course-card:hover .art-tassel { transform: rotate(-5deg); }
+.course-card:hover .art-rise { transform: translateY(-4px); }
+@media (max-width: 1000px) and (min-width: 781px) { .course-art { width: 84px; height: 84px; } .course-card > div { padding-right: 96px; } }
+@media (max-width: 780px) {
+  .course-art { top: 24px; right: 68px; bottom: auto; width: 68px; height: 68px; }
+  .course-card > div { margin-top: 62px; }
+}
