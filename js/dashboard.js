@@ -319,7 +319,7 @@
     if (enrolled.length) html += `<p class="dash-browse"><a class="dash-link" href="index.html#courses">${ui.browse} <span aria-hidden="true">→</span></a></p>`;
 
     container.innerHTML = html;
-    window.EuaModuleMotion?.start(container.querySelectorAll(".dash-hero-art img"), { host: ".dash-hero", language });
+    window.EuaModuleMotion?.start(container.querySelectorAll(".dash-hero-art img"));
     container.querySelectorAll("[data-enroll]").forEach((button) => button.addEventListener("click", () => enroll(button.dataset.enroll)));
     updateStatus(enrolled.length, progress);
     prefillPromoAndMaybeEnroll();

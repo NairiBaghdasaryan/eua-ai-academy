@@ -215,20 +215,9 @@
 .module-art.is-playing .slideright-31{animation-name:slideright-31}
 @keyframes module-flow{to{stroke-dashoffset:-230}}
 .module-art.is-playing .flow{animation-name:module-flow;animation-timing-function:linear}
-.motion-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 14px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--blue);font:inherit;font-size:.875rem;font-weight:650;cursor:pointer}
-.motion-toggle:hover{border-color:var(--blue)}
-.motion-toggle[hidden]{display:none}
-/* Small control laid over a single picture (dashboard, handbook). */
-.motion-host{position:relative}
-.motion-mini{position:absolute;top:12px;left:12px;z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(7,28,59,.72);color:#fff;cursor:pointer}
-.motion-mini:hover{background:#071c3b}
-.motion-mini:focus-visible{outline:3px solid #e1b84c;outline-offset:2px}
-.motion-mini::before{content:"";width:12px;height:14px;background:linear-gradient(to right,currentColor 4px,transparent 4px 8px,currentColor 8px)}
-.motion-mini.is-paused::before{width:0;height:0;margin-left:3px;background:none;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor}
 /* Frames around the drawings in the handbook. */
 .module-frame{display:block;overflow:hidden;background:#0c2a52}
 .lesson-hero.module-frame{aspect-ratio:auto;height:300px;max-height:none;background:#0c2a52}
 .learning-welcome .module-frame,.teaching-path .module-frame,.chapter-celebration .module-frame{min-height:230px}
 .chapter-celebration .module-frame{height:230px;border-radius:8px}
 @media(max-width:650px){.lesson-hero.module-frame{height:210px}.learning-welcome .module-frame,.teaching-path .module-frame,.chapter-celebration .module-frame{min-height:0;height:200px}}
-@media print{.motion-mini,.motion-toggle{display:none}}

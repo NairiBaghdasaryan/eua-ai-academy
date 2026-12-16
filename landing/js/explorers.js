@@ -40,7 +40,7 @@
   const $ = selector => document.querySelector(selector);
   // Handbook chapters 4 and 5 are in the opposite order to the video course parts.
   const MODULE_ART = {1:'01',2:'02',3:'03',4:'05',5:'04',6:'06',7:'07',8:'08'};
-  const playArt = root => window.EuaModuleMotion?.start(root.querySelectorAll('.module-frame img'),{host:'.module-frame',language});
+  const playArt = root => window.EuaModuleMotion?.start(root.querySelectorAll('.module-frame img'));
   const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const cache = {};
   const responses = new Map(); // Never uploaded or persisted to browser storage.

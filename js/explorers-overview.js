@@ -72,7 +72,7 @@
       const quiz=Array.isArray(s.quiz)&&s.quiz.length?`<li><a href="${start(s.id,'check')}"><span>${labels.check}</span><span class="topic-time">${labels.checkMeta}</span></a></li>`:'';
       return `<article class="chapter-card" id="part-${esc(s.id)}"><a class="chapter-art-link" href="${href}" tabindex="-1" aria-hidden="true"><img class="chapter-art" src="assets/explorers/module-${s.id.padStart(2,'0')}.svg" alt="" width="1536" height="864" loading="lazy"></a><div class="chapter-card-body"><p class="chapter-label">${labels.chapter} ${esc(s.id)}</p><h3><a href="${href}">${esc(titleOf(s))}</a></h3>${description?`<p class="chapter-description">${esc(description)}</p>`:''}<p class="chapter-meta-line">${s.lessons.length} ${labels.videos}${total?` · ${total}`:''}</p><details class="more-topics"><summary>${labels.showAll(s.lessons.length)}</summary><ul class="chapter-topics">${s.lessons.map((l,i)=>row(s,l,i)).join('')}${quiz}</ul></details><a class="chapter-start" href="${href}">${labels.start}<span aria-hidden="true">→</span></a></div></article>`;
     }).join('');
-    window.EuaModuleMotion?.start(document.querySelectorAll('#curriculum img.chapter-art'),{button:document.getElementById('motion-toggle'),language});
+    window.EuaModuleMotion?.start(document.querySelectorAll('#curriculum img.chapter-art'));
   }
   render();
   document.querySelectorAll('[data-language]').forEach(button => {
