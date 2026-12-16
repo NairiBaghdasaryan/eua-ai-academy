@@ -206,7 +206,7 @@
     const badge = progress.complete ? `<span class="dash-pill dash-pill--done">${ui.completed}</span>` : `<span class="dash-pill">${ui.enrolled}</span>`;
     return `<article class="dash-hero ${progress.complete ? "is-complete" : ""}">
       <a class="dash-hero-art" href="${escapeHtml(lessonUrl(target.module.id, target.lesson.id))}" tabindex="-1" aria-hidden="true">
-        <img src="assets/explorers/chapter-${artId}.png" width="1536" height="864" alt="" decoding="async">
+        <img src="assets/explorers/module-${artId}.svg" width="1536" height="864" alt="" decoding="async">
       </a>
       <div class="dash-hero-body">
         <div class="dash-hero-top"><p class="dash-kicker">${kicker}</p>${badge}</div>
@@ -319,6 +319,7 @@
     if (enrolled.length) html += `<p class="dash-browse"><a class="dash-link" href="index.html#courses">${ui.browse} <span aria-hidden="true">→</span></a></p>`;
 
     container.innerHTML = html;
+    window.EuaModuleMotion?.start(container.querySelectorAll(".dash-hero-art img"), { host: ".dash-hero", language });
     container.querySelectorAll("[data-enroll]").forEach((button) => button.addEventListener("click", () => enroll(button.dataset.enroll)));
     updateStatus(enrolled.length, progress);
     prefillPromoAndMaybeEnroll();

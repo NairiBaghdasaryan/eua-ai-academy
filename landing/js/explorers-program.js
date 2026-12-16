@@ -272,7 +272,7 @@
           ? `<span class="chapter-meta">${day.done}/${day.total}${duration ? ` · ${duration}` : ''}</span>`
           : '';
         const thumb = s.group === 'course'
-          ? `<img class="chapter-thumb" src="assets/explorers/chapter-${String(s.id).padStart(2, '0')}.png" alt="" width="64" height="64" loading="lazy" decoding="async">`
+          ? `<img class="chapter-thumb" src="assets/explorers/module-${String(s.id).padStart(2, '0')}.svg" alt="" width="64" height="64" loading="lazy" decoding="async">`
           : '';
         html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${thumb}<span class="chapter-summary-text"><span class="chapter-summary-title">${s.group === 'course' ? `${esc(s.id)}. ` : ''}${esc(title)}</span>${meta}</span></summary><ul>`;
         html += s.lessons.map((l, i) => {

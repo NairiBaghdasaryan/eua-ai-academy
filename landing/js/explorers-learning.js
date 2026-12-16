@@ -67,7 +67,7 @@
   ];
   function welcome(lang, route) {
     const c=copy[lang];
-    return `<section class="learning-welcome"><img src="assets/explorers/chapter-01.png" width="1672" height="941" alt=""><div><h2>${c.welcome}</h2><p>${c.welcomeText}</p><a href="${route('guide-2','intro')}">${c.welcomeAction} →</a></div></section><ol class="learning-journey">${c.journey.map((v,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span>${v}</li>`).join('')}</ol>`;
+    return `<section class="learning-welcome"><span class="module-frame"><img src="assets/explorers/module-01.svg" width="1600" height="900" alt=""></span><div><h2>${c.welcome}</h2><p>${c.welcomeText}</p><a href="${route('guide-2','intro')}">${c.welcomeAction} →</a></div></section><ol class="learning-journey">${c.journey.map((v,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span>${v}</li>`).join('')}</ol>`;
   }
   function position(section, lesson, lang, route) {
     if (!section.chapter) return '';
@@ -95,7 +95,7 @@
     if (!section.chapter || section.lessons.at(-1).id!==lesson.id) return '';
     const c=copy[lang], outcome=c.outcomes[Number(section.id)-1];
     const next=data.sections.find(s=>s.chapter && Number(s.id)===Number(section.id)+1) || data.sections.find(s=>s.id==='guide-7');
-    return `<section class="chapter-finish" aria-labelledby="finish-heading">${completed?`<div class="chapter-celebration"><img src="assets/explorers/chapter-04.png" width="1672" height="941" alt="" loading="lazy"><div><h2 id="finish-heading" tabindex="-1">${c.congrats}</h2><p>${c.covered} ${outcome[0]}</p><p>${outcome[1]}</p>${next?`<a class="learning-primary" href="${route(next.id,next.lessons[0].id)}">${c.next} ${esc(next.title)} →</a>`:''}<a class="chapter-review" href="${route(section.id,section.lessons[0].id)}">${c.review}</a></div></div>`:`<h2 id="finish-heading">${c.finishTitle}</h2><p>${c.finishText}</p><button class="learning-primary" type="button" data-finish-chapter="${section.id}">${c.finish} ✓</button>`}<p class="milestone-note">${c.endNote}</p></section>`;
+    return `<section class="chapter-finish" aria-labelledby="finish-heading">${completed?`<div class="chapter-celebration"><span class="module-frame"><img src="assets/explorers/module-05.svg" width="1600" height="900" alt=""></span><div><h2 id="finish-heading" tabindex="-1">${c.congrats}</h2><p>${c.covered} ${outcome[0]}</p><p>${outcome[1]}</p>${next?`<a class="learning-primary" href="${route(next.id,next.lessons[0].id)}">${c.next} ${esc(next.title)} →</a>`:''}<a class="chapter-review" href="${route(section.id,section.lessons[0].id)}">${c.review}</a></div></div>`:`<h2 id="finish-heading">${c.finishTitle}</h2><p>${c.finishText}</p><button class="learning-primary" type="button" data-finish-chapter="${section.id}">${c.finish} ✓</button>`}<p class="milestone-note">${c.endNote}</p></section>`;
   }
   const api={copy,examples,welcome,position,example,ending};
   if (typeof module!=='undefined' && module.exports) module.exports=api;

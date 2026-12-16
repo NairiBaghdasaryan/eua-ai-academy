@@ -40,7 +40,7 @@
     if(!id)return;
     box.dataset.ready='1';
     const frame=auto=>`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1${auto?'&autoplay=1':''}" title="${esc(copy.previewTitle)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-    box.innerHTML=`<button type="button" class="preview-poster" aria-label="${esc(copy.previewTitle)}"><img src="assets/explorers/chapter-01.png" alt="" width="1536" height="864"><span class="preview-play" aria-hidden="true"></span><span class="preview-label">${esc(copy.previewTitle)}</span></button>`;
+    box.innerHTML=`<button type="button" class="preview-poster" aria-label="${esc(copy.previewTitle)}"><img src="assets/explorers/module-01.svg" alt="" width="1536" height="864"><span class="preview-play" aria-hidden="true"></span><span class="preview-label">${esc(copy.previewTitle)}</span></button>`;
     box.querySelector('button').addEventListener('click',()=>{box.innerHTML=frame(true);});
   }
   function render(){
@@ -70,8 +70,9 @@
       const href=start(s.id,s.lessons[0].id);
       const description=(EN?(s.description_en||s.description_hy):(s.description_hy||s.description_en))||'';
       const quiz=Array.isArray(s.quiz)&&s.quiz.length?`<li><a href="${start(s.id,'check')}"><span>${labels.check}</span><span class="topic-time">${labels.checkMeta}</span></a></li>`:'';
-      return `<article class="chapter-card" id="part-${esc(s.id)}"><a class="chapter-art-link" href="${href}" tabindex="-1" aria-hidden="true"><img class="chapter-art" src="assets/explorers/chapter-${s.id.padStart(2,'0')}.png" alt="" width="1536" height="864" loading="lazy"></a><div class="chapter-card-body"><p class="chapter-label">${labels.chapter} ${esc(s.id)}</p><h3><a href="${href}">${esc(titleOf(s))}</a></h3>${description?`<p class="chapter-description">${esc(description)}</p>`:''}<p class="chapter-meta-line">${s.lessons.length} ${labels.videos}${total?` · ${total}`:''}</p><details class="more-topics"><summary>${labels.showAll(s.lessons.length)}</summary><ul class="chapter-topics">${s.lessons.map((l,i)=>row(s,l,i)).join('')}${quiz}</ul></details><a class="chapter-start" href="${href}">${labels.start}<span aria-hidden="true">→</span></a></div></article>`;
+      return `<article class="chapter-card" id="part-${esc(s.id)}"><a class="chapter-art-link" href="${href}" tabindex="-1" aria-hidden="true"><img class="chapter-art" src="assets/explorers/module-${s.id.padStart(2,'0')}.svg" alt="" width="1536" height="864" loading="lazy"></a><div class="chapter-card-body"><p class="chapter-label">${labels.chapter} ${esc(s.id)}</p><h3><a href="${href}">${esc(titleOf(s))}</a></h3>${description?`<p class="chapter-description">${esc(description)}</p>`:''}<p class="chapter-meta-line">${s.lessons.length} ${labels.videos}${total?` · ${total}`:''}</p><details class="more-topics"><summary>${labels.showAll(s.lessons.length)}</summary><ul class="chapter-topics">${s.lessons.map((l,i)=>row(s,l,i)).join('')}${quiz}</ul></details><a class="chapter-start" href="${href}">${labels.start}<span aria-hidden="true">→</span></a></div></article>`;
     }).join('');
+    window.EuaModuleMotion?.start(document.querySelectorAll('#curriculum img.chapter-art'),{button:document.getElementById('motion-toggle'),language});
   }
   render();
   document.querySelectorAll('[data-language]').forEach(button => {

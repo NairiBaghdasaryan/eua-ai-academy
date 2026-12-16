@@ -1,0 +1,9 @@
+/* European University of Armenia logo in the page headers. */
+.brand-logo { display: block; flex: none; width: auto; height: 42px; }
+.brand-logo + * { padding-left: 14px; border-left: 1px solid rgba(255,255,255,.28); line-height: 1.5; }
+.brand-logo--color + * { border-left-color: rgba(16,33,58,.2); }
+/* Phones: the logo stands alone; the name stays available to screen readers. */
+@media (max-width: 520px) {
+  .brand-logo { height: 36px; }
+  .dashboard-brand .brand-logo + *, .reader-brand .brand-logo + * { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

@@ -440,7 +440,7 @@ a { color: var(--blue); }
 
 .dash-hero { display: grid; grid-template-columns: minmax(260px, 42%) 1fr; overflow: hidden; background: white; border: 1px solid var(--dash-line); border-radius: 14px; box-shadow: 0 10px 30px rgba(7,28,59,.07); }
 .dash-hero--plain { grid-template-columns: 1fr; }
-.dash-hero-art { display: block; min-height: 220px; background: #dfe8f3; }
+.dash-hero-art { display: block; min-height: 220px; overflow: hidden; background: #0c2a52; }
 .dash-hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .dash-hero-body { display: flex; flex-direction: column; min-width: 0; padding: clamp(20px, 3vw, 32px); }
 .dash-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
