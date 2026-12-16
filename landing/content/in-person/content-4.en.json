@@ -1,0 +1,354 @@
+{
+ "titles": [
+  "AI Explorers",
+  "Content and Digital Marketing"
+ ],
+ "intro": "How many useful pieces of content can you make from one interview without losing the speaker’s meaning? You’ll develop a short campaign, check the story behind each claim and turn your draft into a carousel and a captioned video. You’ll choose a measure for deciding what to make next. No programming experience is required.",
+ "facts": [
+  [
+   "Author",
+   "Nairi Baghdasaryan, PhD"
+  ],
+  [
+   "Delivery",
+   "In-person training"
+  ],
+  [
+   "Schedule",
+   "4 weeks, 2 days per week, 2 hours per session"
+  ],
+  [
+   "Total time",
+   "8 sessions, 16 hours including breaks"
+  ],
+  [
+   "Level",
+   "Beginner with basic chatbot experience"
+  ],
+  [
+   "Who this course is for",
+   "Bloggers, video creators, social media managers and marketing teams"
+  ],
+  [
+   "Learning format",
+   "Demonstrations, hands-on workshops and peer feedback"
+  ],
+  [
+   "Award",
+   "Certificate of Completion"
+  ]
+ ],
+ "project": "A local design studio is hosting an open workshop. Use a short approved interview and a small set of cleared images to prepare three posts for one week. Your audience should be able to tell what the event offers, who it is for and how to take part.",
+ "outcomes": [
+  "Separate quotations, interpretations and invented details.",
+  "Develop prompts that preserve your own editorial voice.",
+  "Check claims, credits and permissions before sharing a draft.",
+  "Compare creative tools on editing control, accuracy and time.",
+  "Use reach and saves to make a fair comparison between posts.",
+  "Produce and revise a three-post campaign with an editorial checklist."
+ ],
+ "days": [
+  {
+   "title": "From a Source to a Story",
+   "learn": [
+    "Explain why a chatbot can give a convincing answer that contains a mistake.",
+    "Distinguish what a model learned during training from information it retrieves for a question.",
+    "Distinguish an original quotation from generated wording."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "What the interview says and what the model adds"
+    ],
+    [
+     "25 min",
+     "Comparing two answers with and without a source"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Build a story map from a verified interview"
+    ]
+   ],
+   "topics": [
+    "Machine learning, deep learning and generative AI in everyday applications",
+    "How language models generate text and how much context they can use",
+    "How models break text into tokens, represent meaning with embeddings and use attention",
+    "How retrieval-augmented generation (RAG) brings relevant source material into an answer",
+    "Open-source, open-weight and proprietary models, and where they run",
+    "Invented facts, bias and outdated information"
+   ],
+   "activity": "Compare a chatbot summary of a short interview with the transcript. Mark what the speaker actually said, what the model inferred and what it invented. Select one verifiable angle for the workshop story.",
+   "portfolio": "A story angle and supporting sources."
+  },
+  {
+   "title": "Writing in Your Own Voice",
+   "learn": [
+    "Write a prompt that states the task, audience, relevant facts and desired format.",
+    "Use examples to improve a draft and identify what information is missing.",
+    "Keep your writing recognisable when the format changes."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Comparing three openings for the same post"
+    ],
+    [
+     "25 min",
+     "How examples and format change an answer"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Draft a post and a caption in your own voice"
+    ]
+   ],
+   "topics": [
+    "Purpose, audience, context and limits on what the answer may claim",
+    "Prompts with no examples, one example or several examples (few-shot prompting)",
+    "Neutral questions, missing information and unsupported assumptions",
+    "Working with documents, images and bilingual material in stages",
+    "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
+   ],
+   "activity": "Use two short examples of your own writing to describe your tone. Ask for three openings for the same event and a matching caption. Read them aloud. Edit the one that sounds most natural and note the changes.",
+   "portfolio": "Two prompts and a sample caption."
+  },
+  {
+   "title": "Claims and Image Rights",
+   "learn": [
+    "Trace a claim to its source and decide whether the evidence supports it.",
+    "Remove unnecessary personal information and recognise suspicious instructions in a file.",
+    "Identify a claim or image that needs permission or a source."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Checking a quotation and tracing an image credit"
+    ],
+    [
+     "25 min",
+     "Checking evidence, privacy and permission"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Check claims and record image permissions"
+    ]
+   ],
+   "topics": [
+    "Hallucinations, fabricated references and misleading quotations",
+    "Source quality, publication dates and the difference between evidence and interpretation",
+    "Checking calculations, chart labels and translations",
+    "Data minimisation, masking, redaction and the limits of anonymity",
+    "Indirect prompt injection, where a document contains instructions aimed at the AI",
+    "Permission, attribution, bias and responsibility for the finished work"
+   ],
+   "activity": "Compare a quotation with the interview and a time with the event brief. Check the supplied image permissions. Replace a photo with unclear rights and remove an invented endorsement before sharing the draft for feedback.",
+   "portfolio": "A fact sheet and credit list."
+  },
+  {
+   "title": "Choosing Creative Tools",
+   "learn": [
+    "Match a tool to the task and the type of information you can share.",
+    "Compare two tools fairly using the same prompt, source material and quality criteria.",
+    "Compare the cost of producing one usable post."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Testing two tools on the same creative brief"
+    ],
+    [
+     "25 min",
+     "Scoring the same task in two tools"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Compare editing time, control and output quality"
+    ]
+   ],
+   "topics": [
+    "Chat, search, research and file analysis within an AI application",
+    "Models, apps and application programming interfaces (APIs) that connect software",
+    "Data retention, access settings and the use of uploaded material for training",
+    "Armenian and English language quality, accessibility and editing time",
+    "Published benchmarks and how closely they match your own task",
+    "Subscriptions and token charges for input and output, with a worked cost example"
+   ],
+   "activity": "Give two tools the same brief. Compare their handling of Armenian text, typography, editing control and a requested correction. Include production time and a sample tool fee in your estimate for one finished post.",
+   "portfolio": "A cost estimate for a finished post."
+  },
+  {
+   "title": "Reading Audience Data",
+   "learn": [
+    "Ask questions about a document and find the passage that supports each answer.",
+    "Organise a small dataset and check the totals independently.",
+    "Choose a chart or table that helps another person understand the result."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Using reach to compare two posts fairly"
+    ],
+    [
+     "35 min",
+     "Checking a small dataset with spreadsheet formulas"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Chart audience results and choose an angle"
+    ]
+   ],
+   "topics": [
+    "Reading a campaign brief alongside a spreadsheet export",
+    "Checking quoted passages against the original, including dates and exceptions",
+    "Extracting consistent fields from a document and marking missing information",
+    "Spotting duplicate records and distinguishing a blank cell from a zero",
+    "Calculating saves per 1,000 people reached",
+    "Chart titles, labels and the difference between a count and a percentage"
+   ],
+   "activity": "Post A received 40 saves from 2,000 people reached. Post B received 30 from 1,000. Calculate saves per 1,000, chart the results and explain how the comparison changes. Choose an angle to test next.",
+   "portfolio": "A fair comparison of two posts."
+  },
+  {
+   "title": "A Carousel and Short Video",
+   "learn": [
+    "Adapt the same material for two audiences or formats.",
+    "Use peer feedback to improve clarity and accessibility.",
+    "Make a short clip understandable without sound."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Turning a storyboard into five panels and a short clip"
+    ],
+    [
+     "35 min",
+     "Reviewing an example for clarity and accessibility"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Produce a carousel and a captioned video draft"
+    ]
+   ],
+   "topics": [
+    "A story arc for a carousel and a short vertical video",
+    "Armenian and English wording for dates, conditions and next steps",
+    "Storyboards, timing, captions and audio-free viewing",
+    "Choosing between a chart, an illustration and a short piece of text",
+    "Readable labels, image descriptions and permission to reuse material",
+    "Giving credit for sources and keeping a short record of AI assistance"
+   ],
+   "activity": "Turn the interview into five carousel panels and a 30-second vertical video. Use the supplied images in Canva and CapCut or equivalent editors. Add captions and a clear next step. Ask a partner to watch with the sound off.",
+   "portfolio": "Five panels and a captioned video."
+  },
+  {
+   "title": "Editorial Review",
+   "learn": [
+    "Map a recurring task from the first request to the final decision.",
+    "Distinguish automatic checks from decisions about editorial quality.",
+    "Explain when a proposed AI agent must stop and ask a person to decide."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Where an editor must approve a draft"
+    ],
+    [
+     "25 min",
+     "A demonstration of rules, agents and human review"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Trial an editorial review with three examples"
+    ]
+   ],
+   "topics": [
+    "Triggers, inputs, decisions and outputs in a repeatable process",
+    "How an agent might check an image against an approved asset list",
+    "A supported claim, a missing credit and a correction",
+    "Why an editor must approve a correction or a publication",
+    "Risk based on possible harm, sensitive information and whether an action can be undone",
+    "How to stop the process and continue by hand if information is missing"
+   ],
+   "activity": "Arrange a text post, carousel and short video on a seven-day calendar. Trace a quotation to the interview, stop an image with a missing credit and revise an outdated time across all drafts. Identify the person who clears publication.",
+   "portfolio": "A review route for claims and images."
+  },
+  {
+   "title": "Campaign Critique",
+   "learn": [
+    "Show a partner your project and observe how they use it.",
+    "Identify one unclear point, revise the work and check the result again.",
+    "Select a measure for the next campaign and explain its limits."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Choosing a single action for the audience"
+    ],
+    [
+     "35 min",
+     "Paired practice with feedback on the first attempt"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Present three posts and revise the campaign"
+    ]
+   ],
+   "topics": [
+    "A clear goal for the person trying your project",
+    "Recording the response before explaining what you intended",
+    "Tracing a mistake to the source, the prompt or a missing instruction",
+    "Checking your revision with a new example",
+    "A short handover note for the next person who uses your work",
+    "Deciding which parts of your approach to keep or revise"
+   ],
+   "activity": "Show all three pieces to a partner without introducing the event. Ask who it is for, what it offers and how to join. Revise the least clear post. Select one measure that would help you decide whether to repeat the campaign. No public posting is required.",
+   "portfolio": "Three posts on a seven-day calendar."
+  }
+ ],
+ "resources": [
+  "AI reference materials, an Armenian–English glossary and further reading",
+  "A short interview, cleared images and a fictional audience spreadsheet",
+  "Checklists for verifying sources, protecting data and reviewing copyright",
+  "A tool comparison sheet, benchmark guide and token cost worksheet",
+  "A voice guide, storyboard, content calendar and editorial checklist",
+  "A workflow diagram and a record sheet for peer feedback"
+ ],
+ "needs": [
+  "A computer with internet access, individually or shared with a partner.",
+  "A chatbot, a second writing or design tool and a spreadsheet.",
+  "Canva and CapCut or similar editors. You do not need a public social media account.",
+  "A folder for your project files and notes."
+ ],
+ "certificate": "You’ll receive a Certificate of Completion at the end of the course. There is no exam or numerical grade."
+}

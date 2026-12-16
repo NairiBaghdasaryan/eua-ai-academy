@@ -72,31 +72,31 @@ a { color: inherit; }
 .course-card:hover p { color: rgba(255,255,255,.65); }
 .card-arrow { position: absolute; top: 32px; right: 34px; font-size: 1.2rem; }
 
-.in-person-section { padding: 118px 0 126px; color: white; background: #0d2d58; }
+.in-person-section { padding: 110px 0; color: white; background: #0d2d58; scroll-margin-top: 60px; }
 .in-person-heading { display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 70px; }
 .in-person-heading .eyebrow { color: var(--gold); }
 .in-person-heading h2 { color: white; }
 .in-person-heading > p { max-width: 520px; margin: 0; color: rgba(255,255,255,.68); line-height: 1.7; }
-.format-strip { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 42px; border: 1px solid rgba(255,255,255,.15); }
-.format-strip div { min-height: 112px; display: flex; flex-direction: column; justify-content: center; padding: 22px 26px; border-right: 1px solid rgba(255,255,255,.15); }
-.format-strip div:last-child { border-right: 0; }
-.format-strip strong { color: var(--gold); font-size: 1.4rem; }
-.format-strip span { margin-top: 5px; color: rgba(255,255,255,.58); font-size: .76rem; }
-.offline-groups { display: grid; gap: 56px; }
-.offline-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); }
-.offline-card { min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; padding: 30px; background: #0d2d58; text-decoration: none; transition: background 180ms ease, transform 180ms ease; }
-.offline-card:hover { position: relative; z-index: 1; color: var(--ink); background: #e9e4d8; transform: translateY(-2px); }
-.offline-card:hover .offline-card-top { color: var(--blue); }
-.offline-card:hover p, .offline-card:hover .offline-audience span { color: var(--muted); }
-.offline-card:hover .offline-audience { border-top-color: var(--line); }
-.offline-card:hover .offline-audience strong { color: var(--blue); }
-.offline-card-top, .offline-audience { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.offline-card-top { color: var(--gold); font-size: .67rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
-.offline-card h3 { max-width: 500px; margin: 26px 0 12px; font-size: var(--type-card); line-height: 1.22; letter-spacing: -.025em; }
-.offline-card p { max-width: 500px; margin: 0; color: rgba(255,255,255,.62); line-height: 1.55; }
-.offline-audience { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); }
-.offline-audience span { max-width: 62%; color: rgba(255,255,255,.56); font-size: .73rem; line-height: 1.4; }
-.offline-audience strong { color: white; font-size: .76rem; }
+.program-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.program-card { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 28px; padding: 32px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; }
+.program-card > div { display: flex; flex-direction: column; }
+.program-card h3 { margin: 0; font-size: var(--type-card); line-height: 1.25; letter-spacing: -.025em; }
+.program-card p { margin: 10px 0 0; color: rgba(255,255,255,.78); line-height: 1.55; }
+.program-card .program-for { color: var(--gold); font-size: .95rem; }
+.program-lengths { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 24px; }
+.program-length { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px; color: white; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; font-size: .95rem; font-weight: 700; text-decoration: none; transition: background 160ms ease, color 160ms ease; }
+.program-length:hover { color: var(--navy); background: var(--gold); border-color: var(--gold); }
+.program-art { align-self: center; width: 104px; height: 104px; overflow: visible; color: rgba(255,255,255,.8); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.program-art .art-gold { fill: var(--gold); stroke: var(--gold); }
+.program-art .art-dot { fill: currentColor; }
+.program-art .art-check { stroke: var(--navy); stroke-width: 3; }
+.program-card-main { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) 150px; padding: 40px; color: var(--ink); background: white; border-color: white; }
+.program-card-main h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.program-card-main p { max-width: 640px; color: var(--muted); }
+.program-card-main .program-for { color: var(--blue); }
+.program-card-main .program-length { color: white; background: var(--navy); border-color: var(--navy); }
+.program-card-main .program-length:hover { color: var(--navy); background: var(--gold); border-color: var(--gold); }
+.program-card-main .program-art { width: 150px; height: 150px; color: var(--blue); }
 
 .about-section { padding: 110px 0; color: white; background: var(--blue); }
 .about-grid { display: grid; grid-template-columns: .7fr 2fr .65fr; align-items: end; gap: 48px; }
@@ -234,12 +234,6 @@ a { color: inherit; }
   .course-card { min-height: 230px; padding: 28px; }
   .in-person-section { padding: 82px 0; }
   .online-heading, .in-person-heading { grid-template-columns: 1fr; gap: 24px; }
-  .format-strip { grid-template-columns: repeat(2, 1fr); }
-  .format-strip div:nth-child(2) { border-right: 0; }
-  .format-strip div { border-bottom: 1px solid rgba(255,255,255,.15); }
-  .offline-groups { gap: 40px; }
-  .offline-grid { grid-template-columns: 1fr; }
-  .offline-card { min-height: 270px; padding: 26px; }
   .about-grid { grid-template-columns: 1fr; align-items: start; gap: 28px; }
   .button-light { width: max-content; }
   .footer-inner { min-height: 130px; flex-wrap: wrap; align-content: center; gap: 16px 24px; }
@@ -286,3 +280,9 @@ html { scroll-padding-top: 96px; }
   .course-art { top: 24px; right: 68px; bottom: auto; width: 68px; height: 68px; }
   .course-card > div { margin-top: 62px; }
 }
+@media (max-width: 780px) {
+  .program-cards { grid-template-columns: 1fr; gap: 14px; }
+  .program-card, .program-card-main { grid-template-columns: minmax(0, 1fr) 64px; gap: 16px; padding: 26px 22px; }
+  .program-art, .program-card-main .program-art { align-self: start; width: 64px; height: 64px; }
+}
+@media (max-width: 520px) { .nav-long { display: none; } }

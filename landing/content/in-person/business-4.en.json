@@ -1,0 +1,354 @@
+{
+ "titles": [
+  "AI Explorers",
+  "Entrepreneurship and Small Business"
+ ],
+ "intro": "Would a customer understand your offer and know what to do next? You’ll develop a simple service proposal, test it with two people and use sample figures to see what a sale might contribute. You can bring a business idea or explore the tutoring example in class. No programming experience is required.",
+ "facts": [
+  [
+   "Author",
+   "Nairi Baghdasaryan, PhD"
+  ],
+  [
+   "Delivery",
+   "In-person training"
+  ],
+  [
+   "Schedule",
+   "4 weeks, 2 days per week, 2 hours per session"
+  ],
+  [
+   "Total time",
+   "8 sessions, 16 hours including breaks"
+  ],
+  [
+   "Level",
+   "Beginner with basic chatbot experience"
+  ],
+  [
+   "Who this course is for",
+   "Startup founders, freelancers, consultants and small business owners"
+  ],
+  [
+   "Learning format",
+   "Demonstrations, hands-on workshops and peer feedback"
+  ],
+  [
+   "Award",
+   "Certificate of Completion"
+  ]
+ ],
+ "project": "A tutor is considering a paid trial lesson for working adults. Before investing in promotion, write an offer, identify the assumptions behind it and ask two people how they would request a trial. Use a sample enquiry list to decide which part of the process needs attention.",
+ "outcomes": [
+  "Map a customer’s route from the first question to a booking.",
+  "Write neutral interview questions and preserve what customers actually said.",
+  "Check market claims and separate observations from assumptions.",
+  "Choose tools that fit a small operating budget.",
+  "Calculate conversion rates and the contribution from one sale.",
+  "Test an offer, revise the follow-up and decide what evidence to gather next."
+ ],
+ "days": [
+  {
+   "title": "Mapping a Customer Journey",
+   "learn": [
+    "Explain why a chatbot can give a convincing answer that contains a mistake.",
+    "Distinguish what a model learned during training from information it retrieves for a question.",
+    "Identify the point at which a customer must make a decision."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Which parts of a sale depend on real customer evidence?"
+    ],
+    [
+     "25 min",
+     "Comparing two answers with and without a source"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Map a customer journey and mark assumptions"
+    ]
+   ],
+   "topics": [
+    "Machine learning, deep learning and generative AI in everyday applications",
+    "How language models generate text and how much context they can use",
+    "How models break text into tokens, represent meaning with embeddings and use attention",
+    "How retrieval-augmented generation (RAG) brings relevant source material into an answer",
+    "Open-source, open-weight and proprietary models, and where they run",
+    "Invented facts, bias and outdated information"
+   ],
+   "activity": "Trace a customer’s route from a first question to a paid trial. Give the chatbot a service description and ask it to identify possible objections. Mark which are guesses and which have support in the sample notes.",
+   "portfolio": "A map of customer decisions."
+  },
+  {
+   "title": "Customer Interview Prompts",
+   "learn": [
+    "Write a prompt that states the task, audience, relevant facts and desired format.",
+    "Use examples to improve a draft and identify what information is missing.",
+    "Ask a neutral question about an actual purchase."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Turning a leading question into a neutral one"
+    ],
+    [
+     "25 min",
+     "How examples and format change an answer"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Try an interview and check the notes"
+    ]
+   ],
+   "topics": [
+    "Purpose, audience, context and limits on what the answer may claim",
+    "Prompts with no examples, one example or several examples (few-shot prompting)",
+    "Neutral questions, missing information and unsupported assumptions",
+    "Working with documents, images and bilingual material in stages",
+    "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
+   ],
+   "activity": "Rewrite “Would you buy my affordable lesson?” as a question about the last lesson someone paid for. Test the interview with a partner. Compare their words with an AI summary and remove any invented motivation.",
+   "portfolio": "Neutral prompts and a note template."
+  },
+  {
+   "title": "Checking Market Evidence",
+   "learn": [
+    "Trace a claim to its source and decide whether the evidence supports it.",
+    "Remove unnecessary personal information and recognise suspicious instructions in a file.",
+    "Separate evidence from an unsupported prediction of demand."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Checking dates and geography in a market claim"
+    ],
+    [
+     "25 min",
+     "Checking evidence, privacy and permission"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Build an evidence sheet for your offer"
+    ]
+   ],
+   "topics": [
+    "Hallucinations, fabricated references and misleading quotations",
+    "Source quality, publication dates and the difference between evidence and interpretation",
+    "Checking calculations, chart labels and translations",
+    "Data minimisation, masking, redaction and the limits of anonymity",
+    "Indirect prompt injection, where a document contains instructions aimed at the AI",
+    "Permission, attribution, bias and responsibility for the finished work"
+   ],
+   "activity": "Check two market claims against original sources, including their date and location. Remove identifying details from the interview notes. Separate evidence about one person from a claim about the whole market.",
+   "portfolio": "Claims with sources and open questions."
+  },
+  {
+   "title": "Choosing a Business Toolkit",
+   "learn": [
+    "Match a tool to the task and the type of information you can share.",
+    "Compare two tools fairly using the same prompt, source material and quality criteria.",
+    "Estimate a monthly budget for handling customer enquiries."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Comparing costs for a month of replies"
+    ],
+    [
+     "25 min",
+     "Scoring the same task in two tools"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Compare two tools against a small budget"
+    ]
+   ],
+   "topics": [
+    "Chat, search, research and file analysis within an AI application",
+    "Models, apps and application programming interfaces (APIs) that connect software",
+    "Data retention, access settings and the use of uploaded material for training",
+    "Armenian and English language quality, accessibility and editing time",
+    "Published benchmarks and how closely they match your own task",
+    "Subscriptions and token charges for input and output, with a worked cost example"
+   ],
+   "activity": "Compare two assistants on a bilingual trial enquiry. Record price errors and editing time. Use sample costs and 40 enquiries per month to estimate the time and money needed for each option.",
+   "portfolio": "A cost estimate for a month of replies."
+  },
+  {
+   "title": "From Enquiries to Bookings",
+   "learn": [
+    "Ask questions about a document and find the passage that supports each answer.",
+    "Organise a small dataset and check the totals independently.",
+    "Choose a chart or table that helps another person understand the result."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Counting enquiries, trials and paid bookings"
+    ],
+    [
+     "35 min",
+     "Checking a small dataset with spreadsheet formulas"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Calculate conversion and contribution per sale"
+    ]
+   ],
+   "topics": [
+    "Connecting a service description to a list of sample enquiries",
+    "Checking quoted passages against the original, including dates and exceptions",
+    "Extracting consistent fields from a document and marking missing information",
+    "Spotting duplicate records and distinguishing a blank cell from a zero",
+    "Conversion between stages and revenue less variable cost per sale",
+    "Chart titles, labels and the difference between a count and a percentage"
+   ],
+   "activity": "A sample month has 20 enquiries, eight trials and three paying customers. Calculate both conversion rates. If a session sells for AMD 12,000 and costs AMD 7,000 to deliver, calculate the amount left before fixed costs.",
+   "portfolio": "Conversion rates and a cost estimate."
+  },
+  {
+   "title": "Designing a Service Offer",
+   "learn": [
+    "Adapt the same material for two audiences or formats.",
+    "Use peer feedback to improve clarity and accessibility.",
+    "Write a service offer with a clear price, scope and next step."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Making price, scope and the next action visible"
+    ],
+    [
+     "35 min",
+     "Reviewing an example for clarity and accessibility"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Write a service page and test its clarity"
+    ]
+   ],
+   "topics": [
+    "A service description, intended customer and clearly stated scope",
+    "Armenian and English wording for dates, conditions and next steps",
+    "A visible price, exclusions and a clear next step for the customer",
+    "Choosing between a chart, an illustration and a short piece of text",
+    "Readable labels, image descriptions and permission to reuse material",
+    "Giving credit for sources and keeping a short record of AI assistance"
+   ],
+   "activity": "Create a one-page offer for a working adult. Include a time, price, scope and one way to request a trial. Ask a partner to identify what is included, what costs extra and how to contact you. Revise unclear wording.",
+   "portfolio": "A priced offer with a clear next step."
+  },
+  {
+   "title": "Sales Follow-up",
+   "learn": [
+    "Map a recurring task from the first request to the final decision.",
+    "Distinguish fixed terms from requests that need a business decision.",
+    "Explain when a proposed AI agent must stop and ask a person to decide."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "What a draft reply may promise"
+    ],
+    [
+     "25 min",
+     "A demonstration of rules, agents and human review"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Rehearse a reply, a change and a discount request"
+    ]
+   ],
+   "topics": [
+    "Triggers, inputs, decisions and outputs in a repeatable process",
+    "How an agent might look up a service and its approved terms",
+    "A standard enquiry, a date change and a discount request",
+    "Why a person must confirm special terms and discounts",
+    "Risk based on possible harm, sensitive information and whether an action can be undone",
+    "How to stop the process and continue by hand if information is missing"
+   ],
+   "activity": "Draw the steps for handling an enquiry, a date change and a discount request. Write one draft reply for each case. Identify the record the owner must check before committing to a price or a booking.",
+   "portfolio": "A path for requests and exceptions."
+  },
+  {
+   "title": "Testing the Offer",
+   "learn": [
+    "Show a partner your project and observe how they use it.",
+    "Identify one unclear point, revise the work and check the result again.",
+    "Choose one customer assumption that still needs testing."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Distinguishing interest from a commitment"
+    ],
+    [
+     "35 min",
+     "Paired practice with feedback on the first attempt"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Test the offer with two people and make a decision"
+    ]
+   ],
+   "topics": [
+    "A clear goal for the person trying your project",
+    "Recording the response before explaining what you intended",
+    "Tracing a mistake to the source, the prompt or a missing instruction",
+    "Checking your revision with a new example",
+    "A short handover note for the next person who uses your work",
+    "Deciding which parts of your approach to keep or revise"
+   ],
+   "activity": "Show the offer to two people. Ask each to request a trial and explain the price in their own words. Record what they actually do. Revise the offer, then decide which question about demand you still need to test with potential customers.",
+   "portfolio": "A revised offer and next customer test."
+  }
+ ],
+ "resources": [
+  "AI reference materials, an Armenian–English glossary and further reading",
+  "A customer interview example, fictional enquiries and sample service costs",
+  "Checklists for verifying sources, protecting data and reviewing copyright",
+  "A tool comparison sheet, benchmark guide and token cost worksheet",
+  "An offer template, a follow-up sheet and a short customer trial checklist",
+  "A workflow diagram and a record sheet for peer feedback"
+ ],
+ "needs": [
+  "A computer with internet access, individually or shared with a partner.",
+  "A chatbot, a second assistant and Excel or Google Sheets.",
+  "A document or slide editor. A live website and paying customers are optional.",
+  "A folder for your project files and notes."
+ ],
+ "certificate": "You’ll receive a Certificate of Completion at the end of the course. There is no exam or numerical grade."
+}

@@ -246,8 +246,8 @@ app.post("/api/course-interest", (req, res) => {
 
 app.post("/api/in-person-interest", (req, res) => {
   const allowedCourses = new Set([
-    "business-management", "marketing-sales", "finance-accounting", "product-project",
-    "data-decisions", "entrepreneurs-startups", "hr-recruitment", "education-teaching"
+    "explorers-4", "education-4", "education-12", "operations-4", "operations-12",
+    "content-4", "content-12", "business-4", "business-12"
   ]);
   const courseSlug = cleanText(req.body.course_slug, 60);
   const firstName = cleanText(req.body.first_name, 80);
@@ -258,8 +258,8 @@ app.post("/api/in-person-interest", (req, res) => {
   const organization = cleanText(req.body.organization, 120);
   const message = cleanText(req.body.message, 1000);
   if (!allowedCourses.has(courseSlug)) return res.status(400).json({ error: "Unknown in-person course" });
-  if (!firstName || !lastName || !email || !role)
-    return res.status(400).json({ error: "First name, last name, email, and role are required" });
+  if (!firstName || !lastName || !email)
+    return res.status(400).json({ error: "First name, last name, and email are required" });
   if (!validEmail(email)) return res.status(400).json({ error: "Enter a valid email address" });
   db.prepare(`
     INSERT INTO in_person_interests

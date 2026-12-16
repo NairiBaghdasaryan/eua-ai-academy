@@ -1,0 +1,951 @@
+{
+ "titles": [
+  "AI for Entrepreneurship and Small Business",
+  "Course Overview and Program"
+ ],
+ "intro": "Would someone pay for the service you have in mind? You’ll interview potential customers, build a small version of your offer and test a process for answering enquiries. You’ll work out what each sale contributes after delivery costs and decide whether a pilot makes sense. No coding experience is required.",
+ "facts": [
+  [
+   "Author",
+   "Nairi Baghdasaryan, PhD"
+  ],
+  [
+   "Delivery",
+   "In-person training"
+  ],
+  [
+   "Schedule",
+   "12 weeks, 2 days per week, 2 hours per session"
+  ],
+  [
+   "Total time",
+   "24 sessions, 48 classroom hours including breaks"
+  ],
+  [
+   "Level",
+   "Beginner level with basic chatbot experience"
+  ],
+  [
+   "Who this course is for",
+   "Startup founders, freelancers, consultants and small business owners"
+  ],
+  [
+   "Learning format",
+   "Demonstrations, guided workshops and 2–3 hours of weekly practice"
+  ],
+  [
+   "Award",
+   "Certificate of Completion"
+  ]
+ ],
+ "project": "A tutor is considering a paid trial lesson for working adults. Explore what customers already do, create a simple offer and give potential users a way to request a trial. Build a follow-up process that helps a person decide what to do next. You may use your own venture or the class case.",
+ "outcomes": [
+  "Test a customer problem with interviews and build a small service prototype.",
+  "Create a reusable AI skill and verify its output against approved sources.",
+  "Build a personal agent and give it limited access to a tool through the Model Context Protocol (MCP).",
+  "Automate a scheduled task and a task triggered by an incoming request.",
+  "Build a Telegram bot and connect Instagram enquiries to a private review process.",
+  "Compare demand, delivery capacity and contribution per sale before committing to a pilot."
+ ],
+ "days": [
+  {
+   "title": "Mapping a Customer Journey",
+   "learn": [
+    "Explain why a chatbot can give a convincing answer that contains a mistake.",
+    "Distinguish what a model learned during training from information it retrieves for a question.",
+    "Distinguish a customer statement from a sales assumption."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Introduction to AI and its uses in everyday work"
+    ],
+    [
+     "25 min",
+     "How a chatbot answers questions with and without a source document"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on customer journey with a list of assumptions"
+    ]
+   ],
+   "topics": [
+    "Machine learning, deep learning and generative AI in everyday applications",
+    "How language models generate text and how much context they can use",
+    "How models break text into tokens, represent meaning with embeddings and use attention",
+    "How retrieval-augmented generation (RAG) brings relevant source material into an answer",
+    "Open-source, open-weight and proprietary models, and where they run",
+    "Invented facts, bias and outdated information"
+   ],
+   "activity": "Follow a potential customer from an initial question to a trial lesson. Mark what a chatbot can draft, what needs a current price list and where a person must confirm availability.",
+   "portfolio": "Customer journey with a list of assumptions."
+  },
+  {
+   "title": "Prompts for Customer Interviews",
+   "learn": [
+    "Write a prompt that states the task, audience, relevant facts and desired format.",
+    "Use examples to improve a draft and ask for clarification when information is missing.",
+    "Break a longer task into stages and check each result before continuing."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "What makes a prompt clear and useful"
+    ],
+    [
+     "25 min",
+     "How examples and output formats change an answer"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on interview script and a reusable analysis prompt"
+    ]
+   ],
+   "topics": [
+    "Purpose, audience, context and limits on what the answer may claim",
+    "Prompts with no examples, one example or several examples (few-shot prompting)",
+    "Neutral questions, missing information and unsupported assumptions",
+    "Working with documents, images and bilingual material in stages",
+    "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
+   ],
+   "activity": "Rewrite a leading question as a neutral question about a past purchase. Try it with a partner. Ask AI to group the notes, preserving exact quotes and leaving unanswered questions open.",
+   "portfolio": "Interview script and a reusable analysis prompt."
+  },
+  {
+   "title": "Checking Market Evidence",
+   "learn": [
+    "Trace a claim to its source and decide whether the evidence supports it.",
+    "Remove unnecessary personal information and recognise suspicious instructions in a file.",
+    "Decide whether to use a draft, correct it or refer it to someone with the right expertise."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Common AI errors and how to check a claim"
+    ],
+    [
+     "25 min",
+     "Privacy, copyright and responsible use of source material"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on market evidence sheet and open research questions"
+    ]
+   ],
+   "topics": [
+    "Hallucinations, fabricated references and misleading quotations",
+    "Source quality, publication dates and the difference between evidence and interpretation",
+    "Checking calculations, chart labels and translations",
+    "Data minimisation, masking, redaction and the limits of anonymity",
+    "Indirect prompt injection, where a document contains instructions aimed at the AI",
+    "Permission, attribution, bias and academic integrity"
+   ],
+   "activity": "Verify two claims in a generated market summary against primary sources. Label the geography and date of each figure. Remove private details from sample interview notes and flag invented customer quotes.",
+   "portfolio": "Market evidence sheet and open research questions."
+  },
+  {
+   "title": "Choosing a Startup Toolkit",
+   "learn": [
+    "Match a tool to the task and the type of information you can share.",
+    "Compare two tools fairly using the same prompt, source material and quality criteria.",
+    "Estimate the cost of a task, including the time needed to check and edit the result."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "AI tools for research, writing, data, media and automation"
+    ],
+    [
+     "25 min",
+     "How to compare quality, privacy, pricing and published performance scores"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on tool shortlist and monthly budget"
+    ]
+   ],
+   "topics": [
+    "Chat, search, research and file analysis within an AI application",
+    "Models, apps and application programming interfaces (APIs) that connect software",
+    "Data retention, access settings and the use of uploaded material for training",
+    "Armenian and English language quality, accessibility and editing time",
+    "Published benchmarks and how closely they match your own task",
+    "Subscriptions and token charges for input and output, with a worked cost example"
+   ],
+   "activity": "Compare two assistants on the same Armenian and English enquiry. Estimate review time and the cost of 40 replies. Choose a small toolkit that fits a first pilot.",
+   "portfolio": "Tool shortlist and monthly budget."
+  },
+  {
+   "title": "From Enquiries to Bookings",
+   "learn": [
+    "Ask questions about a document and find the passage that supports each answer.",
+    "Turn a short list of records into a table and check the totals in a spreadsheet.",
+    "Choose a chart that answers a specific question and explain what it leaves out."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "What can you learn from a source document and a spreadsheet?"
+    ],
+    [
+     "35 min",
+     "Guided practice with a document assistant and a spreadsheet"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on customer conversion chart and baseline"
+    ]
+   ],
+   "topics": [
+    "Finding relevant sections in a PDF with a document assistant such as NotebookLM",
+    "Checking quoted passages against the original, including dates and exceptions",
+    "Extracting consistent fields from a document and marking missing information",
+    "Spotting duplicate records and distinguishing a blank cell from a zero",
+    "Calculating conversion rates from enquiries to trials and paid bookings",
+    "Chart titles, labels and the difference between a count and a percentage"
+   ],
+   "activity": "Use Sheets to clean sample leads. Count unique enquiries, trials and paid bookings. Calculate the conversion rate at each stage and find the point with the largest loss.",
+   "portfolio": "Customer conversion chart and baseline."
+  },
+  {
+   "title": "Designing a Service Offer",
+   "learn": [
+    "Adapt the same information for a member of the public and a colleague.",
+    "Explain the price, scope and next step without overpromising.",
+    "Prepare a concise service page for a potential customer."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "How the reader and the purpose shape a message"
+    ],
+    [
+     "35 min",
+     "Turning a checked source into a visual and a clear message"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on one-page offer and an illustrated customer example"
+    ]
+   ],
+   "topics": [
+    "Plain language for emails, reports, teaching materials and instructions",
+    "Service scope, proof of value and a clear invitation to act",
+    "Slide outlines, visual briefs and prompts for illustrations",
+    "Choosing between a chart, an illustration and a short piece of text",
+    "Readable labels, image descriptions and permission to reuse material",
+    "Source attribution, a record of AI assistance and a review checklist"
+   ],
+   "activity": "Draft a short service page and a visual using an approved description. Specify audience, scope, price and the next step. Ask a peer to identify what is included and what still needs clarification.",
+   "portfolio": "One-page offer and an illustrated customer example."
+  },
+  {
+   "title": "Mapping Sales Follow-up",
+   "learn": [
+    "Map a recurring task from the first request to the final decision.",
+    "Distinguish steps that follow fixed rules from steps an AI agent could choose.",
+    "Decide what the system can access, when it should stop and who approves the result."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "How workflows, automation and AI agents differ"
+    ],
+    [
+     "25 min",
+     "Demonstration of a lookup, a draft reply and a human approval step"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on sales workflow and owner approval rules"
+    ]
+   ],
+   "topics": [
+    "How an agent checks a service catalogue before suggesting a reply",
+    "How an agent selects a tool, such as a search of approved records",
+    "Fixed rules for routine steps and human judgement for exceptions",
+    "Human approval before sending a message or changing a record",
+    "Risk based on possible harm, sensitive information and whether an action can be undone",
+    "Access permissions, spending limits, stop conditions and manual alternatives"
+   ],
+   "activity": "Draw the route from an enquiry to a response, a trial and a follow-up. Identify who may confirm an exception, issue a discount or mark a payment received.",
+   "portfolio": "Sales workflow and owner approval rules."
+  },
+  {
+   "title": "Prototype Review",
+   "learn": [
+    "Test your workflow on a routine request and two exceptions.",
+    "Identify the cause of a mistake and check whether a change fixes it.",
+    "Give a partner enough information to repeat the task without your help."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Turning your Day 7 diagram into a short guide with expected results"
+    ],
+    [
+     "35 min",
+     "Paired review of a first draft and a record of the changes"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on revised offer and customer research plan"
+    ]
+   ],
+   "topics": [
+    "Choosing test cases and writing down the expected result before each trial",
+    "Comparing expected and actual results, including decisions to pause",
+    "Finding the cause of an error in a prompt, a record or a workflow rule",
+    "Measuring the time spent checking and correcting the answer",
+    "Writing a short guide that explains when to stop and whom to contact",
+    "Deciding which parts of the process are worth using again"
+   ],
+   "activity": "Show the offer to two peers. Ask them to request a trial, change a date and ask for a discount. Record what confused them. Prepare three neutral interviews with potential customers for Week 5.",
+   "portfolio": "Revised offer and customer research plan."
+  },
+  {
+   "title": "Validating Customer Demand",
+   "learn": [
+    "Distinguish the person using a service from the person who pays for it.",
+    "Use evidence from three examples to choose one step to improve.",
+    "Describe the smallest useful trial and decide how you’ll measure success."
+   ],
+   "schedule": [
+    [
+     "25 min",
+     "Choosing a question that evidence can help you answer"
+    ],
+    [
+     "30 min",
+     "Separating customer statements from buying decisions"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on evidence table and a demand hypothesis"
+    ]
+   ],
+   "topics": [
+    "Interview questions about a recent purchase and the alternatives considered",
+    "Direct observations, reported experience and AI-generated assumptions",
+    "Existing alternatives, including the option to keep doing the work manually",
+    "The event that begins the task, the person responsible and the point where it ends",
+    "The current result, a target for improvement and the evidence needed to judge it",
+    "One decision you could change after a small trial"
+   ],
+   "activity": "Compare three interviews with potential customers or the fictional case. Record current alternatives, recent spending and objections. Separate a polite compliment from a commitment and choose a test for the riskiest assumption.",
+   "portfolio": "Evidence table and a demand hypothesis."
+  },
+  {
+   "title": "A Sales Reply Skill",
+   "learn": [
+    "Decide when an instruction is worth saving as a skill.",
+    "Write a SKILL.md file that tells an assistant when and how to carry out a task.",
+    "Check whether the assistant uses the skill on the right requests."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Comparing a one-off prompt, a saved template and an agent skill"
+    ],
+    [
+     "35 min",
+     "Developing a skill from your earlier prompts and examples"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on reusable enquiry skill and approved reply examples"
+    ]
+   ],
+   "topics": [
+    "A skill as a set of instructions and examples an assistant can reuse",
+    "The name and description fields at the top of a SKILL.md file",
+    "Inputs, ordered steps, output format and conditions for asking a question",
+    "Supporting files such as a worked example, a checklist or a reference sheet",
+    "Explicit selection and automatic selection based on the description",
+    "Keeping examples free of private data and recording changes between versions"
+   ],
+   "activity": "Build a SKILL.md file for answering price and availability questions. Supply approved terms and one example. Test a discount request and a missing service name. Do not invent scarcity or guarantee a place.",
+   "portfolio": "Reusable enquiry skill and approved reply examples."
+  },
+  {
+   "title": "A Product Knowledge Assistant",
+   "learn": [
+    "Explain how a document search affects the answer an assistant gives.",
+    "Build a reference collection that separates current information from old material.",
+    "Distinguish a poor search result from an inaccurate summary of the right passage."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "How retrieval-augmented generation finds evidence for a question"
+    ],
+    [
+     "25 min",
+     "Comparing two document collections with conflicting information"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on service assistant and checked sales FAQ"
+    ]
+   ],
+   "topics": [
+    "How document sections become searchable passages, often called chunks",
+    "Embeddings as numerical representations used to find related passages",
+    "How headings, dates and document versions affect which evidence is useful",
+    "How retrieved text enters the model’s limited working context",
+    "Source references, unsupported statements and questions the files cannot answer",
+    "Separating what the source says from what requires a current record or a decision"
+   ],
+   "activity": "Build a reference collection for services, prices and cancellation terms. Include an obsolete price sheet. Ask for the current price, verify the citation and test a custom request outside the offer.",
+   "portfolio": "Service assistant and checked sales FAQ."
+  },
+  {
+   "title": "A Minimum Viable Service",
+   "learn": [
+    "Capture a trial request as a structured lead with a next step.",
+    "Define which fields are required and how to handle missing or uncertain information.",
+    "Test a service page and a request form with two potential users."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Why a fluent answer can still be unusable in a table"
+    ],
+    [
+     "35 min",
+     "Reading a JSON record and matching its fields to spreadsheet columns"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on working service prototype and two user observations"
+    ]
+   ],
+   "topics": [
+    "Field names, data types and a unique identifier for each request",
+    "JSON as a text format for named values, lists and related records",
+    "Allowed choices, missing values and the difference between unknown and false",
+    "Checking that the value is supported by the original message",
+    "Collecting only what the service or team needs to act",
+    "Short user trials and revisions to fields that people misunderstand"
+   ],
+   "activity": "Create a simple page in Google Sites and a linked trial form. Map each request to JSON fields and a lead tracker. Watch two people attempt the booking process without guidance, then revise one step.",
+   "portfolio": "Working service prototype and two user observations."
+  },
+  {
+   "title": "A Lead Tracker in n8n",
+   "learn": [
+    "Build a visual workflow that carries one form submission into a task list.",
+    "Follow a record through each step and find where a value changed.",
+    "Prevent an incomplete or repeated submission from creating a new task."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Which parts of the intake process need a rule and which need AI?"
+    ],
+    [
+     "35 min",
+     "Connecting a sample form to a task list in the n8n visual editor"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on working lead register with next actions"
+    ]
+   ],
+   "topics": [
+    "Triggers that begin a run and actions that do the work",
+    "Nodes as individual steps with visible inputs and outputs",
+    "Mapping form fields to columns in a separate task list",
+    "Looking up an existing record by its request ID before creating a task",
+    "Conditions that send incomplete submissions to a review list",
+    "Reading the execution history and testing one step at a time"
+   ],
+   "activity": "Create one lead per unique submission, assign a follow-up owner and flag incomplete enquiries. Submit the same event twice and confirm that no extra sales task appears.",
+   "portfolio": "Working lead register with next actions."
+  },
+  {
+   "title": "Automating Follow-up",
+   "learn": [
+    "Choose between a scheduled run and a run triggered by a new event.",
+    "Build a daily or weekly digest from open tasks and check the totals.",
+    "Prevent a second run from producing an unnecessary reminder."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Finding repetitive work in your own week"
+    ],
+    [
+     "35 min",
+     "Building a scheduled summary from a task list"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on follow-up digest and contact rules"
+    ]
+   ],
+   "topics": [
+    "Intervals, local time zones and reporting periods",
+    "Filtering by owner, date and completion status before asking AI to summarise",
+    "Using spreadsheet rules for totals and a language model for wording",
+    "Grouping tasks by owner and highlighting overdue items",
+    "Recording the reporting period and the last successful run",
+    "What to do when the list is empty or the scheduled run is missed"
+   ],
+   "activity": "Schedule a private list of leads awaiting a reply. Exclude declined and completed cases. Test an overdue trial and a contact who asked for no further messages. Keep all outgoing drafts under review.",
+   "portfolio": "Follow-up digest and contact rules."
+  },
+  {
+   "title": "Service Lookups with APIs",
+   "learn": [
+    "Explain the difference between asking a service for data and receiving an event.",
+    "Configure a prepared API connection and read the response.",
+    "Route a failed or repeated request without losing the original task."
+   ],
+   "schedule": [
+    [
+     "25 min",
+     "How two applications exchange a request and a response"
+    ],
+    [
+     "30 min",
+     "Following one sample event from a webhook to a test service"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on service lookup with a manual fallback"
+    ]
+   ],
+   "topics": [
+    "An application programming interface (API) as an agreed way to request a service",
+    "A webhook as an address where another application delivers an event",
+    "Reading data with GET and submitting data with POST",
+    "Request fields, JSON responses and status codes for success or failure",
+    "Using saved credentials and keeping tokens out of prompts and screenshots",
+    "Timeouts, limited retries and checks before repeating an action"
+   ],
+   "activity": "Use a webhook to send a service code to a practice catalogue. Pull the current terms into a draft. Try an invalid code and a temporary outage. Keep the original enquiry available for follow-up.",
+   "portfolio": "Service lookup with a manual fallback."
+  },
+  {
+   "title": "Your Founder’s Assistant",
+   "learn": [
+    "Define a specific job for an agent and decide which actions it may take.",
+    "Give the agent a read-only tool and a clear rule for stopping.",
+    "Compare an agent’s decisions with the fixed workflow you built on Day 14."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "When a fixed sequence is enough and when a tool choice helps"
+    ],
+    [
+     "35 min",
+     "Configuring a personal assistant with one tool in n8n"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on personal sales assistant and priority list"
+    ]
+   ],
+   "topics": [
+    "The difference between a bot interface, a workflow and an agent",
+    "The model, task instructions, available tools and allowed actions",
+    "Adapting the procedure from a skill for an agent that uses plain instructions",
+    "Session history, saved preferences and records that must be checked each time",
+    "Limits on tool calls and a clear response when the agent has insufficient evidence",
+    "Reviewing the tools used, the records returned and the final answer"
+   ],
+   "activity": "Give a personal agent read-only access to a fictional lead list. Ask which trials need attention today and compare its answer with the fixed reminder. Check that it cannot accept payments or change prices.",
+   "portfolio": "Personal sales assistant and priority list."
+  },
+  {
+   "title": "Connecting a Catalogue with MCP",
+   "learn": [
+    "Explain what the Model Context Protocol adds to an AI application.",
+    "Connect an agent to a prepared MCP server and make one lookup available.",
+    "Check the result of a tool call and handle a disconnected service."
+   ],
+   "schedule": [
+    [
+     "25 min",
+     "Following a request from the assistant to an external tool and back"
+    ],
+    [
+     "30 min",
+     "Connecting the n8n MCP Client Tool to a classroom server"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on tested MCP catalogue connection"
+    ]
+   ],
+   "topics": [
+    "The host application, its MCP client and the server offering a capability",
+    "Tools for actions, resources for information and prompts for reusable instructions",
+    "How a skill describes a procedure while MCP provides a way to access a tool",
+    "Tool discovery, descriptions and required input fields",
+    "Selecting only the approved read-only tool and limiting the data it can reach",
+    "Checking the tool result before relying on the final answer"
+   ],
+   "activity": "Use an MCP tool to retrieve the price of a specific service. Compare the response with the approved catalogue, then disconnect the server. Check that the agent does not promise an unsupported price.",
+   "portfolio": "Tested MCP catalogue connection."
+  },
+  {
+   "title": "A Telegram Sales Bot",
+   "learn": [
+    "Create a Telegram bot for a private test or use a classroom bot.",
+    "Route a command to a fixed response and a question to your personal agent.",
+    "Keep the bot’s access limited to an approved test conversation."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "What a messaging bot does and where the agent fits"
+    ],
+    [
+     "35 min",
+     "Registering a test bot with BotFather and connecting it to n8n"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on owner’s bot with a restricted lead summary"
+    ]
+   ],
+   "topics": [
+    "A bot name, a private bot token and the credential store",
+    "Incoming messages, chat identifiers and the message text",
+    "Checking the approved chat before any task or document lookup",
+    "Simple commands such as /today and /help",
+    "Routing open questions to an agent and ambiguous requests to a reviewer",
+    "Separating chat histories and excluding private records from replies"
+   ],
+   "activity": "Build a private bot with /today for pending trials and /help for the owner. Ask the agent about a service. Test that an unapproved chat cannot see the lead list.",
+   "portfolio": "Owner’s bot with a restricted lead summary."
+  },
+  {
+   "title": "Instagram Sales Enquiries",
+   "learn": [
+    "Identify the account and permissions needed for the class messaging connection.",
+    "Connect a test inbox or replay a sample Instagram message through the same workflow.",
+    "Create a single enquiry record and prepare a reply for review."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "What happens when a direct message reaches a professional inbox?"
+    ],
+    [
+     "35 min",
+     "Mapping a sample Instagram event to a separate review list"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on Instagram enquiry workflow and source-checked reply"
+    ]
+   ],
+   "topics": [
+    "Professional accounts, app roles and messaging permissions for the class setup",
+    "The difference between receiving a message and having permission to reply",
+    "An incoming message event, its message ID and the conversation it belongs to",
+    "Ignoring outgoing message echoes and previously processed message IDs",
+    "Separating a routine public question from a request that needs private attention",
+    "Checking the original source before sending a proposed answer for review"
+   ],
+   "activity": "Process a sample Instagram question about trial pricing and an incomplete request. Check the source of the offer and save a draft. Replay one event and confirm that the tracker counts a single lead.",
+   "portfolio": "Instagram enquiry workflow and source-checked reply."
+  },
+  {
+   "title": "Owner Approval in Telegram",
+   "learn": [
+    "Send a minimal approval request to a private Telegram chat.",
+    "Match the reviewer’s decision to the correct Instagram message and draft.",
+    "Prevent an expired, rejected or repeated approval from sending a reply."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Where a person should review a proposed action"
+    ],
+    [
+     "35 min",
+     "Linking the Instagram draft to an approval request in Telegram"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on connected sales workflow with an approval history"
+    ]
+   ],
+   "topics": [
+    "Keeping public conversations separate from the internal review chat",
+    "Using a request ID and draft version to link the two channels",
+    "Sending only the necessary summary and draft to the authorised reviewer",
+    "Checking reviewer identity, decision status and the current version of the reply",
+    "Checking messaging eligibility again before sending to the original test thread",
+    "Recording a successful send, an unresolved result or a need for manual follow-up"
+   ],
+   "activity": "Send two Instagram drafts to the owner’s test chat. Approve a standard reply, reject an unsupported discount and confirm that each decision is attached to the correct conversation.",
+   "portfolio": "Connected sales workflow with an approval history."
+  },
+  {
+   "title": "Testing the Customer Journey",
+   "learn": [
+    "Write down the result you expect before running each test.",
+    "Identify whether a failure began in the source data, the model or the connection.",
+    "Pause the workflow and recover a case without repeating an external action."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "How a good-looking reply can hide a failed process"
+    ],
+    [
+     "35 min",
+     "Following one request through the run history and approval record"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on sales test record and fallback guide"
+    ]
+   ],
+   "topics": [
+    "Four routine requests, including one in Armenian and one in English",
+    "Two incomplete records and one repeated message",
+    "One conflicting source, one misleading instruction in a file and one unavailable service",
+    "Expected output, actual output, evidence and the person responsible for correction",
+    "Checking the destination record when the result of a send is uncertain",
+    "Stopping the automation, finishing by hand and deciding when to resume"
+   ],
+   "activity": "Run ten cases including an obsolete price, a repeated message and an uncertain send. Check the original thread before retrying. Document where a person must take over and retest a repaired case.",
+   "portfolio": "Sales test record and fallback guide."
+  },
+  {
+   "title": "Pricing and Unit Economics",
+   "learn": [
+    "Calculate how much each sale contributes towards fixed costs.",
+    "Calculate the minimum number of sales that covers the pilot costs.",
+    "Check the break-even target against available delivery hours."
+   ],
+   "schedule": [
+    [
+     "25 min",
+     "How many sales will cover the cost of your service?"
+    ],
+    [
+     "30 min",
+     "Comparing revenue and variable cost per sale"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on break-even worksheet and a price recommendation"
+    ]
+   ],
+   "topics": [
+    "Time spent drafting, checking, correcting and maintaining the process",
+    "Fixed subscriptions and variable costs per model call or workflow run",
+    "Contribution per sale after deducting the variable cost of delivery",
+    "The difference between freeing staff time and reducing cash spending",
+    "Fixed costs, discounts and the number of sales needed to break even",
+    "Comparing customer interest with actual willingness to pay"
+   ],
+   "activity": "Suppose a trial costs the customer AMD 12,000 and delivery costs you AMD 7,000. With AMD 30,000 in monthly fixed costs, calculate how many trials cover those costs. Repeat after a 10% discount and compare the result with your capacity.",
+   "portfolio": "Break-even worksheet and a price recommendation."
+  },
+  {
+   "title": "Running a Small Pilot",
+   "learn": [
+    "Run a short supervised trial with someone who has not built your workflow.",
+    "Write instructions that let a colleague resolve a common problem.",
+    "Define who can pause the process and what must happen before it resumes."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Choosing a small pilot with a clear stopping point"
+    ],
+    [
+     "35 min",
+     "Watching a partner follow the guide without coaching"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on pilot report, delivery checklist and unresolved assumptions"
+    ]
+   ],
+   "topics": [
+    "Inviting a trial user and explaining the limits of the prototype",
+    "Sample records, approved data and the boundary between a simulation and a live pilot",
+    "Who owns the account, who checks drafts and who can pause a workflow",
+    "Status checks, time limits for review and a manual alternative",
+    "Removing test access and dealing with saved records at the end of a trial",
+    "Recording what the user did, where they hesitated and what changed afterwards"
+   ],
+   "activity": "Invite a willing test user to try the offer without making a payment. Observe the request, response and handover. Record evidence of interest separately from actual sales. Use a labelled simulation if needed.",
+   "portfolio": "Pilot report, delivery checklist and unresolved assumptions."
+  },
+  {
+   "title": "Founder Demonstration",
+   "learn": [
+    "Present the offer and the case for or against a limited pilot.",
+    "Explain the limits of your skill, agent and connected tools using a failed case.",
+    "Use evidence to decide whether to continue, revise or stop the project."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Choosing two cases that reveal how your project works"
+    ],
+    [
+     "35 min",
+     "Paired rehearsals and a check of the evidence behind your claims"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on service prototype, business case and 30-day action plan"
+    ]
+   ],
+   "topics": [
+    "The user’s problem and the original cost or effort",
+    "A short explanation of the workflow, the agent and its permitted tools",
+    "A routine case and an exception that pauses for human review",
+    "Results of ten trials, including unresolved risks and user feedback",
+    "What a wider rollout would require in time, access, support and budget",
+    "A next step with a named owner, review date and reason to stop"
+   ],
+   "activity": "Show one customer’s route from the service page to the reviewed follow-up. Present evidence for and against demand, a cost per sale and a rejected exception. Decide whether to pilot, change the offer or stop.",
+   "portfolio": "Service prototype, business case and 30-day action plan."
+  }
+ ],
+ "resources": [
+  "An Armenian–English glossary, sample requests and AI Explorers review checklists",
+  "A skill template, a fictional service offer and a sample list of enquiries",
+  "An intake form, an n8n workflow example and a read-only MCP practice connection",
+  "Sample Instagram events, a Telegram exercise and a simulated outbox",
+  "A test sheet, cost worksheet and one-page operating guide template"
+ ],
+ "needs": [
+  "A laptop with internet access, a browser, a spreadsheet and a folder for your work.",
+  "A chatbot, a second tool for comparison and access to the guided workshop environment.",
+  "Three anonymised examples of a task by Week 5, or the fictional class case.",
+  "A Telegram account for your own bot, or a partner with access to the class test chat."
+ ],
+ "certificate": "You’ll receive a Certificate of Completion at the end of the course. The portfolio and demonstration are for practical feedback. There is no exam or numerical grade.",
+ "tools": [
+  [
+   "Interview notes and Sheets",
+   "Compare customer evidence with assumptions.",
+   "The offer responds to a specific observed need."
+  ],
+  [
+   "Google Sites and Forms",
+   "Create a service page and a trial request form.",
+   "Two testers can request a trial unaided."
+  ],
+  [
+   "A lead tracker and n8n",
+   "Assign a follow-up owner and reminder.",
+   "An enquiry appears once with a next step."
+  ],
+  [
+   "Telegram and Instagram",
+   "Prepare a reply for the owner’s approval.",
+   "Only the owner can commit a price or a booking."
+  ]
+ ]
+}
