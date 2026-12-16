@@ -38,6 +38,9 @@
     }
   };
   const $ = selector => document.querySelector(selector);
+  // Handbook chapters 4 and 5 are in the opposite order to the video course parts.
+  const MODULE_ART = {1:'01',2:'02',3:'03',4:'05',5:'04',6:'06',7:'07',8:'08'};
+  const playArt = root => window.EuaModuleMotion?.start(root.querySelectorAll('.module-frame img'),{host:'.module-frame',language});
   const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const cache = {};
   const responses = new Map(); // Never uploaded or persisted to browser storage.
@@ -133,10 +136,11 @@
     const welcome = section.id==='guide-1' ? learning.welcome(language,route) : '';
     const visual = section.chapter && first ? learning.example(section.id,language) : '';
     const hero = section.chapter && first
-      ? `<figure class="lesson-hero"><img src="assets/explorers/chapter-${String(section.id).padStart(2,'0')}.png" width="1536" height="864" alt="" loading="eager" decoding="async"></figure>`
+      ? `<figure class="lesson-hero module-frame"><img src="assets/explorers/module-${MODULE_ART[section.id]||'01'}.svg" width="1600" height="900" alt="" loading="eager" decoding="async"></figure>`
       : '';
     $('#lesson').innerHTML = `${learning.position(section,lesson,language,route)}${hero}<div class="lesson-kicker"><span>${section.chapter?`${t('chapter')} ${section.id.padStart(2,'0')}`:['guide-1','guide-2'].includes(section.id)?t('start'):t('library')}</span><span>${lesson.minutes} ${t('reading')}</span></div><h1 class="lesson-title">${esc(lesson.id==='intro'?section.title:lesson.title)}</h1>${first&&section.description?`<p class="lesson-deck">${esc(section.description)}</p>`:''}${welcome}<div class="lesson-body">${body}</div>${visual}${extras}${Number.isInteger(lesson.quiz)?selfCheck(lesson.quiz):''}<div id="chapter-milestone">${learning.ending(section,lesson,data,language,route,completedChapters.has(section.id))}</div>`;
     $('#lesson').setAttribute('aria-busy','false');
+    playArt($('#lesson'));
     const sequence = data.sections.flatMap(s=>s.lessons.map(l=>({s,l})));
     const index = sequence.findIndex(x=>x.s.id===section.id&&x.l.id===lesson.id);
     $('#lesson-pagination').innerHTML = [sequence[index-1],sequence[index+1]].map((item,i)=>item?`<a class="${i?'next':'previous'}" href="${route(item.s.id,item.l.id)}"><small>${t(i?'next':'previous')}</small><span>${esc(item.l.id==='intro'?item.s.title:item.l.title)}</span></a>`:'<span></span>').join('');
@@ -175,7 +179,7 @@
     $('#lesson').setAttribute('aria-busy','true');
     try {
       if (!cache[selectedLanguage]) {
-        const response = await fetch(`content/explorers/${selectedLanguage}.json?v=20260917-business`);
+        const response = await fetch(`content/explorers/${selectedLanguage}.json?v=20261216-mo2`);
         if (!response.ok) throw new Error('Course content unavailable');
         const content = await response.json();
         if (!Array.isArray(content.sections) || !content.sections.length) throw new Error('Invalid course content');
@@ -199,6 +203,7 @@
     if (finishButton && finishButton.dataset.finishChapter===section.id && section.chapter && section.lessons.at(-1).id===lesson.id) {
       completedChapters.add(section.id);
       $('#chapter-milestone').innerHTML=learning.ending(section,lesson,data,language,route,true);
+      playArt($('#chapter-milestone'));
       $('#finish-heading').focus();
       $('#reader-status').textContent=learning.copy[language].congrats;
       return;
