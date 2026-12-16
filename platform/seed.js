@@ -154,8 +154,8 @@ function seedCatalog() {
   `);
   [
     ["ai-explorers", "AI Explorers", "Final-year school and college students", "available", "Understand, verify, and build with modern AI through bilingual lessons and practical challenges.", 0, catalog.modules.length, catalog.lesson_count, catalog.modules.length, 35000, 1],
-    ["students", "AI for Students", "University students", "coming_soon", "Research, study, and create with academic integrity.", 360, 6, 18, 6, 45000, 2],
-    ["educators", "AI for Educators", "Teachers and faculty", "coming_soon", "Design learning, feedback, and classroom AI practice.", 300, 5, 15, 5, 55000, 3],
+    ["educators", "AI for Educators", "Teachers and faculty", "coming_soon", "Design learning, feedback, and classroom AI practice.", 300, 5, 15, 5, 55000, 2],
+    ["students", "AI for Students", "University students", "coming_soon", "Research, study, and create with academic integrity.", 360, 6, 18, 6, 45000, 3],
     ["government", "AI for Public Sector & Governance", "Public service professionals", "coming_soon", "Apply AI responsibly in public-sector work.", 270, 5, 14, 5, 65000, 4]
   ].forEach((course) => upsertCourse.run(...course));
 

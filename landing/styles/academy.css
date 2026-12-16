@@ -44,6 +44,12 @@ a { color: inherit; }
 .orbit-dot { position: absolute; width: 14px; height: 14px; border: 2px solid white; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 9px rgba(225,184,76,.22), 0 0 24px rgba(225,184,76,.75); }
 .dot-one { top: 14.6%; right: 14.6%; transform: translate(50%, -50%); }
 .dot-two { left: 6.7%; bottom: 25%; width: 11px; height: 11px; transform: translate(-50%, 50%); }
+/* The rings turn, so each dot travels around its own circle. */
+@keyframes orbit-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-one { animation: orbit-turn 24s linear infinite; }
+  .orbit-two { animation: orbit-turn 16s linear infinite reverse; }
+}
 
 .course-section { padding: 120px 0 132px; }
 .section-heading { margin-bottom: 52px; }
