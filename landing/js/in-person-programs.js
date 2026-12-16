@@ -9,7 +9,6 @@
     content: '<rect x="8" y="22" width="76" height="76" rx="6"/><path d="M8 80l22-22 18 18 12-12 24 24" opacity=".45"/><circle cx="62" cy="42" r="7" opacity=".45"/><path d="M92 34h14a6 6 0 0 1 6 6v54a6 6 0 0 1-6 6H92"/><path class="art-gold art-move art-rise" d="M38 46l22 14-22 14z"/>',
     business: '<path d="M14 48h92v58H14zM14 48l8-30h76l8 30"/><path d="M14 48a11.5 11.5 0 0 0 23 0a11.5 11.5 0 0 0 23 0a11.5 11.5 0 0 0 23 0a11.5 11.5 0 0 0 23 0"/><path d="M26 106V74h22v32" opacity=".45"/><g class="art-move art-rise"><circle class="art-gold" cx="77" cy="82" r="13"/><path class="art-check" d="M71 82l4.5 4.5 8-9"/></g>'
   };
-  // Armenian names are provisional until the translated programs are imported.
   const programs = [
     { key: "explorers", weeks: [4],
       en: { title: "AI Explorers for Everyone", audience: "Students, educators and professionals", summary: "Work on one task from your studies or job, from the first prompt to a process a partner can repeat." },
