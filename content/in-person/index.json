@@ -1,74 +1,155 @@
 {
  "explorers-4": {
   "content": [
+<<<<<<< HEAD
    "en"
   ],
   "pdf": [
    "en"
+=======
+   "en",
+   "hy"
+  ],
+  "pdf": [
+   "en",
+   "hy"
+>>>>>>> a35aa15 (Publish Armenian in-person programs on live site (HY JSON, PDFs, downloads).)
   ]
  },
  "education-4": {
   "content": [
+<<<<<<< HEAD
    "en"
   ],
   "pdf": [
    "en"
+=======
+   "en",
+   "hy"
+  ],
+  "pdf": [
+   "en",
+   "hy"
+>>>>>>> a35aa15 (Publish Armenian in-person programs on live site (HY JSON, PDFs, downloads).)
   ]
  },
  "education-12": {
   "content": [
+<<<<<<< HEAD
    "en"
   ],
   "pdf": [
    "en"
+=======
+   "en",
+   "hy"
+  ],
+  "pdf": [
+   "en",
+   "hy"
+>>>>>>> a35aa15 (Publish Armenian in-person programs on live site (HY JSON, PDFs, downloads).)
   ]
  },
  "operations-4": {
   "content": [
+<<<<<<< HEAD
    "en"
   ],
   "pdf": [
    "en"
+=======
+   "en",
+   "hy"
+  ],
+  "pdf": [
+   "en",
+   "hy"
+>>>>>>> a35aa15 (Publish Armenian in-person programs on live site (HY JSON, PDFs, downloads).)
   ]
  },
  "operations-12": {
   "content": [
+<<<<<<< HEAD
    "en"
   ],
   "pdf": [
    "en"
+=======
+   "en",
+   "hy"
+  ],
+  "pdf": [
+   "en",
+   "hy"
+>>>>>>> a35aa15 (Publish Armenian in-person programs on live site (HY JSON, PDFs, downloads).)
   ]
  },
  "content-4": {
   "content": [
+<<<<<<< HEAD
    "en"
   ],
   "pdf": [
    "en"
+=======
+   "en",
+   "hy"
+  ],
+  "pdf": [
+   "en",
+   "hy"
+>>>>>>> a35aa15 (Publish Armenian in-person programs on live site (HY JSON, PDFs, downloads).)
   ]
  },
  "content-12": {
   "content": [
+<<<<<<< HEAD
    "en"
   ],
   "pdf": [
    "en"
+=======
+   "en",
+   "hy"
+  ],
+  "pdf": [
+   "en",
+   "hy"
+>>>>>>> a35aa15 (Publish Armenian in-person programs on live site (HY JSON, PDFs, downloads).)
   ]
  },
  "business-4": {
   "content": [
+<<<<<<< HEAD
    "en"
   ],
   "pdf": [
    "en"
+=======
+   "en",
+   "hy"
+  ],
+  "pdf": [
+   "en",
+   "hy"
+>>>>>>> a35aa15 (Publish Armenian in-person programs on live site (HY JSON, PDFs, downloads).)
   ]
  },
  "business-12": {
   "content": [
+<<<<<<< HEAD
    "en"
   ],
   "pdf": [
    "en"
+=======
+   "en",
+   "hy"
+  ],
+  "pdf": [
+   "en",
+   "hy"
+>>>>>>> a35aa15 (Publish Armenian in-person programs on live site (HY JSON, PDFs, downloads).)
   ]
  }
 }

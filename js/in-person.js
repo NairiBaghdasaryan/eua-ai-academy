@@ -2,7 +2,11 @@
 (function () {
   "use strict";
   const DATA = "content/in-person/";
+<<<<<<< HEAD
   const VERSION = "?v=20261216-ip1";
+=======
+  const VERSION = "?v=20261216-ip2";
+>>>>>>> a35aa15 (Publish Armenian in-person programs on live site (HY JSON, PDFs, downloads).)
   const ui = {
     en: {
       skip: "Skip to content", brand: "EUA AI Academy", allCourses: "In-person courses", language: "Language", registerShort: "Register", back: "← In-person courses",
