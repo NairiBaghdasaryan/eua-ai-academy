@@ -112,7 +112,30 @@
 .program-page .field label { font-size: .88rem; }
 .program-page .reminder-form .button { margin-top: 6px; }
 
+/* Download page (programs.html) */
+.downloads-hero { padding: 56px 0 64px; }
+.downloads-section { padding: 64px 0 96px; }
+.downloads { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.downloads li { display: grid; grid-template-columns: 64px minmax(0, 1fr) 420px; align-items: center; gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.downloads svg { width: 64px; height: 64px; overflow: visible; color: var(--blue); fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.downloads .art-gold { fill: var(--gold); stroke: var(--gold); }
+.downloads .art-dot { fill: currentColor; }
+.downloads .art-check { stroke: var(--navy); }
+.downloads h2 { font-size: var(--type-card); line-height: 1.3; letter-spacing: -.02em; }
+.downloads h2 a { text-decoration: none; }
+.downloads h2 a:hover { color: var(--blue); text-decoration: underline; }
+.downloads p { margin: 5px 0 0; color: var(--muted); line-height: 1.5; }
+.downloads-files { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.downloads-files a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 0 14px; background: white; border: 1px solid rgba(7,28,59,.3); border-radius: 8px; font-size: .95rem; font-weight: 700; text-decoration: none; transition: background 160ms ease, border-color 160ms ease; }
+.downloads-files a:hover { background: var(--gold); border-color: var(--gold); }
+.downloads-files span { white-space: nowrap; }
+.downloads-files small { font-size: .85rem; font-weight: 600; }
+.downloads-note { margin: 24px 0 0; color: var(--muted); }
+
 @media (max-width: 1000px) {
+  .downloads li { grid-template-columns: 56px minmax(0, 1fr); }
+  .downloads svg { width: 56px; height: 56px; }
+  .downloads-files { grid-column: 1 / -1; }
   .program-hero-grid { grid-template-columns: minmax(0, 1fr) 170px; gap: 40px; }
   .milestones { grid-template-columns: 1fr 1fr; }
   .practical-grid { grid-template-columns: 1fr 1fr; }
