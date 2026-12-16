@@ -1,0 +1,354 @@
+{
+ "titles": [
+  "AI Explorers",
+  "Administration and Operations"
+ ],
+ "intro": "A colleague asks for a room, the calendar shows a conflict and the manager wants an update. You’ll practise turning scattered messages into a checked request register, a concise report and a clear handover. You can use the resulting templates at your own desk. No programming experience is required.",
+ "facts": [
+  [
+   "Author",
+   "Nairi Baghdasaryan, PhD"
+  ],
+  [
+   "Delivery",
+   "In-person training"
+  ],
+  [
+   "Schedule",
+   "4 weeks, 2 days per week, 2 hours per session"
+  ],
+  [
+   "Total time",
+   "8 sessions, 16 hours including breaks"
+  ],
+  [
+   "Level",
+   "Beginner with basic chatbot experience"
+  ],
+  [
+   "Who this course is for",
+   "Office managers, administrators, project coordinators and support teams"
+  ],
+  [
+   "Learning format",
+   "Demonstrations, hands-on workshops and peer feedback"
+  ],
+  [
+   "Award",
+   "Certificate of Completion"
+  ]
+ ],
+ "project": "Manage a fictional week of meeting room requests. One request arrives twice, another lacks a date and two teams want the same room. You’ll use AI to draft responses and find missing information, then check every proposed decision against the register and the office rules.",
+ "outcomes": [
+  "Separate routine drafting from decisions that require authorisation.",
+  "Turn meeting notes into a list of actions with owners and due dates.",
+  "Remove unnecessary details and check policy references.",
+  "Compare two assistants on accuracy, privacy and editing time.",
+  "Clean a register, calculate a backlog and write a management brief.",
+  "Give another colleague a procedure for resolving three common exceptions."
+ ],
+ "days": [
+  {
+   "title": "Mapping Office Requests",
+   "learn": [
+    "Explain why a chatbot can give a convincing answer that contains a mistake.",
+    "Distinguish what a model learned during training from information it retrieves for a question.",
+    "Identify who may authorise a room booking."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Where an office policy ends and a booking record begins"
+    ],
+    [
+     "25 min",
+     "Comparing two answers with and without a source"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Map one request and assign responsibility"
+    ]
+   ],
+   "topics": [
+    "Machine learning, deep learning and generative AI in everyday applications",
+    "How language models generate text and how much context they can use",
+    "How models break text into tokens, represent meaning with embeddings and use attention",
+    "How retrieval-augmented generation (RAG) brings relevant source material into an answer",
+    "Open-source, open-weight and proprietary models, and where they run",
+    "Invented facts, bias and outdated information"
+   ],
+   "activity": "Follow a room request from receipt to confirmation. Give the chatbot a general office policy, then add the fictional calendar. Compare the answers. Identify the record that proves availability and the person who can approve the room.",
+   "portfolio": "An owner for each decision."
+  },
+  {
+   "title": "Minutes and Follow-up Emails",
+   "learn": [
+    "Write a prompt that states the task, audience, relevant facts and desired format.",
+    "Use examples to improve a draft and identify what information is missing.",
+    "Flag tasks for which no owner or deadline was agreed."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Extracting decisions from sample meeting notes"
+    ],
+    [
+     "25 min",
+     "How examples and format change an answer"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Draft minutes and a follow-up message"
+    ]
+   ],
+   "topics": [
+    "Purpose, audience, context and limits on what the answer may claim",
+    "Prompts with no examples, one example or several examples (few-shot prompting)",
+    "Neutral questions, missing information and unsupported assumptions",
+    "Working with documents, images and bilingual material in stages",
+    "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
+   ],
+   "activity": "Turn sample meeting notes into a table of actions, owners and deadlines. One action has no owner. Ask the assistant to mark the gap and draft a follow-up email. Compare this draft with one produced without the table.",
+   "portfolio": "Actions with dates and owners."
+  },
+  {
+   "title": "Confidentiality and Accuracy",
+   "learn": [
+    "Trace a claim to its source and decide whether the evidence supports it.",
+    "Remove unnecessary personal information and recognise suspicious instructions in a file.",
+    "Check dates and references before drafting a confirmation."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Finding a wrong date and an unnecessary identifier"
+    ],
+    [
+     "25 min",
+     "Checking evidence, privacy and permission"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Redact a record and verify a proposed reply"
+    ]
+   ],
+   "topics": [
+    "Hallucinations, fabricated references and misleading quotations",
+    "Source quality, publication dates and the difference between evidence and interpretation",
+    "Checking calculations, chart labels and translations",
+    "Data minimisation, masking, redaction and the limits of anonymity",
+    "Indirect prompt injection, where a document contains instructions aimed at the AI",
+    "Permission, attribution, bias and responsibility for the finished work"
+   ],
+   "activity": "Remove private contact details from a sample request. Compare the date in the email with the register, check the booking rule and flag a misleading instruction inside an attachment. Decide whether a confirmation is justified.",
+   "portfolio": "A redacted request and a policy reference."
+  },
+  {
+   "title": "Comparing Office Assistants",
+   "learn": [
+    "Match a tool to the task and the type of information you can share.",
+    "Compare two tools fairly using the same prompt, source material and quality criteria.",
+    "Estimate review time for a recurring administrative task."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Comparing minutes from two office assistants"
+    ],
+    [
+     "25 min",
+     "Scoring the same task in two tools"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Compare missed actions and editing time"
+    ]
+   ],
+   "topics": [
+    "Chat, search, research and file analysis within an AI application",
+    "Models, apps and application programming interfaces (APIs) that connect software",
+    "Data retention, access settings and the use of uploaded material for training",
+    "Armenian and English language quality, accessibility and editing time",
+    "Published benchmarks and how closely they match your own task",
+    "Subscriptions and token charges for input and output, with a worked cost example"
+   ],
+   "activity": "Use the same set of meeting notes with two assistants. Count missed tasks, invented deadlines and incorrect owners. Include your correction time and any sample subscription costs in a recommendation for the office.",
+   "portfolio": "A cost and accuracy comparison."
+  },
+  {
+   "title": "Cleaning a Request Register",
+   "learn": [
+    "Ask questions about a document and find the passage that supports each answer.",
+    "Organise a small dataset and check the totals independently.",
+    "Choose a chart or table that helps another person understand the result."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Counting open and unassigned requests"
+    ],
+    [
+     "35 min",
+     "Checking a small dataset with spreadsheet formulas"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Clean a register and summarise the backlog"
+    ]
+   ],
+   "topics": [
+    "Comparing form fields with the office request policy",
+    "Checking quoted passages against the original, including dates and exceptions",
+    "Extracting consistent fields from a document and marking missing information",
+    "Spotting duplicate records and distinguishing a blank cell from a zero",
+    "Counting unresolved cases by team and identifying missing owners",
+    "Chart titles, labels and the difference between a count and a percentage"
+   ],
+   "activity": "Clean a register of 12 requests in Excel or Sheets. One ID appears twice, one request has no owner and two overlap. Count open cases by team and check the total against the original messages.",
+   "portfolio": "A clean list and workload chart."
+  },
+  {
+   "title": "Writing a Management Brief",
+   "learn": [
+    "Adapt the same material for two audiences or formats.",
+    "Use peer feedback to improve clarity and accessibility.",
+    "Write an update that tells a manager which decision is needed."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Using a workload chart to ask for a decision"
+    ],
+    [
+     "35 min",
+     "Reviewing an example for clarity and accessibility"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Write an update and test it with a colleague"
+    ]
+   ],
+   "topics": [
+    "Decision summaries for managers and clear follow-up for colleagues",
+    "Armenian and English wording for dates, conditions and next steps",
+    "A one-page report with a recommendation, an owner and a due date",
+    "Choosing between a chart, an illustration and a short piece of text",
+    "Readable labels, image descriptions and permission to reuse material",
+    "Giving credit for sources and keeping a short record of AI assistance"
+   ],
+   "activity": "Prepare a one-page brief in Word using the workload chart. Draft a short email in Armenian and English about the scheduling conflict. Ask a colleague to identify the required decision and its deadline from the first paragraph.",
+   "portfolio": "A one-page update and bilingual email."
+  },
+  {
+   "title": "Approvals and Exceptions",
+   "learn": [
+    "Map a recurring task from the first request to the final decision.",
+    "Explain which routing decisions follow an office rule.",
+    "Explain when a proposed AI agent must stop and ask a person to decide."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Who can resolve a conflict in the calendar?"
+    ],
+    [
+     "25 min",
+     "A demonstration of rules, agents and human review"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Map approval, refusal and missing details"
+    ]
+   ],
+   "topics": [
+    "Triggers, inputs, decisions and outputs in a repeatable process",
+    "How an agent might check an approved room directory",
+    "An incomplete request, a duplicate and a room conflict",
+    "Why a coordinator must approve a final booking",
+    "Risk based on possible harm, sensitive information and whether an action can be undone",
+    "How to stop the process and continue by hand if information is missing"
+   ],
+   "activity": "Map the route from submission to a checked reply. Try a missing date, a repeated ID and a room conflict. Mark when to ask for clarification, when to stop and who can approve an alternative.",
+   "portfolio": "A route for incomplete or conflicting cases."
+  },
+  {
+   "title": "Handover Workshop",
+   "learn": [
+    "Show a partner your project and observe how they use it.",
+    "Identify one unclear point, revise the work and check the result again.",
+    "Test whether a colleague can complete the process from your guide."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "What a colleague needs during a handover"
+    ],
+    [
+     "35 min",
+     "Paired practice with feedback on the first attempt"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Process three cases and revise the desk guide"
+    ]
+   ],
+   "topics": [
+    "A clear goal for the person trying your project",
+    "Recording the response before explaining what you intended",
+    "Tracing a mistake to the source, the prompt or a missing instruction",
+    "Checking your revision with a new example",
+    "A short handover note for the next person who uses your work",
+    "Deciding which parts of your approach to keep or revise"
+   ],
+   "activity": "Give a colleague your register and a one-page desk guide. Have them handle three fresh requests without verbal advice. Compare the expected and actual decisions, fix one unclear instruction and rerun the difficult case.",
+   "portfolio": "A procedure tested by a colleague."
+  }
+ ],
+ "resources": [
+  "AI reference materials, an Armenian–English glossary and further reading",
+  "A sample office policy, meeting notes and a fictional request register",
+  "Checklists for verifying sources, protecting data and reviewing copyright",
+  "A tool comparison sheet, benchmark guide and token cost worksheet",
+  "A handover template, a decision log and a one-page management brief outline",
+  "A workflow diagram and a record sheet for peer feedback"
+ ],
+ "needs": [
+  "A computer with internet access, individually or shared with a partner.",
+  "A chatbot, a second approved assistant and Excel or Google Sheets.",
+  "A word processor and a practice email draft. Leave real staff and client data out.",
+  "A folder for your project files and notes."
+ ],
+ "certificate": "You’ll receive a Certificate of Completion at the end of the course. There is no exam or numerical grade."
+}

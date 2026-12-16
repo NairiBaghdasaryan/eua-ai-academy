@@ -17,7 +17,7 @@
   <link rel="canonical" href="https://eua.academy/">
   <link rel="icon" href="favicon.svg?v=20261216-lg1" type="image/svg+xml">
   <title>EUA AI Academy</title>
-  <link rel="stylesheet" href="styles/academy.css?v=20261216-art1">
+  <link rel="stylesheet" href="styles/academy.css?v=20261216-ip1">
   <link rel="stylesheet" href="styles/brand.css?v=20261216-lg1">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -32,6 +32,7 @@
       </a>
       <nav class="nav" aria-label="Primary navigation">
         <a href="#courses" data-copy="navCourses">Courses</a>
+        <a href="#in-person" data-copy="navInPerson">In person</a>
         <a href="about.html" data-copy="navAbout">About</a>
       </nav>
       <div class="header-actions">
@@ -99,22 +100,13 @@
       </div>
     </section>
 
-    <section class="in-person-section" id="in-person" hidden aria-hidden="true">
+    <section class="in-person-section" id="in-person">
       <div class="shell">
         <div class="section-heading in-person-heading">
-          <div><p class="eyebrow" data-copy="offlineEyebrow">Live at EUA</p><h2 data-copy="offlineTitle">In-person professional courses.</h2></div>
-          <p data-copy="offlineIntro">Focused two-week programmes for professionals who want practical AI workflows, expert guidance, and a workplace-ready final project.</p>
+          <div><p class="eyebrow" data-copy="offlineEyebrow">Learn at EUA</p><h2 data-copy="offlineTitle">In-person courses.</h2></div>
+          <p data-copy="offlineIntro">Two sessions a week, two hours each. No programming experience is required.</p>
         </div>
-        <div class="format-strip" aria-label="Course format">
-          <div><strong>2</strong><span data-copy="formatWeeks">weeks</span></div>
-          <div><strong>2×</strong><span data-copy="formatDays">days per week</span></div>
-          <div><strong>2h</strong><span data-copy="formatSession">per session</span></div>
-          <div><strong>20</strong><span data-copy="formatPeople">participants maximum</span></div>
-        </div>
-        <div class="offline-groups">
-          <div class="offline-grid" id="offline-course-grid-a"></div>
-          <div class="offline-grid" id="offline-course-grid-b"></div>
-        </div>
+        <div class="program-cards" id="program-cards"></div>
       </div>
     </section>
 
@@ -166,6 +158,7 @@
       <a href="mailto:info@eua.am">info@eua.am</a>
     </div>
   </footer>
-  <script src="js/academy.js?v=20261209-ui6" defer></script>
+  <script src="js/in-person-programs.js?v=20261216-ip1" defer></script>
+  <script src="js/academy.js?v=20261216-ip1" defer></script>
 </body>
 </html>

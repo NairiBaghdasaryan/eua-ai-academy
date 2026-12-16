@@ -3,7 +3,7 @@
   const copy = {
     en: {
       brand: "EUA AI Academy",
-      skip: "Skip to content", navCourses: "Online AI courses", navInPerson: "In person", navAbout: "About", login: "Log in", languageLabel: "Language selection",
+      skip: "Skip to content", navCourses: "Online<span class=\"nav-long\"> AI courses</span>", navInPerson: "In-person<span class=\"nav-long\"> courses</span>", navAbout: "About", login: "Log in", languageLabel: "Language selection",
       heroEyebrow: "European University of Armenia", heroTitle: "AI learning,<br><em>built around you.</em>",
       heroCopy: "Practical courses for the way you study, teach, and serve.", explore: "Explore courses <span aria-hidden=\"true\">↓</span>",
       coursesEyebrow: "Learn online", coursesTitle: "Online AI courses.", coursesSubtitle: "Choose your path.", explorersCopy: "An Armenian video course on understanding, using, and checking AI.",
@@ -21,12 +21,12 @@
       contactRequired: "Please fill in all fields.", contactInvalidEmail: "Enter a valid email address.",
       contactFailed: "Could not send. Please try again.",
       myAcademy: "My academy", admin: "Admin",
-      offlineEyebrow: "Live at EUA", offlineTitle: "In-person professional courses.", offlineIntro: "Focused two-week programmes for professionals who want practical AI workflows, expert guidance, and a workplace-ready final project.",
-      formatWeeks: "weeks", formatDays: "days per week", formatSession: "per session", formatPeople: "participants maximum", viewOutline: "View course outline"
+      offlineEyebrow: "Learn at EUA", offlineTitle: "In-person courses.", offlineIntro: "Two sessions a week, two hours each. No programming experience is required.",
+      weeksOf: (n) => `${n} weeks`
     },
     hy: {
       brand: "ՀԵՀ ԱԲ ակադեմիա",
-      skip: "Անցնել բովանդակությանը", navCourses: "Առցանց ԱԲ դասընթացներ", navInPerson: "Առկա ուսուցում", navAbout: "Մեր մասին", login: "Մուտք", languageLabel: "Լեզվի ընտրություն",
+      skip: "Անցնել բովանդակությանը", navCourses: "Առցանց<span class=\"nav-long\"> ԱԲ դասընթացներ</span>", navInPerson: "Առկա<span class=\"nav-long\"> դասընթացներ</span>", navAbout: "Մեր մասին", login: "Մուտք", languageLabel: "Լեզվի ընտրություն",
       heroEyebrow: "Հայաստանի Եվրոպական Համալսարան", heroTitle: "ԱԲ կրթություն՝<br><em>ձեզ համար։</em>",
       heroCopy: "Սովորեք կիրառել ԱԲ-ը ձեր ուսման, դասավանդման և աշխատանքի մեջ։", explore: "Տեսնել դասընթացները <span aria-hidden=\"true\">↓</span>",
       coursesEyebrow: "Սովորեք առցանց", coursesTitle: "Առցանց ԱԲ դասընթացներ։", coursesSubtitle: "Ընտրեք ձեր ուղին։", explorersCopy: "Հայերեն տեսադասընթաց՝ ԱԲ-ը հասկանալ, կիրառել և ստուգել։",
@@ -44,32 +44,9 @@
       contactRequired: "Խնդրում ենք լրացնել բոլոր դաշտերը։", contactInvalidEmail: "Մուտքագրեք վավեր էլ. փոստ։",
       contactFailed: "Չհաջողվեց ուղարկել։ Փորձեք կրկին։",
       myAcademy: "Իմ ակադեմիան", admin: "Կառավարում",
-      offlineEyebrow: "Առկա՝ ՀԵՀ-ում", offlineTitle: "Մասնագիտական առկա դասընթացներ։", offlineIntro: "Երկշաբաթյա կենտրոնացված ծրագրեր մասնագետների համար՝ ԱԲ գործնական գործընթացներով, փորձագիտական ուղղորդմամբ և աշխատանքի համար պատրաստ եզրափակիչ նախագծով։",
-      formatWeeks: "շաբաթ", formatDays: "օր շաբաթական", formatSession: "յուրաքանչյուր հանդիպումը", formatPeople: "առավելագույն մասնակից", viewOutline: "Դիտել դասընթացի ծրագիրը"
+      offlineEyebrow: "Սովորեք ՀԵՀ-ում", offlineTitle: "Առկա դասընթացներ։", offlineIntro: "Շաբաթական երկու հանդիպում՝ երկուական ժամ։ Ծրագրավորման փորձ անհրաժեշտ չէ։",
+      weeksOf: (n) => `${n} շաբաթ`
     }
-  };
-
-  const offlineCourses = {
-    en: [
-      ["business-management", "AI for Business & Management", "Managers, MBA and business students", "Turn strategy, operations, and management decisions into AI-assisted workflows."],
-      ["marketing-sales", "AI in Marketing & Sales", "Marketers, sales teams and entrepreneurs", "Build sharper research, content, campaigns, and revenue workflows with AI."],
-      ["finance-accounting", "AI in Finance & Accounting", "Finance, banking and economics professionals", "Accelerate analysis and reporting while strengthening controls and judgment."],
-      ["product-project", "AI for Product & Project Management", "Product managers, project managers and IT/business students", "Move from discovery to delivery with AI-supported planning and execution."],
-      ["data-decisions", "AI for Data Analysis & Decision Making", "Professionals across sectors", "Turn messy data into reliable analysis, clear evidence, and better decisions."],
-      ["entrepreneurs-startups", "AI for Entrepreneurs & Startups", "Founders and business students", "Validate ideas, design lean operations, and build faster with responsible AI."],
-      ["hr-recruitment", "AI in HR & Recruitment", "HR professionals and managers", "Improve talent workflows while protecting fairness, privacy, and human accountability."],
-      ["education-teaching", "AI in Education & Teaching", "Teachers and lecturers", "Design stronger learning, feedback, and assessment without losing human judgment."]
-    ],
-    hy: [
-      ["business-management", "ԱԲ-ը բիզնեսում և կառավարման մեջ", "Կառավարիչներ, MBA և բիզնեսի ուսանողներ", "Ռազմավարությունը, գործառույթներն ու կառավարչական որոշումները վերածեք ԱԲ-ով ուժեղացված գործընթացների։"],
-      ["marketing-sales", "ԱԲ-ը մարքեթինգում և վաճառքում", "Մարքեթոլոգներ, վաճառքի թիմեր և ձեռնարկատերեր", "ԱԲ-ի միջոցով ստեղծեք ավելի ճշգրիտ հետազոտություն, բովանդակություն, արշավներ և եկամտային գործընթացներ։"],
-      ["finance-accounting", "ԱԲ-ը ֆինանսներում և հաշվապահությունում", "Ֆինանսների, բանկային և տնտեսագիտական ոլորտների մասնագետներ", "Արագացրեք վերլուծությունն ու հաշվետվությունները՝ ամրապնդելով վերահսկողությունն ու դատողությունը։"],
-      ["product-project", "ԱԲ-ը պրոդուկտների և նախագծերի կառավարման մեջ", "Պրոդուկտ և նախագծերի ղեկավարներ, ՏՏ ու բիզնեսի ուսանողներ", "ԱԲ-ի աջակցությամբ անցեք բացահայտումից մինչև պլանավորում և իրականացում։"],
-      ["data-decisions", "ԱԲ-ը տվյալների վերլուծության և որոշումների կայացման մեջ", "Տարբեր ոլորտների մասնագետներ", "Չկարգավորված տվյալները վերածեք հուսալի վերլուծության, հստակ ապացույցների և ավելի լավ որոշումների։"],
-      ["entrepreneurs-startups", "ԱԲ-ը ձեռնարկատերերի և ստարտափների համար", "Հիմնադիրներ և բիզնեսի ուսանողներ", "Ստուգեք գաղափարները, նախագծեք խնայող գործառույթներ և կառուցեք ավելի արագ՝ պատասխանատու ԱԲ-ով։"],
-      ["hr-recruitment", "ԱԲ-ը մարդկային ռեսուրսներում և հավաքագրման մեջ", "ՄՌ մասնագետներ և ղեկավարներ", "Բարելավեք տաղանդների հետ աշխատանքի գործընթացները՝ պաշտպանելով արդարությունը, գաղտնիությունն ու մարդկային պատասխանատվությունը։"],
-      ["education-teaching", "ԱԲ-ը կրթության և դասավանդման մեջ", "Ուսուցիչներ և դասախոսներ", "Նախագծեք ավելի արդյունավետ ուսուցում, հետադարձ կապ և գնահատում՝ պահպանելով մարդկային դատողությունը։"]
-    ]
   };
 
   let language = localStorage.getItem("eua-ai-language") === "en" ? "en" : "hy";
@@ -91,20 +68,22 @@
     document.querySelectorAll("[data-language]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
-    const inPersonSection = document.getElementById("in-person");
-    const offlineGridA = document.getElementById("offline-course-grid-a");
-    const offlineGridB = document.getElementById("offline-course-grid-b");
-    if (offlineGridA && offlineGridB && inPersonSection && !inPersonSection.hidden) {
-      const renderOfflineCard = (course, index) => `
-        <a class="offline-card" href="in-person.html?course=${course[0]}">
-          <div class="offline-card-top"><span>${String(index + 1).padStart(2, "0")}</span></div>
-          <div><h3>${course[1]}</h3><p>${course[3]}</p></div>
-          <div class="offline-audience"><span>${course[2]}</span><strong>${copy[language].viewOutline} →</strong></div>
-        </a>`;
-      const courses = offlineCourses[language];
-      offlineGridA.innerHTML = courses.slice(0, 4).map((course, index) => renderOfflineCard(course, index)).join("");
-      offlineGridB.innerHTML = courses.slice(4, 8).map((course, index) => renderOfflineCard(course, index + 4)).join("");
-    }
+    renderPrograms();
+  }
+
+  function renderPrograms() {
+    const box = document.getElementById("program-cards");
+    const { programs, art, url } = window.EuaInPerson || {};
+    if (!box || !programs) return;
+    const text = copy[language];
+    box.innerHTML = programs.map((program) => {
+      const name = program[language];
+      const links = program.weeks.map((n) => `<a class="program-length" href="${url(program.key, n)}" aria-label="${name.title}, ${text.weeksOf(n)}">${text.weeksOf(n)}<span aria-hidden="true">→</span></a>`).join("");
+      return `<article class="program-card${program.weeks.length === 1 ? " program-card-main" : ""}">
+        <div><h3>${name.title}</h3><p class="program-for">${name.audience}</p><p>${name.summary}</p><div class="program-lengths">${links}</div></div>
+        ${art(program.key, "program-art")}
+      </article>`;
+    }).join("");
   }
 
   document.querySelectorAll("[data-language]").forEach((button) => button.addEventListener("click", () => {

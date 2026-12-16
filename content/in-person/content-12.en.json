@@ -1,0 +1,951 @@
+{
+ "titles": [
+  "AI for Content and Digital Marketing",
+  "Course Overview and Program"
+ ],
+ "intro": "Can you turn one credible source into a week of distinctive content? You’ll plan a campaign, produce a short video and a carousel, and organise a review process for audience questions. You’ll use audience evidence to decide what to publish next. No coding experience is required.",
+ "facts": [
+  [
+   "Author",
+   "Nairi Baghdasaryan, PhD"
+  ],
+  [
+   "Delivery",
+   "In-person training"
+  ],
+  [
+   "Schedule",
+   "12 weeks, 2 days per week, 2 hours per session"
+  ],
+  [
+   "Total time",
+   "24 sessions, 48 classroom hours including breaks"
+  ],
+  [
+   "Level",
+   "Beginner level with basic chatbot experience"
+  ],
+  [
+   "Who this course is for",
+   "Bloggers, video creators, social media managers and marketing teams"
+  ],
+  [
+   "Learning format",
+   "Demonstrations, guided workshops and 2–3 hours of weekly practice"
+  ],
+  [
+   "Award",
+   "Certificate of Completion"
+  ]
+ ],
+ "project": "A local design studio wants to fill an open workshop. Build a seven-day campaign from an approved interview, photographs and an event brief. Your work should help a reader understand the workshop and decide whether to sign up. You can use your own topic and material you have permission to use.",
+ "outcomes": [
+  "Turn verified source material into a coherent story across text, images and short video.",
+  "Create a reusable AI skill and verify its output against approved sources.",
+  "Build a personal agent and give it limited access to a tool through the Model Context Protocol (MCP).",
+  "Automate a scheduled task and a task triggered by an incoming request.",
+  "Build a Telegram bot and connect Instagram enquiries to a private review process.",
+  "Choose a campaign goal and evaluate audience response using a relevant denominator."
+ ],
+ "days": [
+  {
+   "title": "From a Source to a Story",
+   "learn": [
+    "Explain why a chatbot can give a convincing answer that contains a mistake.",
+    "Distinguish what a model learned during training from information it retrieves for a question.",
+    "Separate a direct quotation from a paraphrase or an invention."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Introduction to AI and its uses in everyday work"
+    ],
+    [
+     "25 min",
+     "How a chatbot answers questions with and without a source document"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on story map with a list of supported claims"
+    ]
+   ],
+   "topics": [
+    "Machine learning, deep learning and generative AI in everyday applications",
+    "How language models generate text and how much context they can use",
+    "How models break text into tokens, represent meaning with embeddings and use attention",
+    "How retrieval-augmented generation (RAG) brings relevant source material into an answer",
+    "Open-source, open-weight and proprietary models, and where they run",
+    "Invented facts, bias and outdated information"
+   ],
+   "activity": "Compare two chatbot summaries of a short interview. Mark exact quotes, interpretations and invented details. Draw the route from the recording to a verified draft, an edit and a finished post.",
+   "portfolio": "Story map with a list of supported claims."
+  },
+  {
+   "title": "Writing in Your Own Voice",
+   "learn": [
+    "Write a prompt that states the task, audience, relevant facts and desired format.",
+    "Use examples to improve a draft and ask for clarification when information is missing.",
+    "Break a longer task into stages and check each result before continuing."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "What makes a prompt clear and useful"
+    ],
+    [
+     "25 min",
+     "How examples and output formats change an answer"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on voice guide and two reusable writing prompts"
+    ]
+   ],
+   "topics": [
+    "Purpose, audience, context and limits on what the answer may claim",
+    "Prompts with no examples, one example or several examples (few-shot prompting)",
+    "Neutral questions, missing information and unsupported assumptions",
+    "Working with documents, images and bilingual material in stages",
+    "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
+   ],
+   "activity": "Use two pieces of your own writing to define tone and rhythm. Prompt for three opening lines for a blog post and an Instagram caption. Remove stock phrases and keep the version that sounds like you.",
+   "portfolio": "Voice guide and two reusable writing prompts."
+  },
+  {
+   "title": "Checking Claims and Rights",
+   "learn": [
+    "Trace a claim to its source and decide whether the evidence supports it.",
+    "Remove unnecessary personal information and recognise suspicious instructions in a file.",
+    "Decide whether to use a draft, correct it or refer it to someone with the right expertise."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "Common AI errors and how to check a claim"
+    ],
+    [
+     "25 min",
+     "Privacy, copyright and responsible use of source material"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on fact sheet and image permission log"
+    ]
+   ],
+   "topics": [
+    "Hallucinations, fabricated references and misleading quotations",
+    "Source quality, publication dates and the difference between evidence and interpretation",
+    "Checking calculations, chart labels and translations",
+    "Data minimisation, masking, redaction and the limits of anonymity",
+    "Indirect prompt injection, where a document contains instructions aimed at the AI",
+    "Permission, attribution, bias and academic integrity"
+   ],
+   "activity": "Trace a statistic to its source and verify a quotation against the original interview. Check whether the supplied photo can be reused. Flag a fabricated endorsement and replace it with a supported claim.",
+   "portfolio": "Fact sheet and image permission log."
+  },
+  {
+   "title": "Choosing Creative Tools",
+   "learn": [
+    "Match a tool to the task and the type of information you can share.",
+    "Compare two tools fairly using the same prompt, source material and quality criteria.",
+    "Estimate the cost of a task, including the time needed to check and edit the result."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "AI tools for research, writing, data, media and automation"
+    ],
+    [
+     "25 min",
+     "How to compare quality, privacy, pricing and published performance scores"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on production tool comparison and cost per post"
+    ]
+   ],
+   "topics": [
+    "Chat, search, research and file analysis within an AI application",
+    "Models, apps and application programming interfaces (APIs) that connect software",
+    "Data retention, access settings and the use of uploaded material for training",
+    "Armenian and English language quality, accessibility and editing time",
+    "Published benchmarks and how closely they match your own task",
+    "Subscriptions and token charges for input and output, with a worked cost example"
+   ],
+   "activity": "Try the same event brief in two writing or design tools. Compare Armenian typography, editing control, consistency and time to correct mistakes. Price one finished post using sample fees.",
+   "portfolio": "Production tool comparison and cost per post."
+  },
+  {
+   "title": "Reading Audience Data",
+   "learn": [
+    "Ask questions about a document and find the passage that supports each answer.",
+    "Turn a short list of records into a table and check the totals in a spreadsheet.",
+    "Choose a chart that answers a specific question and explain what it leaves out."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "What can you learn from a source document and a spreadsheet?"
+    ],
+    [
+     "35 min",
+     "Guided practice with a document assistant and a spreadsheet"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on checked audience chart and an editorial decision"
+    ]
+   ],
+   "topics": [
+    "Finding relevant sections in a PDF with a document assistant such as NotebookLM",
+    "Checking quoted passages against the original, including dates and exceptions",
+    "Extracting consistent fields from a document and marking missing information",
+    "Spotting duplicate records and distinguishing a blank cell from a zero",
+    "Comparing saves and reach across posts with different audience sizes",
+    "Chart titles, labels and the difference between a count and a percentage"
+   ],
+   "activity": "Clean a sample export in Sheets. Compare saves per 1,000 people reached across two posts. Chart the results and explain why the post with more total saves can have the lower rate.",
+   "portfolio": "Checked audience chart and an editorial decision."
+  },
+  {
+   "title": "Producing a Carousel and Video",
+   "learn": [
+    "Adapt the same information for a member of the public and a colleague.",
+    "Make a short video understandable to someone watching without sound.",
+    "Adapt one source for a carousel and a short video."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "How the reader and the purpose shape a message"
+    ],
+    [
+     "35 min",
+     "Turning a checked source into a visual and a clear message"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on carousel, captioned video draft and credit list"
+    ]
+   ],
+   "topics": [
+    "Plain language for emails, reports, teaching materials and instructions",
+    "Storyboards, scene order and captions for vertical video",
+    "Slide outlines, visual briefs and prompts for illustrations",
+    "Choosing between a chart, an illustration and a short piece of text",
+    "Readable labels, image descriptions and permission to reuse material",
+    "Source attribution, a record of AI assistance and a review checklist"
+   ],
+   "activity": "Sketch a five-panel story in Canva. Turn one idea into a 30-second vertical video using CapCut or a similar editor. Add captions and an accurate call to action. Ask a peer to watch without sound.",
+   "portfolio": "Carousel, captioned video draft and credit list."
+  },
+  {
+   "title": "Planning an Editorial Workflow",
+   "learn": [
+    "Map a recurring task from the first request to the final decision.",
+    "Distinguish steps that follow fixed rules from steps an AI agent could choose.",
+    "Decide what the system can access, when it should stop and who approves the result."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "How workflows, automation and AI agents differ"
+    ],
+    [
+     "25 min",
+     "Demonstration of a lookup, a draft reply and a human approval step"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on editorial calendar outline and approval rules"
+    ]
+   ],
+   "topics": [
+    "How an agent searches a library for approved visual material",
+    "How an agent selects a tool, such as a search of approved records",
+    "Fixed rules for routine steps and human judgement for exceptions",
+    "Human approval before sending a message or changing a record",
+    "Risk based on possible harm, sensitive information and whether an action can be undone",
+    "Access permissions, spending limits, stop conditions and manual alternatives"
+   ],
+   "activity": "Map the route from a pitch to a source check, design, approval and publication. Decide who may clear a testimonial and where to pause if an image lacks permission.",
+   "portfolio": "Editorial calendar outline and approval rules."
+  },
+  {
+   "title": "Campaign Critique",
+   "learn": [
+    "Test your workflow on a routine request and two exceptions.",
+    "Identify the cause of a mistake and check whether a change fixes it.",
+    "Give a partner enough information to repeat the task without your help."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Turning your Day 7 diagram into a short guide with expected results"
+    ],
+    [
+     "35 min",
+     "Paired review of a first draft and a record of the changes"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on revised creative set with audience feedback"
+    ]
+   ],
+   "topics": [
+    "Choosing test cases and writing down the expected result before each trial",
+    "Comparing expected and actual results, including decisions to pause",
+    "Finding the cause of an error in a prompt, a record or a workflow rule",
+    "Measuring the time spent checking and correcting the answer",
+    "Writing a short guide that explains when to stop and whom to contact",
+    "Deciding which parts of the process are worth using again"
+   ],
+   "activity": "Show a partner the carousel, video and caption. Ask what the workshop offers and what they would do next. Correct one ambiguous promise and document why a visual or wording changed.",
+   "portfolio": "Revised creative set with audience feedback."
+  },
+  {
+   "title": "Audience Research and Positioning",
+   "learn": [
+    "Describe a specific audience and its reason to care about a story.",
+    "Use evidence from three examples to choose one step to improve.",
+    "Describe the smallest useful trial and decide how you’ll measure success."
+   ],
+   "schedule": [
+    [
+     "25 min",
+     "Choosing a question that evidence can help you answer"
+    ],
+    [
+     "30 min",
+     "Comparing audience comments with observed behaviour"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on campaign brief, intended audience and success measure"
+    ]
+   ],
+   "topics": [
+    "Questions about what readers actually saved, shared or acted on",
+    "Direct observations, reported experience and AI-generated assumptions",
+    "Existing alternatives, including the option to keep doing the work manually",
+    "The event that begins the task, the person responsible and the point where it ends",
+    "The current result, a target for improvement and the evidence needed to judge it",
+    "One decision you could change after a small trial"
+   ],
+   "activity": "Compare three audience questions or interview excerpts. Select one need and write a campaign promise that the source material supports. Choose one action you want readers to take over seven days.",
+   "portfolio": "Campaign brief, intended audience and success measure."
+  },
+  {
+   "title": "A Content Adaptation Skill",
+   "learn": [
+    "Decide when an instruction is worth saving as a skill.",
+    "Write a SKILL.md file that tells an assistant when and how to carry out a task.",
+    "Check whether the assistant uses the skill on the right requests."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Comparing a one-off prompt, a saved template and an agent skill"
+    ],
+    [
+     "35 min",
+     "Developing a skill from your earlier prompts and examples"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on content adaptation skill and three sample outputs"
+    ]
+   ],
+   "topics": [
+    "A skill as a set of instructions and examples an assistant can reuse",
+    "The name and description fields at the top of a SKILL.md file",
+    "Inputs, ordered steps, output format and conditions for asking a question",
+    "Supporting files such as a worked example, a checklist or a reference sheet",
+    "Explicit selection and automatic selection based on the description",
+    "Keeping examples free of private data and recording changes between versions"
+   ],
+   "activity": "Write a SKILL.md file that turns a verified paragraph into a post, a video opening and a newsletter teaser. Require a source reference. Test an unsupported quote and an unrelated request.",
+   "portfolio": "Content adaptation skill and three sample outputs."
+  },
+  {
+   "title": "A Brand Knowledge Assistant",
+   "learn": [
+    "Explain how a document search affects the answer an assistant gives.",
+    "Build a reference collection that separates current information from old material.",
+    "Distinguish a poor search result from an inaccurate summary of the right passage."
+   ],
+   "schedule": [
+    [
+     "30 min",
+     "How retrieval-augmented generation finds evidence for a question"
+    ],
+    [
+     "25 min",
+     "Comparing two document collections with conflicting information"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on brand assistant and approved fact sheet"
+    ]
+   ],
+   "topics": [
+    "How document sections become searchable passages, often called chunks",
+    "Embeddings as numerical representations used to find related passages",
+    "How headings, dates and document versions affect which evidence is useful",
+    "How retrieved text enters the model’s limited working context",
+    "Source references, unsupported statements and questions the files cannot answer",
+    "Separating what the source says from what requires a current record or a decision"
+   ],
+   "activity": "Build a source collection from the approved interview, event brief and style guide. Ask the assistant to identify a disputed date and a quote that is absent. Check the passage behind each claim.",
+   "portfolio": "Brand assistant and approved fact sheet."
+  },
+  {
+   "title": "Building a Content Calendar",
+   "learn": [
+    "Define a consistent record for each item in your publishing calendar.",
+    "Define which fields are required and how to handle missing or uncertain information.",
+    "Prepare a seven-day schedule and ask two peers to find a draft."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Why a fluent answer can still be unusable in a table"
+    ],
+    [
+     "35 min",
+     "Reading a JSON record and matching its fields to spreadsheet columns"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on seven-day publishing calendar and content form"
+    ]
+   ],
+   "topics": [
+    "Field names, data types and a unique identifier for each request",
+    "JSON as a text format for named values, lists and related records",
+    "Allowed choices, missing values and the difference between unknown and false",
+    "Checking that the value is supported by the original message",
+    "Collecting only what the service or team needs to act",
+    "Short user trials and revisions to fields that people misunderstand"
+   ],
+   "activity": "Create an idea form with fields for theme, asset ID, channel, rights and review date. Map one idea to JSON and plan seven days in Sheets. Two peers will locate the next item awaiting review.",
+   "portfolio": "Seven-day publishing calendar and content form."
+  },
+  {
+   "title": "Routing Creative Briefs in n8n",
+   "learn": [
+    "Build a visual workflow that carries one form submission into a task list.",
+    "Follow a record through each step and find where a value changed.",
+    "Prevent an incomplete or repeated submission from creating a new task."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Which parts of the intake process need a rule and which need AI?"
+    ],
+    [
+     "35 min",
+     "Connecting a sample form to a task list in the n8n visual editor"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on brief-to-calendar workflow with a rights check"
+    ]
+   ],
+   "topics": [
+    "Triggers that begin a run and actions that do the work",
+    "Nodes as individual steps with visible inputs and outputs",
+    "Mapping form fields to columns in a separate task list",
+    "Looking up an existing record by its request ID before creating a task",
+    "Conditions that send incomplete submissions to a review list",
+    "Reading the execution history and testing one step at a time"
+   ],
+   "activity": "Turn a new idea into an editorial task. Send incomplete rights information to review. Repeat an idea ID to confirm that a second production task is not created.",
+   "portfolio": "Brief-to-calendar workflow with a rights check."
+  },
+  {
+   "title": "Automating the Editorial Digest",
+   "learn": [
+    "Choose between a scheduled run and a run triggered by a new event.",
+    "Build a daily or weekly digest from open tasks and check the totals.",
+    "Prevent a second run from producing an unnecessary reminder."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Finding repetitive work in your own week"
+    ],
+    [
+     "35 min",
+     "Building a scheduled summary from a task list"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on daily production digest and reminder schedule"
+    ]
+   ],
+   "topics": [
+    "Intervals, local time zones and reporting periods",
+    "Filtering by owner, date and completion status before asking AI to summarise",
+    "Using spreadsheet rules for totals and a language model for wording",
+    "Grouping tasks by owner and highlighting overdue items",
+    "Recording the reporting period and the last successful run",
+    "What to do when the list is empty or the scheduled run is missed"
+   ],
+   "activity": "Schedule a private list of tomorrow’s posts, missing assets and outstanding approvals. Compare the list with the calendar, test a day with no scheduled content and suppress duplicate reminders.",
+   "portfolio": "Daily production digest and reminder schedule."
+  },
+  {
+   "title": "Asset Lookups with APIs",
+   "learn": [
+    "Explain the difference between asking a service for data and receiving an event.",
+    "Configure a prepared API connection and read the response.",
+    "Route a failed or repeated request without losing the original task."
+   ],
+   "schedule": [
+    [
+     "25 min",
+     "How two applications exchange a request and a response"
+    ],
+    [
+     "30 min",
+     "Following one sample event from a webhook to a test service"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on asset lookup and an exception list"
+    ]
+   ],
+   "topics": [
+    "An application programming interface (API) as an agreed way to request a service",
+    "A webhook as an address where another application delivers an event",
+    "Reading data with GET and submitting data with POST",
+    "Request fields, JSON responses and status codes for success or failure",
+    "Using saved credentials and keeping tokens out of prompts and screenshots",
+    "Timeouts, limited retries and checks before repeating an action"
+   ],
+   "activity": "A webhook passes an asset ID to a practice library. Retrieve the credit and permitted uses. Try an expired permission and a missing record. Keep both items out of the approved queue.",
+   "portfolio": "Asset lookup and an exception list."
+  },
+  {
+   "title": "Your Editorial Agent",
+   "learn": [
+    "Define a specific job for an agent and decide which actions it may take.",
+    "Give the agent a read-only tool and a clear rule for stopping.",
+    "Compare an agent’s decisions with the fixed workflow you built on Day 14."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "When a fixed sequence is enough and when a tool choice helps"
+    ],
+    [
+     "35 min",
+     "Configuring a personal assistant with one tool in n8n"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on editorial agent and a revised story pitch"
+    ]
+   ],
+   "topics": [
+    "The difference between a bot interface, a workflow and an agent",
+    "The model, task instructions, available tools and allowed actions",
+    "Adapting the procedure from a skill for an agent that uses plain instructions",
+    "Session history, saved preferences and records that must be checked each time",
+    "Limits on tool calls and a clear response when the agent has insufficient evidence",
+    "Reviewing the tools used, the records returned and the final answer"
+   ],
+   "activity": "Build an agent that reads the content calendar and suggests a new angle using approved sources. Compare it with your scheduled digest. Ask it to publish an unreviewed draft and check that it cannot.",
+   "portfolio": "Editorial agent and a revised story pitch."
+  },
+  {
+   "title": "Connecting Assets with MCP",
+   "learn": [
+    "Explain what the Model Context Protocol adds to an AI application.",
+    "Connect an agent to a prepared MCP server and make one lookup available.",
+    "Check the result of a tool call and handle a disconnected service."
+   ],
+   "schedule": [
+    [
+     "25 min",
+     "Following a request from the assistant to an external tool and back"
+    ],
+    [
+     "30 min",
+     "Connecting the n8n MCP Client Tool to a classroom server"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on MCP asset search and a verified selection"
+    ]
+   ],
+   "topics": [
+    "The host application, its MCP client and the server offering a capability",
+    "Tools for actions, resources for information and prompts for reusable instructions",
+    "How a skill describes a procedure while MCP provides a way to access a tool",
+    "Tool discovery, descriptions and required input fields",
+    "Selecting only the approved read-only tool and limiting the data it can reach",
+    "Checking the tool result before relying on the final answer"
+   ],
+   "activity": "Give the agent access to a read-only MCP asset library. Ask for a photo suitable for the campaign. Verify the credit, permitted use and expiry. Repeat when the library is offline.",
+   "portfolio": "MCP asset search and a verified selection."
+  },
+  {
+   "title": "A Telegram Editorial Bot",
+   "learn": [
+    "Create a Telegram bot for a private test or use a classroom bot.",
+    "Route a command to a fixed response and a question to your personal agent.",
+    "Keep the bot’s access limited to an approved test conversation."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "What a messaging bot does and where the agent fits"
+    ],
+    [
+     "35 min",
+     "Registering a test bot with BotFather and connecting it to n8n"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on editorial bot and a caption review example"
+    ]
+   ],
+   "topics": [
+    "A bot name, a private bot token and the credential store",
+    "Incoming messages, chat identifiers and the message text",
+    "Checking the approved chat before any task or document lookup",
+    "Simple commands such as /today and /help",
+    "Routing open questions to an agent and ambiguous requests to a reviewer",
+    "Separating chat histories and excluding private records from replies"
+   ],
+   "activity": "Build a private bot that lists pending drafts with /today and explains the review process with /help. Route a request for an alternative caption to the agent. Test the chat restriction.",
+   "portfolio": "Editorial bot and a caption review example."
+  },
+  {
+   "title": "Instagram Audience Questions",
+   "learn": [
+    "Identify the account and permissions needed for the class messaging connection.",
+    "Connect a test inbox or replay a sample Instagram message through the same workflow.",
+    "Create a single enquiry record and prepare a reply for review."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "What happens when a direct message reaches a professional inbox?"
+    ],
+    [
+     "35 min",
+     "Mapping a sample Instagram event to a separate review list"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on audience inbox categories and draft responses"
+    ]
+   ],
+   "topics": [
+    "Professional accounts, app roles and messaging permissions for the class setup",
+    "The difference between receiving a message and having permission to reply",
+    "An incoming message event, its message ID and the conversation it belongs to",
+    "Ignoring outgoing message echoes and previously processed message IDs",
+    "Separating a routine public question from a request that needs private attention",
+    "Checking the original source before sending a proposed answer for review"
+   ],
+   "activity": "Replay an event question, a correction and a request to feature a follower’s photo. Draft an answer using the campaign brief and keep any unresolved permission request with the editor.",
+   "portfolio": "Audience inbox categories and draft responses."
+  },
+  {
+   "title": "Two-Channel Editorial Review",
+   "learn": [
+    "Send a minimal approval request to a private Telegram chat.",
+    "Match the reviewer’s decision to the correct Instagram message and draft.",
+    "Prevent an expired, rejected or repeated approval from sending a reply."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Where a person should review a proposed action"
+    ],
+    [
+     "35 min",
+     "Linking the Instagram draft to an approval request in Telegram"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on versioned approval record and test conversation"
+    ]
+   ],
+   "topics": [
+    "Keeping public conversations separate from the internal review chat",
+    "Using a request ID and draft version to link the two channels",
+    "Sending only the necessary summary and draft to the authorised reviewer",
+    "Checking reviewer identity, decision status and the current version of the reply",
+    "Checking messaging eligibility again before sending to the original test thread",
+    "Recording a successful send, an unresolved result or a need for manual follow-up"
+   ],
+   "activity": "Route a draft Instagram reply to the editor’s Telegram chat. Replace a date, invalidate the old version and approve the corrected answer. Check that the original message receives just one response.",
+   "portfolio": "Versioned approval record and test conversation."
+  },
+  {
+   "title": "Testing the Publishing Process",
+   "learn": [
+    "Write down the result you expect before running each test.",
+    "Identify whether a failure began in the source data, the model or the connection.",
+    "Pause the workflow and recover a case without repeating an external action."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "How a good-looking reply can hide a failed process"
+    ],
+    [
+     "35 min",
+     "Following one request through the run history and approval record"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on editorial quality record and correction procedure"
+    ]
+   ],
+   "topics": [
+    "Four routine requests, including one in Armenian and one in English",
+    "Two incomplete records and one repeated message",
+    "One conflicting source, one misleading instruction in a file and one unavailable service",
+    "Expected output, actual output, evidence and the person responsible for correction",
+    "Checking the destination record when the result of a send is uncertain",
+    "Stopping the automation, finishing by hand and deciding when to resume"
+   ],
+   "activity": "Run ten cases, including an invented endorsement, a missing credit and an unavailable source. Repair one failure. Confirm that a draft with unclear permission remains on hold.",
+   "portfolio": "Editorial quality record and correction procedure."
+  },
+  {
+   "title": "Campaign Measurement",
+   "learn": [
+    "Compare two posts with different numbers of views.",
+    "Estimate the cost per click and identify missing sales evidence.",
+    "Choose one change to test in the next campaign."
+   ],
+   "schedule": [
+    [
+     "25 min",
+     "Which audience action matters to this campaign?"
+    ],
+    [
+     "30 min",
+     "Calculating rates and checking denominators"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on campaign dashboard and a proposed follow-up test"
+    ]
+   ],
+   "topics": [
+    "Time spent drafting, checking, correcting and maintaining the process",
+    "Fixed subscriptions and variable costs per model call or workflow run",
+    "Clicks, views, reach and the denominator for each rate",
+    "The difference between freeing staff time and reducing cash spending",
+    "Separating engagement, registrations and completed purchases",
+    "Choosing one variable for a fair comparison of two creative versions"
+   ],
+   "activity": "Using practice figures, compare 24 clicks from 600 views with 36 from 1,200. Calculate both click rates, check cost per click and explain what you would need to know about actual registrations.",
+   "portfolio": "Campaign dashboard and a proposed follow-up test."
+  },
+  {
+   "title": "Editorial Handover",
+   "learn": [
+    "Run a short supervised trial with someone who has not built your workflow.",
+    "Write instructions that let a colleague resolve a common problem.",
+    "Define who can pause the process and what must happen before it resumes."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Choosing a small pilot with a clear stopping point"
+    ],
+    [
+     "35 min",
+     "Watching a partner follow the guide without coaching"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on handover folder and a correction guide"
+    ]
+   ],
+   "topics": [
+    "Inviting a trial user and explaining the limits of the prototype",
+    "Sample records, approved data and the boundary between a simulation and a live pilot",
+    "Who owns the account, who checks drafts and who can pause a workflow",
+    "Status checks, time limits for review and a manual alternative",
+    "Removing test access and dealing with saved records at the end of a trial",
+    "Recording what the user did, where they hesitated and what changed afterwards"
+   ],
+   "activity": "Give another creator the approved sources, seven-day calendar and design files. Ask them to adapt a post for a newsletter and handle a factual correction. Note where the voice guide needs detail.",
+   "portfolio": "Handover folder and a correction guide."
+  },
+  {
+   "title": "Campaign Showcase",
+   "learn": [
+    "Present a coherent campaign and defend your choice of audience measure.",
+    "Explain the limits of your skill, agent and connected tools using a failed case.",
+    "Use evidence to decide whether to continue, revise or stop the project."
+   ],
+   "schedule": [
+    [
+     "20 min",
+     "Choosing two cases that reveal how your project works"
+    ],
+    [
+     "35 min",
+     "Paired rehearsals and a check of the evidence behind your claims"
+    ],
+    [
+     "5 min",
+     "Break"
+    ],
+    [
+     "60 min",
+     "Workshop on campaign portfolio, audience analysis and next experiment"
+    ]
+   ],
+   "topics": [
+    "The user’s problem and the original cost or effort",
+    "A short explanation of the workflow, the agent and its permitted tools",
+    "A routine case and an exception that pauses for human review",
+    "Results of ten trials, including unresolved risks and user feedback",
+    "What a wider rollout would require in time, access, support and budget",
+    "A next step with a named owner, review date and reason to stop"
+   ],
+   "activity": "Present a blog excerpt, carousel, short video and plan for seven days. Show the source of one claim and demonstrate a rejected message. Use live or clearly labelled sample data to defend the next creative test.",
+   "portfolio": "Campaign portfolio, audience analysis and next experiment."
+  }
+ ],
+ "resources": [
+  "An Armenian–English glossary, sample requests and AI Explorers review checklists",
+  "A skill template, a rights-cleared interview and a sample campaign brief",
+  "An intake form, an n8n workflow example and a read-only MCP practice connection",
+  "Sample Instagram events, a Telegram exercise and a simulated outbox",
+  "A test sheet, cost worksheet and one-page operating guide template"
+ ],
+ "needs": [
+  "A laptop with internet access, a browser, a spreadsheet and a folder for your work.",
+  "A chatbot, a second tool for comparison and access to the guided workshop environment.",
+  "Three anonymised examples of a task by Week 5, or the fictional class case.",
+  "A Telegram account for your own bot, or a partner with access to the class test chat."
+ ],
+ "certificate": "You’ll receive a Certificate of Completion at the end of the course. The portfolio and demonstration are for practical feedback. There is no exam or numerical grade.",
+ "tools": [
+  [
+   "Canva and CapCut",
+   "Produce a carousel and a captioned short video.",
+   "A viewer can explain the message without sound."
+  ],
+  [
+   "Docs and a style guide",
+   "Develop a consistent voice across formats.",
+   "Claims and quotations trace back to a source."
+  ],
+  [
+   "Sheets and audience data",
+   "Compare saves, clicks and registrations.",
+   "A clear metric informs the next experiment."
+  ],
+  [
+   "n8n and messaging bots",
+   "Route audience questions to an editor.",
+   "No unapproved draft is published or sent."
+  ]
+ ]
+}
