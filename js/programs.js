@@ -3,7 +3,7 @@
   "use strict";
   const ui = {
     en: { skip: "Skip to content", brand: "EUA AI Academy", allCourses: "In-person courses", language: "Language", registerShort: "Register", back: "← In-person courses", title: "Download the programs", intro: "Full plans of our in-person courses, as PDF files.", weeks: "weeks", download: "Download", other: "", loadError: "The list could not be loaded. Please refresh the page." },
-    hy: { skip: "Անցնել բովանդակությանը", brand: "ՀԵՀ ԱԲ ակադեմիա", allCourses: "Առկա դասընթացներ", language: "Լեզու", registerShort: "Գրանցվել", back: "← Առկա դասընթացներ", title: "Ներբեռնել ծրագրերը", intro: "Մեր առկա դասընթացների ամբողջական ծրագրերը՝ PDF ֆայլերով։", weeks: "շաբաթ", download: "Ներբեռնել", other: "", loadError: "Չհաջողվեց բեռնել ցանկը։ Թարմացրեք էջը։" }
+    hy: { skip: "Անցնել բովանդակությանը", brand: "ՀԵՀ ԱԲ ակադեմիա", allCourses: "Առկա դասընթացներ", language: "Լեզու", registerShort: "Գրանցվել", back: "← Առկա դասընթացներ", title: "Ներբեռնել ծրագրերը", intro: "Մեր առկա դասընթացների ամբողջական ծրագրերը՝ PDF ֆայլերով։", weeks: "շաբաթ", download: "Ներբեռնել", other: "Հայերեն տարբերակները պատրաստվում են։ Առայժմ հասանելի են անգլերեն ֆայլերը։", loadError: "Չհաջողվեց բեռնել ցանկը։ Թարմացրեք էջը։" }
   };
   const { programs, art, url } = window.EuaInPerson;
   const names = { en: "English", hy: "Հայերեն" };
@@ -35,7 +35,7 @@
   window.euaLanguageToggle.bindLanguageToggle(() => language, (next) => { language = next; }, render);
   document.getElementById("year").textContent = new Date().getFullYear();
   render();
-  fetch("content/in-person/index.json?v=20261216-ip2").then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+  fetch("content/in-person/index.json?v=20261216-ip1").then((r) => { if (!r.ok) throw new Error(); return r.json(); })
     .then((data) => { index = data; render(); })
     .catch(() => { document.getElementById("downloads-note").textContent = ui[language].loadError; });
 })();
