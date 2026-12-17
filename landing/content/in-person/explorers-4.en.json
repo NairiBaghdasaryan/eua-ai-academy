@@ -3,7 +3,7 @@
   "AI Explorers",
   "Course Overview and Program"
  ],
- "intro": "If you already ask a chatbot questions, how do you know when you can use its answers? Over four weeks, you’ll work on one task from your studies or job. You’ll check sources, work with data and test a way to repeat the task with a partner. No programming experience is required.",
+ "intro": "From your first AI request to a working registration system, you’ll build one project over four weeks. You’ll check sources, analyse bookings and create a website, a mobile app and an agent that drafts replies. No AI or programming experience is required.",
  "facts": [
   [
    "Author",
@@ -23,46 +23,49 @@
   ],
   [
    "Level",
-   "Beginner"
+   "Beginner. No prior AI or coding experience needed."
   ],
   [
    "Who this course is for",
-   "Students, educators and professionals who have used a chatbot"
+   "Students, educators and professionals in any field"
   ],
   [
    "Learning format",
-   "Demonstrations, hands-on workshops and peer feedback"
+   "Demonstrations, individual practice and self-assessment"
   ],
   [
    "Award",
    "Certificate of Completion"
   ]
  ],
- "project": "Imagine you organise workshops. An applicant asks, “Do I have a place?” The event page says registration is open, but the booking list shows a waiting list. What can you safely tell them? You can work on this example throughout the course or bring a recurring task of your own.",
+ "project": "Each two-hour class includes a demonstration, guided practice, a five-minute break and an hour of individual project work. You can use the sample data or a project of your own.",
  "outcomes": [
+  "Set up a personal AI assistant and manage what it remembers.",
+  "Save your writing style and build a reusable skill for a recurring task.",
   "Decide which parts of a task need AI, ordinary software or human judgement.",
   "Write a prompt that produces a useful first draft and refine it with examples.",
   "Check important claims against reliable sources and protect private information.",
   "Choose a tool based on results, language quality, privacy and cost.",
   "Use documents and spreadsheet data to prepare a clear message or visual for a specific audience.",
-  "Test a workflow with a partner and decide when a person needs to step in."
+  "Build a one-page website and a mobile app without writing code.",
+  "Build an agent, test its limits and extend your system independently."
  ],
  "days": [
   {
-   "title": "Understanding AI",
+   "title": "Your Personal AI Assistant",
    "learn": [
-    "Explain why a chatbot can give a convincing answer that contains a mistake.",
-    "Distinguish what a model learned during training from information it retrieves for a question.",
+    "Install and configure an AI assistant on your computer with guided support.",
+    "Distinguish model knowledge, the current chat, saved memory and source files.",
     "Choose which parts of a task to handle yourself, with AI or with ordinary software."
    ],
    "schedule": [
     [
      "30 min",
-     "Introduction to AI and its uses in everyday work"
+     "Guided installation, sign-in and a first request"
     ],
     [
      "25 min",
-     "How a chatbot answers questions with and without a source document"
+     "From a request to a reply with and without a source"
     ],
     [
      "5 min",
@@ -75,20 +78,20 @@
    ],
    "topics": [
     "Machine learning, deep learning and generative AI in everyday applications",
-    "How language models generate text and how much context they can use",
-    "How models break text into tokens, represent meaning with embeddings and use attention",
-    "How retrieval-augmented generation (RAG) brings relevant source material into an answer",
+    "How a language model uses the current chat, saved preferences and retrieved text",
+    "Tokens, embeddings and attention in a language model",
+    "Retrieval-augmented generation (RAG) and the limits of a fluent answer",
     "Open-source, open-weight and proprietary models, and where they run",
-    "Invented facts, bias and outdated information"
+    "How the assistant uses memory, a saved skill and an agent to complete a task"
    ],
-   "activity": "You’ll choose a recurring task and map its steps. In the workshop example, you’ll compare two answers to “Am I registered?” against a sample policy. A chatbot can explain how registration works. Only the booking record can confirm a place.",
-   "portfolio": "A task map showing what AI can draft, which records you need and who makes the final decision."
+   "activity": "You’ll install the assistant, open a project and save a language preference. You’ll trace a registration enquiry from the initial message to the booking record and compare replies with and without that record.",
+   "portfolio": ""
   },
   {
-   "title": "Communicating with AI",
+   "title": "Style and Reusable Skills",
    "learn": [
-    "Write a prompt that states the task, audience, relevant facts and desired format.",
-    "Use examples to improve a reply and ask for clarification when information is missing.",
+    "Save your preferred tone, wording and format once in the project instructions.",
+    "Create a reusable AI skill and test it in a new conversation.",
     "Break a longer task into stages and check each result before continuing."
    ],
    "schedule": [
@@ -98,7 +101,7 @@
     ],
     [
      "25 min",
-     "How examples and output formats change an answer"
+     "Saving style rules from two examples of your writing"
     ],
     [
      "5 min",
@@ -106,24 +109,24 @@
     ],
     [
      "60 min",
-     "Prompt workshop with two drafts, peer feedback and revisions"
+     "Building a skill and testing it on a second example"
     ]
    ],
    "topics": [
-    "Purpose, audience, context and limits on what the answer may claim",
+    "An AI skill is a saved set of instructions, examples and checks for a recurring task",
     "Prompts with no examples, one example or several examples (few-shot prompting)",
-    "Neutral questions, missing information and unsupported assumptions",
-    "Working with documents, images and bilingual material in stages",
+    "Style rules for tone, terms to avoid, missing facts and the intended reader",
+    "Applying the same instructions to new files, images or bilingual drafts",
     "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
    ],
-   "activity": "You’ll try a brief request, then add source material and an example of a good reply. For the registration enquiry, one instruction might be “If the booking status is missing, explain how to check it.” A partner will compare both drafts and flag anything the reply assumes.",
-   "portfolio": "A reusable prompt and two versions of the answer, with a note on which change helped most."
+   "activity": "Using two short writing samples, you’ll save a style guide and a reusable skill for drafting replies. You’ll test it on a fresh enquiry and check that it flags missing details in your preferred tone.",
+   "portfolio": ""
   },
   {
    "title": "Evaluating AI Responses",
    "learn": [
     "Trace a claim to its source and decide whether the evidence supports it.",
-    "Remove unnecessary personal information and recognise suspicious instructions in a file.",
+    "Remove personal details, review saved memory and spot hidden instructions.",
     "Decide whether to use a draft, correct it or refer it to someone with the right expertise."
    ],
    "schedule": [
@@ -133,7 +136,7 @@
     ],
     [
      "25 min",
-     "Privacy, copyright and responsible use of source material"
+     "Checking sources and correcting or deleting saved details"
     ],
     [
      "5 min",
@@ -148,17 +151,17 @@
     "Hallucinations, fabricated references and misleading quotations",
     "Source quality, publication dates and the difference between evidence and interpretation",
     "Checking calculations, chart labels and translations",
-    "Data minimisation, masking, redaction and the limits of anonymity",
+    "Daily memory updates, masking personal data and removing outdated entries",
     "Indirect prompt injection, where a document contains instructions aimed at the AI",
     "Permission, attribution, bias and academic integrity"
    ],
-   "activity": "You’ll remove identifying details from a fictional file and flag an instruction that could mislead the chatbot. Then you’ll check two claims in your Day 2 draft. In the class example, the registration deadline and the booking status each need a different source.",
-   "portfolio": "A corrected draft and a short record of the evidence you found and any questions still open."
+   "activity": "You’ll review an AI draft against reliable sources, correct unsupported claims and record the evidence for your revisions. You’ll also practise removing personal details and spotting misleading instructions in source documents. You’ll correct or delete a saved detail and check the change in a new chat.",
+   "portfolio": ""
   },
   {
    "title": "Exploring and Choosing AI Tools",
    "learn": [
-    "Match a tool to the task and the type of information you can share.",
+    "Choose tools for a website, a mobile app and an agent within your access limits.",
     "Compare two tools fairly using the same prompt, source material and quality criteria.",
     "Estimate the cost of a task, including the time needed to check and edit the result."
    ],
@@ -169,7 +172,7 @@
     ],
     [
      "25 min",
-     "How to compare quality, privacy, pricing and published performance scores"
+     "Comparing tools and opening the site and app templates"
     ],
     [
      "5 min",
@@ -181,21 +184,21 @@
     ]
    ],
    "topics": [
-    "Chat, search, research and file analysis within an AI application",
+    "No-code builders for websites, mobile apps and agents, including account limits",
     "Models, apps and application programming interfaces (APIs) that connect software",
     "Data retention, access settings and the use of uploaded material for training",
     "Armenian and English language quality, accessibility and editing time",
     "Published benchmarks and how closely they match your own task",
     "Subscriptions and token charges for input and output, with a worked cost example"
    ],
-   "activity": "You’ll try the same prompt in two tools, such as ChatGPT and Gemini, and use your Day 3 evidence to check both replies. How does each tool translate “on the waiting list” into Armenian? You’ll time your corrections and use sample prices to estimate the cost of each reply.",
-   "portfolio": "A side-by-side comparison and a recommendation that explains which tool suits your task and why."
+   "activity": "You’ll compare two AI tools on the same writing task in Armenian and English. You’ll assess factual accuracy and language quality, then factor in editing time and cost to recommend a tool for your work. You’ll choose a template for each build and verify preview access.",
+   "portfolio": ""
   },
   {
-   "title": "Documents and Data",
+   "title": "Registration app",
    "learn": [
-    "Ask questions about a document and find the passage that supports each answer.",
-    "Turn a short list of records into a table and check the totals in a spreadsheet.",
+    "Turn a checked spreadsheet into a mobile app with a form and list view.",
+    "Validate required fields and check each new entry against the original table.",
     "Choose a chart that answers a specific question and explain what it leaves out."
    ],
    "schedule": [
@@ -205,7 +208,7 @@
     ],
     [
      "35 min",
-     "Guided practice with a document assistant and a spreadsheet"
+     "Checking totals and connecting a spreadsheet to an app"
     ],
     [
      "5 min",
@@ -213,25 +216,25 @@
     ],
     [
      "60 min",
-     "Workshop on checking records, calculating totals and explaining a chart"
+     "Building the form and list, then testing them in mobile preview"
     ]
    ],
    "topics": [
     "Finding relevant sections in a PDF with a document assistant such as NotebookLM",
-    "Checking quoted passages against the original, including dates and exceptions",
-    "Extracting consistent fields from a document and marking missing information",
+    "Checking sources and choosing a unique ID for each record",
+    "Required fields, input checks and the link between the form and the list",
     "Spotting duplicate records and distinguishing a blank cell from a zero",
-    "Counting records by status with a spreadsheets",
+    "Counting registrations by status in a spreadsheet",
     "Chart titles, labels and the difference between a count and a percentage"
    ],
-   "activity": "The sample booking list has 12 rows. One booking appears twice and one has no status. Are there 12 confirmed places? You’ll check the booking IDs, count each status and compare your totals with the AI summary. Then you’ll make a chart and write two sentences explaining what the organiser still needs to check.",
-   "portfolio": "A short summary with a source reference, a checked table and a labelled chart."
+   "activity": "You’ll check registration totals and chart attendance by status. You’ll turn the cleaned table into a mobile app, add a sample booking and verify that the list shows the correct status.",
+   "portfolio": ""
   },
   {
-   "title": "Writing and Visual Communication",
+   "title": "Workshop website",
    "learn": [
-    "Adapt the same information for a member of the public and a colleague.",
-    "Check that a translation keeps the meaning of the original message.",
+    "Build a one-page website with a clear purpose and a working action button.",
+    "Check the layout on a computer and phone, including links and access rights.",
     "Combine a clear message with a useful visual and explain how you used AI."
    ],
    "schedule": [
@@ -241,7 +244,7 @@
     ],
     [
      "35 min",
-     "Guided practice turning a checked summary into a reply and a slide"
+     "Adapting a website template and linking a form or activity"
     ],
     [
      "5 min",
@@ -249,26 +252,26 @@
     ],
     [
      "60 min",
-     "Workshop on bilingual writing, visual design and peer feedback"
+     "Building the page, adding visuals and testing the mobile layout"
     ]
    ],
    "topics": [
     "Plain language for emails, reports, teaching materials and instructions",
     "Armenian and English wording for dates, conditions and next steps",
     "Slide outlines, visual briefs and prompts for illustrations",
-    "Choosing between a chart, an illustration and a short piece of text",
+    "Page structure, links, mobile layout and restricted sharing before publication",
     "Readable labels, image descriptions and permission to reuse material",
     "Source attribution, an AI use log and a one-page workplace guide"
    ],
-   "activity": "You’ll prepare a short reply for an applicant on the waiting list and a slide for the organiser using your Day 5 chart. A partner will read the reply and say whether they would turn up for the event. If the answer is unclear, you’ll revise both language versions. You’ll also note what AI drafted and what you checked.",
-   "portfolio": "A finished message and slide, a short AI use log and a draft workplace guide."
+   "activity": "You’ll build a workshop page with a bilingual invitation, a chart and a registration link. You’ll check the layout on a phone, test the link and record your use of AI.",
+   "portfolio": ""
   },
   {
-   "title": "AI Workflows and Agents",
+   "title": "Enquiry agent",
    "learn": [
-    "Map a recurring task from the first request to the final decision.",
-    "Distinguish steps that follow fixed rules from steps an AI agent could choose.",
-    "Decide what the system can access, when it should stop and who approves the result."
+    "Build an AI agent with a defined role, a saved skill and an approved source.",
+    "Distinguish fixed rules from decisions an agent can make using an approved tool.",
+    "Limit access and make the agent stop when approval is needed."
    ],
    "schedule": [
     [
@@ -277,7 +280,7 @@
     ],
     [
      "25 min",
-     "Demonstration of a lookup, a draft reply and a human approval step"
+     "Connecting instructions, a saved skill and a reference file"
     ],
     [
      "5 min",
@@ -285,35 +288,35 @@
     ],
     [
      "60 min",
-     "Workflow workshop with a first trial using sample records"
+     "Building an agent and testing routine and exceptional cases"
     ]
    ],
    "topics": [
-    "Triggers, inputs, decisions and outputs in a repeatable process",
+    "Agent role, trigger, permitted tools, memory and expected output",
     "How an agent selects a tool, such as a search of approved records",
     "Fixed rules for routine steps and human judgement for exceptions",
     "Human approval before sending a message or changing a record",
     "Risk based on possible harm, sensitive information and whether an action can be undone",
     "Access permissions, spending limits, stop conditions and manual alternatives"
    ],
-   "activity": "You’ll draw the route from an enquiry to an approved reply. In the workshop example, a booking ID leads to a record lookup. If the status is clear, AI drafts a message for review. If two records disagree, the organiser takes over. You’ll walk through one case and mark where the process must pause.",
-   "portfolio": "A workflow diagram with a named reviewer, a stopping rule and a manual alternative."
+   "activity": "You’ll build an agent that checks sample booking records and uses your reply skill to draft a response. You’ll test that it pauses on conflicting records and waits for approval before any message is sent.",
+   "portfolio": ""
   },
   {
-   "title": "Project Workshop",
+   "title": "Testing and Extending the System",
    "learn": [
-    "Test your workflow on a routine request and two exceptions.",
-    "Identify the cause of a mistake and check whether a change fixes it.",
-    "Give a partner enough information to repeat the task without your help."
+    "Test your website, mobile app and agent using the same sample case.",
+    "Add a rule or field, retest the result and restore an earlier version.",
+    "Write a guide you can use to repeat the task and check the results."
    ],
    "schedule": [
     [
      "20 min",
-     "Turning your Day 7 diagram into a short guide with expected results"
+     "Using the agent’s rules to define tests and expected outcomes"
     ],
     [
      "35 min",
-     "Paired trials with three sample cases and a record of the results"
+     "Testing a sample entry from the site through to the agent"
     ],
     [
      "5 min",
@@ -321,34 +324,34 @@
     ],
     [
      "60 min",
-     "Project demonstrations, revisions and a second trial with a partner"
+     "Adding a feature, repeating the tests and saving a version"
     ]
    ],
    "topics": [
     "Choosing test cases and writing down the expected result before each trial",
-    "Comparing expected and actual results, including decisions to pause",
+    "Passing sample data between tools by copy or export and verifying the result",
     "Finding the cause of an error in a prompt, a record or a workflow rule",
     "Measuring the time spent checking and correcting the answer",
     "Writing a short guide that explains when to stop and whom to contact",
-    "Deciding which parts of the process are worth using again"
+    "Saving a working version, restoring it and planning the next improvement"
    ],
-   "activity": "You’ll exchange guides with a partner and use a chatbot and sample records to try three enquiries. One booking is confirmed, one is missing and one request arrives twice. Your partner will point out any step that required a guess. You’ll revise the guide, repeat the difficult case and show the group what changed. All replies stay in draft form.",
-   "portfolio": "A one-page guide, a record of three trials and a note on what you would change next time."
+   "activity": "You’ll follow the website link, enter a test booking in the app and give the agent a copy of the record. You’ll add a rule for duplicate bookings, rerun the test and save a working version.",
+   "portfolio": ""
   }
  ],
  "resources": [
-  "AI reference materials, an Armenian–English glossary and further reading",
+  "AI reference materials, an Armenian - English glossary and further reading",
   "Prompt templates, a sample policy, a fictional booking list and a spreadsheet exercise",
   "Checklists for verifying sources, protecting data and reviewing copyright",
   "A tool comparison sheet, benchmark guide and token cost worksheet",
   "An AI use log and a one-page workplace guide template",
-  "A workflow diagram template, a test sheet and a one-page user guide template"
+  "Website and app templates, an agent setup sheet and a test log"
  ],
  "needs": [
-  "A computer or tablet with internet access, individually or shared with a partner.",
+  "An internet-connected computer. A phone or mobile preview is useful for testing.",
   "Access to a chatbot, a second AI tool for comparison and a spreadsheet application.",
   "A non-sensitive task from your studies or work, or the workshop registration example.",
-  "A folder for your project files, prompts and notes."
+  "Access to site, mobile app and agent builders. You can work in private preview."
  ],
  "certificate": "You’ll receive a Certificate of Completion at the end of the course. There is no exam or numerical grade."
 }

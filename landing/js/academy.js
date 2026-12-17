@@ -22,7 +22,8 @@
       contactFailed: "Could not send. Please try again.",
       myAcademy: "My academy", admin: "Admin",
       offlineEyebrow: "Learn at EUA", offlineTitle: "In-person courses.", offlineIntro: "Two sessions a week, two hours each. No programming experience is required.",
-      weeksOf: (n) => `${n} weeks`
+      weeksOf: (n) => `${n} weeks`,
+      mbaEyebrow: "Graduate program", mbaPdf: "Download proposal (PDF)"
     },
     hy: {
       brand: "ՀԵՀ ԱԲ ակադեմիա",
@@ -45,7 +46,8 @@
       contactFailed: "Չհաջողվեց ուղարկել։ Փորձեք կրկին։",
       myAcademy: "Իմ ակադեմիան", admin: "Կառավարում",
       offlineEyebrow: "Սովորեք ՀԵՀ-ում", offlineTitle: "Առկա դասընթացներ։", offlineIntro: "Շաբաթական երկու հանդիպում՝ երկուական ժամ։ Ծրագրավորման փորձ անհրաժեշտ չէ։",
-      weeksOf: (n) => `${n} շաբաթ`
+      weeksOf: (n) => `${n} շաբաթ`,
+      mbaEyebrow: "Մագիստրոսական ծրագիր", mbaPdf: "Ներբեռնել առաջարկը (PDF)"
     }
   };
 
@@ -69,6 +71,29 @@
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
     renderPrograms();
+    renderMbaSpotlight();
+  }
+
+  function renderMbaSpotlight() {
+    const box = document.getElementById("mba-spotlight");
+    const mba = window.EuaMba;
+    if (!box || !mba) return;
+    const text = copy[language];
+    const promo = mba[language];
+    box.innerHTML = `<article class="program-card program-card-main mba-card">
+      <div>
+        <p class="eyebrow mba-eyebrow">${text.mbaEyebrow}</p>
+        <h2>${promo.title}</h2>
+        <p class="program-for">${promo.subtitle}</p>
+        <p>${promo.summary}</p>
+        <p class="program-for">${promo.audience}</p>
+        <div class="program-lengths">
+          <a class="program-length" href="${mba.page}">${promo.cta}<span aria-hidden="true">→</span></a>
+          <a class="program-length program-length-muted" href="${mba.pdf[language]}" download>${text.mbaPdf}<span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      ${mba.art}
+    </article>`;
   }
 
   function renderPrograms() {

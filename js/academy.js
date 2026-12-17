@@ -89,7 +89,7 @@
         <p class="program-for">${promo.audience}</p>
         <div class="program-lengths">
           <a class="program-length" href="${mba.page}">${promo.cta}<span aria-hidden="true">→</span></a>
-          <a class="program-length program-length-muted" href="${mba.pdf}" download>${text.mbaPdf}<span aria-hidden="true">↓</span></a>
+          <a class="program-length program-length-muted" href="${mba.pdf[language]}" download>${text.mbaPdf}<span aria-hidden="true">↓</span></a>
         </div>
       </div>
       ${mba.art}

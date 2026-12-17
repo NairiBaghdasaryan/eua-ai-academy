@@ -14,8 +14,9 @@
     const mba = window.EuaMba;
     if (!mba) return "";
     const name = mba[language];
-    const file = `<a href="${mba.pdf}" download aria-label="${t.download}: ${name.title}, PDF, English"><span>${name.duration} <span aria-hidden="true">↓</span></span><small lang="en">English</small></a>`;
-    return `<li class="downloads-mba"><div class="downloads-mba-art">${mba.art}</div><div><h2><a href="${mba.page}">${name.title}</a></h2><p>${name.audience}</p></div><div class="downloads-files">${file}</div></li>`;
+    const files = ["en", "hy"].sort((a, b) => (b === language) - (a === language)).map((lang) =>
+      `<a href="${mba.pdf[lang]}" download aria-label="${t.download}: ${name.title}, PDF, ${names[lang]}"><span>${name.duration} <span aria-hidden="true">↓</span></span><small lang="${lang}">${names[lang]}</small></a>`).join("");
+    return `<li class="downloads-mba"><div class="downloads-mba-art">${mba.art}</div><div><h2><a href="${mba.page}">${name.title}</a></h2><p>${name.audience}</p></div><div class="downloads-files">${files}</div></li>`;
   }
 
   function render() {
@@ -44,7 +45,7 @@
   window.euaLanguageToggle.bindLanguageToggle(() => language, (next) => { language = next; }, render);
   document.getElementById("year").textContent = new Date().getFullYear();
   render();
-  fetch("content/in-person/index.json?v=20261216-ip3").then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+  fetch("content/in-person/index.json?v=20261217-ip2").then((r) => { if (!r.ok) throw new Error(); return r.json(); })
     .then((data) => { index = data; render(); })
     .catch(() => { document.getElementById("downloads-note").textContent = ui[language].loadError; });
 })();

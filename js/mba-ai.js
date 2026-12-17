@@ -1,6 +1,7 @@
 /* mba-ai.html — one-year MBA program overview (content from content/mba-ai/). */
 (function () {
   "use strict";
+  const CACHE = "?v=20261217-mba2";
   const factLabels = {
     en: { Duration: "Duration", Curriculum: "Curriculum", Choice: "Student pathway", Workload: "Total workload" },
     hy: { Duration: "Տևողություն", Curriculum: "Ուսումնական պլան", Choice: "Ուսանողի ուղի", Workload: "Ընդհանուր բեռ" }
@@ -10,19 +11,20 @@
       skip: "Skip to content", brand: "EUA AI Academy", back: "← Home", eyebrow: "Graduate program at EUA",
       factsLabel: "At a glance", overview: "Program overview", curriculum: "Course sequence", download: "Download full proposal (PDF)",
       register: "Register interest", audience: "Who it prepares",
-      langNote: "Course descriptions below are in English in the published proposal."
+      langNote: "Armenian UI is available; switch language above for Հայերեն PDF and course text."
     },
     hy: {
       skip: "Անցնել բովանդակությանը", brand: "ՀԵՀ ԱԲ ակադեմիա", back: "← Գլխավոր", eyebrow: "Մագիստրոսական ծրագիր ՀԵՀ-ում",
       factsLabel: "Կարճ համառոտում", overview: "Ծրագրի նկարագիր", curriculum: "Դասընթացների հերթականություն", download: "Ներբեռնել ամբողջական առաջարկը (PDF)",
       register: "Գրանցել հետաքրքրությունը", audience: "Ում է նախատեսված",
-      langNote: "Դասընթացների նկարագրությունները ներկայացված են անգլերեն՝ համաձայն հրապարակված առաջարկի։"
+      langNote: ""
     }
   };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   let language = window.euaLanguageToggle.storedLanguage();
-  let bodyLang = "en";
+  let contentLang = "en";
+  const bundles = { en: null, hy: null };
 
   function render(data) {
     const t = ui[language];
@@ -34,53 +36,63 @@
       const val = t[el.dataset.copy];
       if (val) el.textContent = val;
     });
-  document.querySelectorAll("[data-copy-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.copyAria]));
+    document.querySelectorAll("[data-copy-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.copyAria]));
     window.euaLanguageToggle.syncLanguageButtons(language);
-    $("mba-title").textContent = promo.title;
-    $("mba-subtitle").textContent = promo.subtitle;
+    $("mba-title").textContent = data.title || promo.title;
+    $("mba-subtitle").textContent = data.subtitle || promo.subtitle;
     $("mba-intro").textContent = data.intro;
     $("mba-audience").textContent = promo.audience;
     $("mba-art").innerHTML = window.EuaMba.art.replace('class="program-art"', 'class="hero-line-art"');
-    $("mba-lang-note").hidden = bodyLang === language;
-    $("mba-lang-note").textContent = t.langNote;
+    const note = t.langNote;
+    $("mba-lang-note").hidden = !note;
+    $("mba-lang-note").textContent = note;
     const labels = factLabels[language];
     $("mba-facts").innerHTML = Object.entries(data.facts).map(([key, val]) =>
       `<div><strong>${esc(labels[key] || key)}</strong><span>${esc(val)}</span></div>`).join("");
     $("mba-sections").innerHTML = data.sections.map((section) =>
       `<article class="mba-block"><h2>${esc(section.title)}</h2>${section.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</article>`).join("");
     $("mba-courses").innerHTML = `<ol>${data.courses.map((c) => `<li><strong>${esc(c.title)}</strong><p>${esc(c.summary)}</p></li>`).join("")}</ol>`;
-    const pdf = window.EuaMba.pdf;
+    const pdf = window.EuaMba.pdf[contentLang];
     ["mba-pdf-top", "mba-pdf-bottom"].forEach((id) => {
       const link = $(id);
       link.href = pdf;
       link.download = "";
       link.textContent = t.download;
     });
-    $("program-body").lang = bodyLang;
+    $("program-body").lang = contentLang;
     $("program-body").hidden = false;
   }
 
-  async function load() {
+  async function ensureBundle(lang) {
+    if (bundles[lang]) return bundles[lang];
+    const data = await fetch(`content/mba-ai/${lang}.json${CACHE}`).then((r) => { if (!r.ok) throw new Error(lang); return r.json(); });
+    bundles[lang] = data;
+    return data;
+  }
+
+  async function show() {
     const mine = language;
-    const path = `content/mba-ai/${bodyLang}.json`;
+    const want = language === "hy" ? "hy" : "en";
     try {
-      const data = await fetch(`${path}?v=20261216-mba1`).then((r) => { if (!r.ok) throw new Error(); return r.json(); });
+      const data = await ensureBundle(want);
       if (mine !== language) return;
+      contentLang = want;
       render(data);
     } catch (_error) {
+      if (want !== "en") {
+        const data = await ensureBundle("en");
+        if (mine !== language) return;
+        contentLang = "en";
+        render(data);
+        return;
+      }
       $("program-body").hidden = true;
     }
   }
 
-  window.euaLanguageToggle.bindLanguageToggle(() => language, (next) => { language = next; }, () => {
-    if (window.__mbaData) render(window.__mbaData);
-  });
+  window.euaLanguageToggle.bindLanguageToggle(() => language, (next) => { language = next; }, show);
   document.getElementById("year").textContent = new Date().getFullYear();
-  fetch("content/mba-ai/en.json?v=20261216-mba1").then((r) => r.json()).then((data) => {
-    window.__mbaData = data;
-    bodyLang = "en";
-    render(data);
-  }).catch(() => {});
+  show();
 
   const form = $("inperson-form");
   if (form) {

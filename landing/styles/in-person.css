@@ -112,7 +112,21 @@
 .program-page .field label { font-size: .88rem; }
 .program-page .reminder-form .button { margin-top: 6px; }
 
+.mba-overview { background: #f4f6fa; }
+.mba-block { max-width: 760px; margin: 0 0 40px; }
+.mba-block h2 { margin: 0 0 12px; font-size: 1.35rem; letter-spacing: -.02em; }
+.mba-block p { margin: 0 0 12px; color: #34465e; line-height: 1.65; }
+.mba-courses ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.mba-courses li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.mba-courses li strong { display: block; margin-bottom: 8px; font-size: 1.05rem; }
+.mba-courses li p { margin: 0; color: var(--muted); line-height: 1.55; }
+.mba-pdf-foot { margin: 32px 0 0; }
+
 /* Download page (programs.html) */
+.downloads-mba { border-top: 3px solid var(--gold); margin-top: 8px; padding-top: 32px; }
+.downloads-mba-art svg { width: 64px; height: 64px; overflow: visible; color: var(--blue); fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.downloads-mba-art .art-gold { fill: var(--gold); stroke: var(--gold); }
+.downloads li.downloads-mba { grid-template-columns: 64px minmax(0, 1fr) 420px; }
 .downloads-hero { padding: 56px 0 64px; }
 .downloads-section { padding: 64px 0 96px; }
 .downloads { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }

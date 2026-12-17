@@ -3,7 +3,10 @@
   "use strict";
   const art = `<svg class="program-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M60 16L10 42l50 26 50-26-50-26z"/><path d="M30 50v26c0 10 14 18 30 18s30-8 30-18V50"/><path class="art-gold" d="M100 42v36"/><circle class="art-gold art-dot" cx="100" cy="82" r="5"/></svg>`;
   global.EuaMba = {
-    pdf: "assets/programs/EUA-MBA-artificial-intelligence-one-year-en.pdf",
+    pdf: {
+      en: "assets/programs/EUA-MBA-artificial-intelligence-one-year-en.pdf",
+      hy: "assets/programs/EUA-MBA-artificial-intelligence-one-year-hy.pdf"
+    },
     page: "mba-ai.html",
     art,
     en: {

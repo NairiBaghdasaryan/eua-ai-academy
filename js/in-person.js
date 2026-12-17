@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const DATA = "content/in-person/";
-  const VERSION = "?v=20261216-ip2";
+  const VERSION = "?v=20261217-ip2";
   const ui = {
     en: {
       skip: "Skip to content", brand: "EUA AI Academy", allCourses: "In-person courses", language: "Language", registerShort: "Register", back: "← In-person courses",
@@ -64,7 +64,7 @@
       <h4>${esc(day.title)}</h4>
       ${label("h5", t.topics)}<ul>${list(day.topics)}</ul>
       ${label("h5", t.activity)}<p>${esc(day.activity)}</p>
-      <p class="session-portfolio">${label("strong", t.portfolio)}${esc(day.portfolio)}</p>
+      ${day.portfolio ? `<p class="session-portfolio">${label("strong", t.portfolio)}${esc(day.portfolio)}</p>` : ""}
       <details>${label("summary", t.more)}<ul>${list(day.learn)}</ul><table>${day.schedule.map(([time, what]) => `<tr><th scope="row">${esc(time)}</th><td>${esc(what)}</td></tr>`).join("")}</table></details>
     </article>`;
   }

@@ -3,7 +3,7 @@
   "AI Explorers",
   "Education"
  ],
- "intro": "Can learners explain an idea in their own words and apply it to a new example? You’ll use AI to prepare a short lesson, check the sources and interpret anonymous responses. By the end of Week 4, you’ll have a lesson you’ve tried with a colleague and revised using their feedback. No programming experience is required.",
+ "intro": "You’ll prepare a short lesson, check its sources and use sample answers to identify misconceptions. You’ll build a lesson website, a mobile app for reviewing responses and an AI agent that cites course materials. No AI or programming experience is required.",
  "facts": [
   [
    "Author",
@@ -23,7 +23,7 @@
   ],
   [
    "Level",
-   "Beginner with basic chatbot experience"
+   "Beginner"
   ],
   [
    "Who this course is for",
@@ -31,38 +31,42 @@
   ],
   [
    "Learning format",
-   "Demonstrations, hands-on workshops and peer feedback"
+   "Demonstrations, individual practice and self-assessment"
   ],
   [
    "Award",
    "Certificate of Completion"
   ]
  ],
- "project": "Design a ten-minute lesson on a concept that learners often misunderstand. In the class example, ice cream sales and sunburn both rise in summer. Does one cause the other? You’ll use this question to create a worked example, a visual and a short check for understanding.",
+ "project": "Each two-hour class includes a demonstration, guided practice, a five-minute break and an hour of individual project work. You can use the sample data or a project of your own.",
  "outcomes": [
+  "Set up a personal AI assistant and manage what it remembers.",
+  "Save your writing style and build a reusable skill for a recurring task.",
   "Explain which teaching decisions need a lecturer’s judgement.",
   "Write prompts for two levels of prior knowledge.",
   "Check quotations, references and the handling of learner information.",
   "Compare a chatbot and a document assistant on an assigned reading.",
   "Use a chart of anonymous responses to choose what to explain again.",
-  "Teach a short lesson, check a new example and revise your materials."
+  "Rehearse a short lesson, check a new example and revise your materials.",
+  "Build a one-page website and a mobile app without writing code.",
+  "Build an agent, test its limits and extend your system independently."
  ],
  "days": [
   {
-   "title": "Mapping a Teaching Task",
+   "title": "Your Personal Ai Assistant",
    "learn": [
-    "Explain why a chatbot can give a convincing answer that contains a mistake.",
-    "Distinguish what a model learned during training from information it retrieves for a question.",
+    "Install and configure an AI assistant on your computer with guided support.",
+    "Distinguish model knowledge, the current chat, saved memory and source files.",
     "Explain the difference between an analogy and a supported claim."
    ],
    "schedule": [
     [
      "30 min",
-     "Why a plausible explanation can mislead a learner"
+     "Guided installation, sign-in and a first request"
     ],
     [
      "25 min",
-     "Comparing two answers with and without a source"
+     "From a request to a reply with and without a source"
     ],
     [
      "5 min",
@@ -75,20 +79,20 @@
    ],
    "topics": [
     "Machine learning, deep learning and generative AI in everyday applications",
-    "How language models generate text and how much context they can use",
-    "How models break text into tokens, represent meaning with embeddings and use attention",
-    "How retrieval-augmented generation (RAG) brings relevant source material into an answer",
+    "How a language model uses the current chat, saved preferences and retrieved text",
+    "Tokens, embeddings and attention in a language model",
+    "Retrieval-augmented generation (RAG) and the limits of a fluent answer",
     "Open-source, open-weight and proprietary models, and where they run",
-    "Invented facts, bias and outdated information"
+    "How the assistant uses memory, a saved skill and an agent to complete a task"
    ],
-   "activity": "Ask a chatbot why ice cream sales and sunburn increase together. Compare its answer with a short reading on correlation. Underline any claim the reading cannot support. Decide what a learner should be able to explain after ten minutes.",
-   "portfolio": "A concept and its teaching decisions."
+   "activity": "You’ll install the assistant and save a description of the class level. You’ll compare its explanation of a difficult concept with a course reading and identify where learners need an example.",
+   "portfolio": ""
   },
   {
-   "title": "Prompting for Two Levels",
+   "title": "Style and Reusable Skills",
    "learn": [
-    "Write a prompt that states the task, audience, relevant facts and desired format.",
-    "Use examples to improve a draft and identify what information is missing.",
+    "Save your preferred tone, wording and format once in the project instructions.",
+    "Create a reusable AI skill and test it in a new conversation.",
     "Adapt an explanation to two levels without changing its meaning."
    ],
    "schedule": [
@@ -98,7 +102,7 @@
     ],
     [
      "25 min",
-     "How examples and format change an answer"
+     "Saving style rules from two examples of your writing"
     ],
     [
      "5 min",
@@ -106,24 +110,24 @@
     ],
     [
      "60 min",
-     "Draft and test a pair of teaching prompts"
+     "Building a skill and testing it on a second example"
     ]
    ],
    "topics": [
-    "Purpose, audience, context and limits on what the answer may claim",
+    "An AI skill is a saved set of instructions, examples and checks for a recurring task",
     "Prompts with no examples, one example or several examples (few-shot prompting)",
-    "Neutral questions, missing information and unsupported assumptions",
-    "Working with documents, images and bilingual material in stages",
+    "Style rules for tone, terms to avoid, missing facts and the intended reader",
+    "Applying the same instructions to new files, images or bilingual drafts",
     "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
    ],
-   "activity": "Ask for a plain-language explanation for a first-year class and a more precise version for a seminar. Supply one good analogy. Ask a peer to find where the analogy could suggest that one event causes the other.",
-   "portfolio": "Two explanations of one idea."
+   "activity": "You’ll save examples of your teaching style and create a skill for explaining one concept at two levels. You’ll test a second concept and check that the simpler version remains accurate.",
+   "portfolio": ""
   },
   {
    "title": "Academic Sources and Integrity",
    "learn": [
     "Trace a claim to its source and decide whether the evidence supports it.",
-    "Remove unnecessary personal information and recognise suspicious instructions in a file.",
+    "Remove personal details, review saved memory and spot hidden instructions.",
     "Decide what AI assistance to disclose in teaching materials."
    ],
    "schedule": [
@@ -133,7 +137,7 @@
     ],
     [
      "25 min",
-     "Checking evidence, privacy and permission"
+     "Checking sources and correcting or deleting saved details"
     ],
     [
      "5 min",
@@ -148,17 +152,17 @@
     "Hallucinations, fabricated references and misleading quotations",
     "Source quality, publication dates and the difference between evidence and interpretation",
     "Checking calculations, chart labels and translations",
-    "Data minimisation, masking, redaction and the limits of anonymity",
+    "Daily memory updates, masking personal data and removing outdated entries",
     "Indirect prompt injection, where a document contains instructions aimed at the AI",
     "Permission, attribution, bias and responsibility for the finished work"
    ],
-   "activity": "Check two claims and one citation in a sample explanation. Remove identifying details from a fictional assignment. Flag an instruction hidden in the file and write a short statement about how AI helped prepare the lesson.",
-   "portfolio": "A checked reading and disclosure note."
+   "activity": "You’ll verify claims and references in AI-assisted teaching materials, remove identifying details from sample student work and prepare a short disclosure of how AI contributed to the lesson. You’ll correct or delete a saved detail and check the change in a new chat.",
+   "portfolio": ""
   },
   {
    "title": "Choosing Teaching Tools",
    "learn": [
-    "Match a tool to the task and the type of information you can share.",
+    "Choose tools for a website, a mobile app and an agent within your access limits.",
     "Compare two tools fairly using the same prompt, source material and quality criteria.",
     "Choose a tool that lets you check the passage behind an answer."
    ],
@@ -169,7 +173,7 @@
     ],
     [
      "25 min",
-     "Scoring the same task in two tools"
+     "Comparing tools and opening the site and app templates"
     ],
     [
      "5 min",
@@ -181,21 +185,21 @@
     ]
    ],
    "topics": [
-    "Chat, search, research and file analysis within an AI application",
+    "No-code builders for websites, mobile apps and agents, including account limits",
     "Models, apps and application programming interfaces (APIs) that connect software",
     "Data retention, access settings and the use of uploaded material for training",
     "Armenian and English language quality, accessibility and editing time",
     "Published benchmarks and how closely they match your own task",
     "Subscriptions and token charges for input and output, with a worked cost example"
    ],
-   "activity": "Give the same paragraph and question to a general chatbot and NotebookLM. Compare the quotations, Armenian terminology and correction time. Which answer could a learner verify against the reading?",
-   "portfolio": "A tool choice for a specific reading."
+   "activity": "You’ll compare a general chatbot with an AI tool that works from assigned readings. You’ll assess how easily students can verify quotations, how accurately each tool uses Armenian terminology and how much editing is needed. You’ll choose a template for each build and verify preview access.",
+   "portfolio": ""
   },
   {
-   "title": "Analysing Exit Tickets",
+   "title": "Lesson Review App",
    "learn": [
-    "Ask questions about a document and find the passage that supports each answer.",
-    "Organise a small dataset and check the totals independently.",
+    "Turn a checked spreadsheet into a mobile app with a form and list view.",
+    "Validate required fields and check each new entry against the original table.",
     "Choose a chart or table that helps another person understand the result."
    ],
    "schedule": [
@@ -205,7 +209,7 @@
     ],
     [
      "35 min",
-     "Checking a small dataset with spreadsheet formulas"
+     "Checking totals and connecting a spreadsheet to an app"
     ],
     [
      "5 min",
@@ -213,25 +217,25 @@
     ],
     [
      "60 min",
-     "Chart the responses and plan a short explanation"
+     "Building the form and list, then testing them in mobile preview"
     ]
    ],
    "topics": [
     "Matching an exit question to the concept it is meant to test",
-    "Checking quoted passages against the original, including dates and exceptions",
-    "Extracting consistent fields from a document and marking missing information",
+    "Checking sources and choosing a unique ID for each record",
+    "Required fields, input checks and the link between the form and the list",
     "Spotting duplicate records and distinguishing a blank cell from a zero",
     "Counting misconceptions without including unanswered questions",
     "Chart titles, labels and the difference between a count and a percentage"
    ],
-   "activity": "In a spreadsheet of 12 anonymous exit tickets, find a duplicate and a blank response. Count the learners who confuse correlation with cause. Make a chart and choose one example that addresses their mistake.",
-   "portfolio": "A chart and a reteaching priority."
+   "activity": "You’ll chart common misconceptions in anonymous answers. You’ll turn the results table into a mobile app, enter a sample response and check that it appears under the correct topic.",
+   "portfolio": ""
   },
   {
-   "title": "Accessible Teaching Materials",
+   "title": "Lesson Website",
    "learn": [
-    "Adapt the same material for two audiences or formats.",
-    "Use peer feedback to improve clarity and accessibility.",
+    "Build a one-page website with a clear purpose and a working action button.",
+    "Check the layout on a computer and phone, including links and access rights.",
     "Write a question that tests understanding of a new example."
    ],
    "schedule": [
@@ -241,7 +245,7 @@
     ],
     [
      "35 min",
-     "Reviewing an example for clarity and accessibility"
+     "Adapting a website template and linking a form or activity"
     ],
     [
      "5 min",
@@ -249,26 +253,26 @@
     ],
     [
      "60 min",
-     "Create a slide, a handout and a question"
+     "Building the page, adding visuals and testing the mobile layout"
     ]
    ],
    "topics": [
     "One observable learning outcome and an example that illustrates it",
     "Armenian and English wording for dates, conditions and next steps",
     "Writing questions that test whether an idea transfers to a new situation",
-    "Choosing between a chart, an illustration and a short piece of text",
+    "Page structure, links, mobile layout and restricted sharing before publication",
     "Readable labels, image descriptions and permission to reuse material",
     "Giving credit for sources and keeping a short record of AI assistance"
    ],
-   "activity": "Draw one slide showing two trends. Draft a handout that asks what else could explain them. Write three exit questions, including one about a new situation. Ask a colleague to check the diagram labels and the answer guide.",
-   "portfolio": "One slide and a worked example."
+   "activity": "You’ll build a lesson page with a labelled diagram, a worked example and a short exercise. You’ll check the website on a phone and test the link to the activity.",
+   "portfolio": ""
   },
   {
-   "title": "Planning Teacher Review",
+   "title": "Teaching Assistant Agent",
    "learn": [
-    "Map a recurring task from the first request to the final decision.",
+    "Build an AI agent with a defined role, a saved skill and an approved source.",
     "Explain which questions a course assistant could route to a teacher.",
-    "Explain when a proposed AI agent must stop and ask a person to decide."
+    "Limit access and make the agent stop when approval is needed."
    ],
    "schedule": [
     [
@@ -277,7 +281,7 @@
     ],
     [
      "25 min",
-     "A demonstration of rules, agents and human review"
+     "Connecting instructions, a saved skill and a reference file"
     ],
     [
      "5 min",
@@ -285,35 +289,35 @@
     ],
     [
      "60 min",
-     "Map three routes for student questions"
+     "Building an agent and testing routine and exceptional cases"
     ]
    ],
    "topics": [
-    "Triggers, inputs, decisions and outputs in a repeatable process",
+    "Agent role, trigger, permitted tools, memory and expected output",
     "How an agent might find a course reading and cite the correct passage",
     "A teacher’s question, a request for a mark and a source correction",
     "Why a teacher reviews individual feedback and grading decisions",
     "Risk based on possible harm, sensitive information and whether an action can be undone",
     "How to stop the process and continue by hand if information is missing"
    ],
-   "activity": "Sketch how a course assistant might respond to a reading question, an unclear deadline and a request for a personal mark. Walk through all three on paper. Keep the teacher responsible for individual feedback and decisions.",
-   "portfolio": "A route for routine and sensitive questions."
+   "activity": "You’ll build an agent that finds a course passage and uses your teaching skill to explain it. You’ll test how it cites evidence, handles a missing source and refers grading decisions to the teacher.",
+   "portfolio": ""
   },
   {
-   "title": "Peer Teaching Workshop",
+   "title": "Testing and Extending the System",
    "learn": [
-    "Show a partner your project and observe how they use it.",
-    "Identify one unclear point, revise the work and check the result again.",
-    "Explain what your partner’s answer shows about their understanding."
+    "Test your website, mobile app and agent using the same sample case.",
+    "Add a rule or field, retest the result and restore an earlier version.",
+    "Identify signs of understanding and misconceptions in sample answers."
    ],
    "schedule": [
     [
      "20 min",
-     "Agreeing on evidence of understanding"
+     "Defining the criteria for a successful answer"
     ],
     [
      "35 min",
-     "Paired practice with feedback on the first attempt"
+     "Testing a sample entry from the site through to the agent"
     ],
     [
      "5 min",
@@ -321,34 +325,34 @@
     ],
     [
      "60 min",
-     "Teach, observe and revise a ten-minute lesson"
+     "Adding a feature, repeating the tests and saving a version"
     ]
    ],
    "topics": [
-    "A clear goal for the person trying your project",
-    "Recording the response before explaining what you intended",
+    "Setting a clear goal for each test",
+    "Passing sample data between tools by copy or export and verifying the result",
     "Tracing a mistake to the source, the prompt or a missing instruction",
     "Checking your revision with a new example",
     "A short handover note for the next person who uses your work",
-    "Deciding which parts of your approach to keep or revise"
+    "Saving a working version, restoring it and planning the next improvement"
    ],
-   "activity": "Teach the ten-minute lesson to a partner. Ask them to explain why umbrella sales and wet streets rise together. Use their answer to revise the activity, then test a different example. Note what you would reteach before the next class.",
-   "portfolio": "A revised lesson and three exit questions."
+   "activity": "You’ll rehearse the lesson from your site and log a sample misconception in the app. You’ll adapt the agent’s explanation skill, test a new example and revise your lesson and exit questions.",
+   "portfolio": ""
   }
  ],
  "resources": [
-  "AI reference materials, an Armenian–English glossary and further reading",
+  "AI reference materials, an Armenian-English glossary and further reading",
   "A reading excerpt, sample learner responses and an exit ticket template",
   "Checklists for verifying sources, protecting data and reviewing copyright",
   "A tool comparison sheet, benchmark guide and token cost worksheet",
-  "A lesson outline, a peer observation sheet and a guide to acknowledging AI help",
-  "A workflow diagram and a record sheet for peer feedback"
+  "A lesson outline, a self-assessment checklist and a guide to acknowledging AI help",
+  "Website and app templates, an agent setup sheet and a test log"
  ],
  "needs": [
-  "A computer with internet access, individually or shared with a partner.",
+  "An internet-connected computer. A phone or mobile preview is useful for testing.",
   "A chatbot, NotebookLM or a similar document tool, and Sheets or Excel.",
   "PowerPoint, Canva or another slide editor. You can use the supplied sample topic.",
-  "A folder for your project files and notes."
+  "Access to site, mobile app and agent builders. You can work in private preview."
  ],
  "certificate": "You’ll receive a Certificate of Completion at the end of the course. There is no exam or numerical grade."
 }

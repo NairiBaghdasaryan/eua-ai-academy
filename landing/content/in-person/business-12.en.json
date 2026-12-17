@@ -38,7 +38,7 @@
    "Certificate of Completion"
   ]
  ],
- "project": "A tutor is considering a paid trial lesson for working adults. Explore what customers already do, create a simple offer and give potential users a way to request a trial. Build a follow-up process that helps a person decide what to do next. You may use your own venture or the class case.",
+ "project": "Each two-hour session includes a five-minute break and an hour of project work. You can use the class case or approved material of your own. The workshops use sample accounts or simulations for messaging. Equivalent tools are welcome.",
  "outcomes": [
   "Test a customer problem with interviews and build a small service prototype.",
   "Create a reusable AI skill and verify its output against approved sources.",
@@ -82,7 +82,7 @@
     "Invented facts, bias and outdated information"
    ],
    "activity": "Follow a potential customer from an initial question to a trial lesson. Mark what a chatbot can draft, what needs a current price list and where a person must confirm availability.",
-   "portfolio": "Customer journey with a list of assumptions."
+   "portfolio": ""
   },
   {
    "title": "Prompts for Customer Interviews",
@@ -117,7 +117,7 @@
     "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
    ],
    "activity": "Rewrite a leading question as a neutral question about a past purchase. Try it with a partner. Ask AI to group the notes, preserving exact quotes and leaving unanswered questions open.",
-   "portfolio": "Interview script and a reusable analysis prompt."
+   "portfolio": ""
   },
   {
    "title": "Checking Market Evidence",
@@ -153,7 +153,7 @@
     "Permission, attribution, bias and academic integrity"
    ],
    "activity": "Verify two claims in a generated market summary against primary sources. Label the geography and date of each figure. Remove private details from sample interview notes and flag invented customer quotes.",
-   "portfolio": "Market evidence sheet and open research questions."
+   "portfolio": ""
   },
   {
    "title": "Choosing a Startup Toolkit",
@@ -189,7 +189,7 @@
     "Subscriptions and token charges for input and output, with a worked cost example"
    ],
    "activity": "Compare two assistants on the same Armenian and English enquiry. Estimate review time and the cost of 40 replies. Choose a small toolkit that fits a first pilot.",
-   "portfolio": "Tool shortlist and monthly budget."
+   "portfolio": ""
   },
   {
    "title": "From Enquiries to Bookings",

@@ -3,7 +3,7 @@
   "AI Explorers",
   "Administration and Operations"
  ],
- "intro": "A colleague asks for a room, the calendar shows a conflict and the manager wants an update. You’ll practise turning scattered messages into a checked request register, a concise report and a clear handover. You can use the resulting templates at your own desk. No programming experience is required.",
+ "intro": "You’ll turn incoming requests into a checked register and a management brief. You’ll build a service website, a mobile app for tracking requests and an AI agent that flags cases needing approval. No AI or programming experience is required.",
  "facts": [
   [
    "Author",
@@ -23,7 +23,7 @@
   ],
   [
    "Level",
-   "Beginner with basic chatbot experience"
+   "Beginner"
   ],
   [
    "Who this course is for",
@@ -31,38 +31,42 @@
   ],
   [
    "Learning format",
-   "Demonstrations, hands-on workshops and peer feedback"
+   "Demonstrations, individual practice and self-assessment"
   ],
   [
    "Award",
    "Certificate of Completion"
   ]
  ],
- "project": "Manage a fictional week of meeting room requests. One request arrives twice, another lacks a date and two teams want the same room. You’ll use AI to draft responses and find missing information, then check every proposed decision against the register and the office rules.",
+ "project": "Each two-hour class includes a demonstration, guided practice, a five-minute break and an hour of individual project work. You can use the sample data or a project of your own.",
  "outcomes": [
+  "Set up a personal AI assistant and manage what it remembers.",
+  "Save your writing style and build a reusable skill for a recurring task.",
   "Separate routine drafting from decisions that require authorisation.",
   "Turn meeting notes into a list of actions with owners and due dates.",
   "Remove unnecessary details and check policy references.",
   "Compare two assistants on accuracy, privacy and editing time.",
   "Clean a register, calculate a backlog and write a management brief.",
-  "Give another colleague a procedure for resolving three common exceptions."
+  "Document how to resolve three common exceptions.",
+  "Build a one-page website and a mobile app without writing code.",
+  "Build an agent, test its limits and extend your system independently."
  ],
  "days": [
   {
-   "title": "Mapping Office Requests",
+   "title": "Your Personal Ai Assistant",
    "learn": [
-    "Explain why a chatbot can give a convincing answer that contains a mistake.",
-    "Distinguish what a model learned during training from information it retrieves for a question.",
+    "Install and configure an AI assistant on your computer with guided support.",
+    "Distinguish model knowledge, the current chat, saved memory and source files.",
     "Identify who may authorise a room booking."
    ],
    "schedule": [
     [
      "30 min",
-     "Where an office policy ends and a booking record begins"
+     "Guided installation, sign-in and a first request"
     ],
     [
      "25 min",
-     "Comparing two answers with and without a source"
+     "From a request to a reply with and without a source"
     ],
     [
      "5 min",
@@ -75,20 +79,20 @@
    ],
    "topics": [
     "Machine learning, deep learning and generative AI in everyday applications",
-    "How language models generate text and how much context they can use",
-    "How models break text into tokens, represent meaning with embeddings and use attention",
-    "How retrieval-augmented generation (RAG) brings relevant source material into an answer",
+    "How a language model uses the current chat, saved preferences and retrieved text",
+    "Tokens, embeddings and attention in a language model",
+    "Retrieval-augmented generation (RAG) and the limits of a fluent answer",
     "Open-source, open-weight and proprietary models, and where they run",
-    "Invented facts, bias and outdated information"
+    "How the assistant uses memory, a saved skill and an agent to complete a task"
    ],
-   "activity": "Follow a room request from receipt to confirmation. Give the chatbot a general office policy, then add the fictional calendar. Compare the answers. Identify the record that proves availability and the person who can approve the room.",
-   "portfolio": "An owner for each decision."
+   "activity": "You’ll install the assistant and save the office’s preferred date format. You’ll map a room request, check the proposed response against a calendar and identify which decisions require approval.",
+   "portfolio": ""
   },
   {
-   "title": "Minutes and Follow-up Emails",
+   "title": "Style and Reusable Skills",
    "learn": [
-    "Write a prompt that states the task, audience, relevant facts and desired format.",
-    "Use examples to improve a draft and identify what information is missing.",
+    "Save your preferred tone, wording and format once in the project instructions.",
+    "Create a reusable AI skill and test it in a new conversation.",
     "Flag tasks for which no owner or deadline was agreed."
    ],
    "schedule": [
@@ -98,7 +102,7 @@
     ],
     [
      "25 min",
-     "How examples and format change an answer"
+     "Saving style rules from two examples of your writing"
     ],
     [
      "5 min",
@@ -106,24 +110,24 @@
     ],
     [
      "60 min",
-     "Draft minutes and a follow-up message"
+     "Building a skill and testing it on a second example"
     ]
    ],
    "topics": [
-    "Purpose, audience, context and limits on what the answer may claim",
+    "An AI skill is a saved set of instructions, examples and checks for a recurring task",
     "Prompts with no examples, one example or several examples (few-shot prompting)",
-    "Neutral questions, missing information and unsupported assumptions",
-    "Working with documents, images and bilingual material in stages",
+    "Style rules for tone, terms to avoid, missing facts and the intended reader",
+    "Applying the same instructions to new files, images or bilingual drafts",
     "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
    ],
-   "activity": "Turn sample meeting notes into a table of actions, owners and deadlines. One action has no owner. Ask the assistant to mark the gap and draft a follow-up email. Compare this draft with one produced without the table.",
-   "portfolio": "Actions with dates and owners."
+   "activity": "You’ll save your office writing conventions and build a skill for turning minutes into actions and a follow-up email. You’ll test a second set of notes for missing deadlines or responsibilities.",
+   "portfolio": ""
   },
   {
    "title": "Confidentiality and Accuracy",
    "learn": [
     "Trace a claim to its source and decide whether the evidence supports it.",
-    "Remove unnecessary personal information and recognise suspicious instructions in a file.",
+    "Remove personal details, review saved memory and spot hidden instructions.",
     "Check dates and references before drafting a confirmation."
    ],
    "schedule": [
@@ -133,7 +137,7 @@
     ],
     [
      "25 min",
-     "Checking evidence, privacy and permission"
+     "Checking sources and correcting or deleting saved details"
     ],
     [
      "5 min",
@@ -148,17 +152,17 @@
     "Hallucinations, fabricated references and misleading quotations",
     "Source quality, publication dates and the difference between evidence and interpretation",
     "Checking calculations, chart labels and translations",
-    "Data minimisation, masking, redaction and the limits of anonymity",
+    "Daily memory updates, masking personal data and removing outdated entries",
     "Indirect prompt injection, where a document contains instructions aimed at the AI",
     "Permission, attribution, bias and responsibility for the finished work"
    ],
-   "activity": "Remove private contact details from a sample request. Compare the date in the email with the register, check the booking rule and flag a misleading instruction inside an attachment. Decide whether a confirmation is justified.",
-   "portfolio": "A redacted request and a policy reference."
+   "activity": "You’ll remove confidential details from an incoming request, verify key facts against office records and identify misleading instructions in attachments. You’ll use the relevant policy to decide whether the request can be confirmed. You’ll correct or delete a saved detail and check the change in a new chat.",
+   "portfolio": ""
   },
   {
    "title": "Comparing Office Assistants",
    "learn": [
-    "Match a tool to the task and the type of information you can share.",
+    "Choose tools for a website, a mobile app and an agent within your access limits.",
     "Compare two tools fairly using the same prompt, source material and quality criteria.",
     "Estimate review time for a recurring administrative task."
    ],
@@ -169,7 +173,7 @@
     ],
     [
      "25 min",
-     "Scoring the same task in two tools"
+     "Comparing tools and opening the site and app templates"
     ],
     [
      "5 min",
@@ -181,21 +185,21 @@
     ]
    ],
    "topics": [
-    "Chat, search, research and file analysis within an AI application",
+    "No-code builders for websites, mobile apps and agents, including account limits",
     "Models, apps and application programming interfaces (APIs) that connect software",
     "Data retention, access settings and the use of uploaded material for training",
     "Armenian and English language quality, accessibility and editing time",
     "Published benchmarks and how closely they match your own task",
     "Subscriptions and token charges for input and output, with a worked cost example"
    ],
-   "activity": "Use the same set of meeting notes with two assistants. Count missed tasks, invented deadlines and incorrect owners. Include your correction time and any sample subscription costs in a recommendation for the office.",
-   "portfolio": "A cost and accuracy comparison."
+   "activity": "You’ll compare how two AI assistants extract tasks, deadlines and responsibilities from meeting notes. You’ll weigh accuracy, correction time and subscription costs when recommending a tool for your team. You’ll choose a template for each build and verify preview access.",
+   "portfolio": ""
   },
   {
-   "title": "Cleaning a Request Register",
+   "title": "Request Tracking App",
    "learn": [
-    "Ask questions about a document and find the passage that supports each answer.",
-    "Organise a small dataset and check the totals independently.",
+    "Turn a checked spreadsheet into a mobile app with a form and list view.",
+    "Validate required fields and check each new entry against the original table.",
     "Choose a chart or table that helps another person understand the result."
    ],
    "schedule": [
@@ -205,7 +209,7 @@
     ],
     [
      "35 min",
-     "Checking a small dataset with spreadsheet formulas"
+     "Checking totals and connecting a spreadsheet to an app"
     ],
     [
      "5 min",
@@ -213,25 +217,25 @@
     ],
     [
      "60 min",
-     "Clean a register and summarise the backlog"
+     "Building the form and list, then testing them in mobile preview"
     ]
    ],
    "topics": [
     "Comparing form fields with the office request policy",
-    "Checking quoted passages against the original, including dates and exceptions",
-    "Extracting consistent fields from a document and marking missing information",
+    "Checking sources and choosing a unique ID for each record",
+    "Required fields, input checks and the link between the form and the list",
     "Spotting duplicate records and distinguishing a blank cell from a zero",
     "Counting unresolved cases by team and identifying missing owners",
     "Chart titles, labels and the difference between a count and a percentage"
    ],
-   "activity": "Clean a register of 12 requests in Excel or Sheets. One ID appears twice, one request has no owner and two overlap. Count open cases by team and check the total against the original messages.",
-   "portfolio": "A clean list and workload chart."
+   "activity": "You’ll clean a request register and chart outstanding cases by team. You’ll build a mobile app from the register, enter a sample request and verify the recorded owner and status.",
+   "portfolio": ""
   },
   {
-   "title": "Writing a Management Brief",
+   "title": "Office Service Website",
    "learn": [
-    "Adapt the same material for two audiences or formats.",
-    "Use peer feedback to improve clarity and accessibility.",
+    "Build a one-page website with a clear purpose and a working action button.",
+    "Check the layout on a computer and phone, including links and access rights.",
     "Write an update that tells a manager which decision is needed."
    ],
    "schedule": [
@@ -241,7 +245,7 @@
     ],
     [
      "35 min",
-     "Reviewing an example for clarity and accessibility"
+     "Adapting a website template and linking a form or activity"
     ],
     [
      "5 min",
@@ -249,26 +253,26 @@
     ],
     [
      "60 min",
-     "Write an update and test it with a colleague"
+     "Building the page, adding visuals and testing the mobile layout"
     ]
    ],
    "topics": [
     "Decision summaries for managers and clear follow-up for colleagues",
     "Armenian and English wording for dates, conditions and next steps",
     "A one-page report with a recommendation, an owner and a due date",
-    "Choosing between a chart, an illustration and a short piece of text",
+    "Page structure, links, mobile layout and restricted sharing before publication",
     "Readable labels, image descriptions and permission to reuse material",
     "Giving credit for sources and keeping a short record of AI assistance"
    ],
-   "activity": "Prepare a one-page brief in Word using the workload chart. Draft a short email in Armenian and English about the scheduling conflict. Ask a colleague to identify the required decision and its deadline from the first paragraph.",
-   "portfolio": "A one-page update and bilingual email."
+   "activity": "You’ll build a website explaining how to request a room and test the form link on a phone. You’ll use a workload chart to prepare a brief for management and a bilingual update.",
+   "portfolio": ""
   },
   {
-   "title": "Approvals and Exceptions",
+   "title": "Request Routing Agent",
    "learn": [
-    "Map a recurring task from the first request to the final decision.",
+    "Build an AI agent with a defined role, a saved skill and an approved source.",
     "Explain which routing decisions follow an office rule.",
-    "Explain when a proposed AI agent must stop and ask a person to decide."
+    "Limit access and make the agent stop when approval is needed."
    ],
    "schedule": [
     [
@@ -277,7 +281,7 @@
     ],
     [
      "25 min",
-     "A demonstration of rules, agents and human review"
+     "Connecting instructions, a saved skill and a reference file"
     ],
     [
      "5 min",
@@ -285,35 +289,35 @@
     ],
     [
      "60 min",
-     "Map approval, refusal and missing details"
+     "Building an agent and testing routine and exceptional cases"
     ]
    ],
    "topics": [
-    "Triggers, inputs, decisions and outputs in a repeatable process",
+    "Agent role, trigger, permitted tools, memory and expected output",
     "How an agent might check an approved room directory",
     "An incomplete request, a duplicate and a room conflict",
     "Why a coordinator must approve a final booking",
     "Risk based on possible harm, sensitive information and whether an action can be undone",
     "How to stop the process and continue by hand if information is missing"
    ],
-   "activity": "Map the route from submission to a checked reply. Try a missing date, a repeated ID and a room conflict. Mark when to ask for clarification, when to stop and who can approve an alternative.",
-   "portfolio": "A route for incomplete or conflicting cases."
+   "activity": "You’ll build an agent that checks an office register and drafts a response using your writing rules. You’ll verify that missing dates, duplicate requests and room conflicts trigger a review before approval.",
+   "portfolio": ""
   },
   {
-   "title": "Handover Workshop",
+   "title": "Testing and Extending the System",
    "learn": [
-    "Show a partner your project and observe how they use it.",
-    "Identify one unclear point, revise the work and check the result again.",
-    "Test whether a colleague can complete the process from your guide."
+    "Test your website, mobile app and agent using the same sample case.",
+    "Add a rule or field, retest the result and restore an earlier version.",
+    "Verify that your guide covers each step needed to resolve exceptions."
    ],
    "schedule": [
     [
      "20 min",
-     "What a colleague needs during a handover"
+     "Essential information for a clear handover"
     ],
     [
      "35 min",
-     "Paired practice with feedback on the first attempt"
+     "Testing a sample entry from the site through to the agent"
     ],
     [
      "5 min",
@@ -321,19 +325,19 @@
     ],
     [
      "60 min",
-     "Process three cases and revise the desk guide"
+     "Adding a feature, repeating the tests and saving a version"
     ]
    ],
    "topics": [
-    "A clear goal for the person trying your project",
-    "Recording the response before explaining what you intended",
+    "Setting a clear goal for each test",
+    "Passing sample data between tools by copy or export and verifying the result",
     "Tracing a mistake to the source, the prompt or a missing instruction",
     "Checking your revision with a new example",
     "A short handover note for the next person who uses your work",
-    "Deciding which parts of your approach to keep or revise"
+    "Saving a working version, restoring it and planning the next improvement"
    ],
-   "activity": "Give a colleague your register and a one-page desk guide. Have them handle three fresh requests without verbal advice. Compare the expected and actual decisions, fix one unclear instruction and rerun the difficult case.",
-   "portfolio": "A procedure tested by a colleague."
+   "activity": "You’ll follow the website instructions and log three sample requests in the app. You’ll check the agent’s decisions, add a rule for overlapping bookings and retest it before updating your handover guide.",
+   "portfolio": ""
   }
  ],
  "resources": [
@@ -342,13 +346,13 @@
   "Checklists for verifying sources, protecting data and reviewing copyright",
   "A tool comparison sheet, benchmark guide and token cost worksheet",
   "A handover template, a decision log and a one-page management brief outline",
-  "A workflow diagram and a record sheet for peer feedback"
+  "Website and app templates, an agent setup sheet and a test log"
  ],
  "needs": [
-  "A computer with internet access, individually or shared with a partner.",
+  "An internet-connected computer. A phone or mobile preview is useful for testing.",
   "A chatbot, a second approved assistant and Excel or Google Sheets.",
   "A word processor and a practice email draft. Leave real staff and client data out.",
-  "A folder for your project files and notes."
+  "Access to site, mobile app and agent builders. You can work in private preview."
  ],
  "certificate": "You’ll receive a Certificate of Completion at the end of the course. There is no exam or numerical grade."
 }

@@ -1,114 +1,168 @@
 {
  "title": "MBA in Artificial Intelligence",
- "subtitle": "Proposed curriculum for one academic year",
- "intro": "This MBA prepares managers and founders to make decisions like this. Each student takes one business problem from an initial diagnosis through a supervised pilot to an individual thesis and oral defense.",
+ "subtitle": "EUROPEAN UNIVERSITY OF ARMENIA     /     REVISED CURRICULUM     /     ACADEMIC REVIEW",
+ "intro": "A Yerevan service company can afford one major investment. Should it hire another adviser, simplify its forms or build a bilingual AI assistant? To make a credible recommendation, a manager needs to understand the accounts, the work people actually do and the errors the system might make.",
  "facts": {
   "Duration": "12 months of full-time, in-person study in Yerevan. Two semesters of 30 ECTS each, with 40 active weeks.",
-  "Curriculum": "Nine required management and AI courses, one elective, two research modules and an applied master’s thesis.",
+  "Curriculum": "Eight required courses, one elective, two research modules and an applied master’s thesis.",
   "Choice": "Students develop a new venture or lead change in an existing organization. Both options require financial and operational evidence.",
   "Workload": "1,800 academic hours, including 600 hours of scheduled teaching, supervision and assessment."
  },
  "sections": [
   {
+   "title": "What six business schools teach",
+   "paragraphs": [
+    "Three one-year MBAs inform the pace of study. Three further programs inform the AI content. The comparisons below use official curricula. The links open the relevant university pages.",
+    "INSEAD organizes the year into five eight-week periods, with a management core, electives and a final simulation. EUA would use short, paired courses and two review periods so students can defend decisions across subjects.",
+    "Cornell University  •  Johnson Cornell Tech MBA",
+    "Cornell’s one-year technology MBA brings students from different disciplines together in Studio. EUA teams would build a prototype for a business problem, while each student would investigate a distinct question.",
+    "NYU Stern  •  Andre Koo Technology and Entrepreneurship MBA",
+    "Stern places Building with AI and Foundations of AI Agents alongside management study. EUA students would first evaluate a model, then build an agent with permission limits and a measurable cost per task.",
+    "Northwestern University  •  Kellogg and McCormick MBAi",
+    "This longer program combines management, technical and integrated courses, an internship and a product lab. EUA would pair faculty in operations and AI for a common project and reserve credit for field research."
+   ]
+  },
+  {
+   "title": "Academic basis for the proposed degree",
+   "paragraphs": [
+    "The working title is Master of Business Administration in Artificial Intelligence. The first decision for EUA is whether this award can be offered as a distinct 60-credit program under the rules for the intended intake.",
+    "Armenia  •  Law on Higher Education and Science",
+    "Article 10, parts 14–15, gives a range of 60–120 credits for a master’s program and 25–30 hours of work per credit. Article 11, part 1, point 2, provides for final attestation at the second level. Program approval is a separate question.",
+    "European Commission  •  ECTS guidance",
+    "The European Credit Transfer and Accumulation System equates 60 credits to a full year of study. The Commission describes 90 or 120 credits as typical for a master’s degree. Recognition abroad should be checked for each intended use.",
+    "EUA  •  Full time workload and degree requirements, sections 4.1 and 4.3",
+    "The published text specifies 30 credits per full-time semester and 120 for a full master’s. Section 4.1.3 relates 45 academic hours to 1.5 credits. The plan uses that ratio of 30 academic hours per credit.",
+    "EUA  •  Components of the master’s degree, section 5.1.5"
+   ]
+  },
+  {
    "title": "Who the MBA prepares",
    "paragraphs": [
     "The intended cohort includes managers, founders, analysts and technical specialists moving into business leadership. A graduate should be able to manage an AI product, direct process improvement or evaluate a venture investment.",
-    "A recognized bachelor’s degree or equivalent and preferably two years of professional experience. Evidence of running a venture or leading a substantial project may demonstrate readiness. The admissions panel would check prior study and language proficiency against the approved entry rules.",
-    "Applicants interpret a small profit statement, explain a misleading chart and describe a decision they have owned. Those needing practice receive a short preparatory exercise in spreadsheets, percentages and probability. Prior programming experience is optional.",
-    "Plan for Armenian instruction with English technical readings and bilingual cases. Confirm the formal language of teaching and assessment. Provide sample datasets and institution-managed tools for students without employer access."
+    "Applicants should hold a recognized bachelor’s degree or equivalent and preferably have two years of professional experience. Evidence of running a venture or leading a substantial project may demonstrate readiness. The admissions panel would check prior study and language proficiency against the approved entry rules.",
+    "Applicants interpret a small profit statement, explain a misleading chart and describe a decision they have owned. Those needing practice receive a short preparatory exercise in spreadsheets, percentages and probability. No coding experience is assumed. Python is compulsory from the first week.",
+    "Plan for Armenian instruction with English technical readings and bilingual cases. Confirm the formal language of teaching and assessment. Provide a managed lab environment and sample data for students without employer access."
    ]
   },
   {
    "title": "Courses and student workload",
    "paragraphs": [
-    "Each student completes ten taught courses worth four credits each. Course 10 is a choice between two options. Research and the thesis account for the remaining 20 credits. All hours below are academic hours.",
-    "Guided hours cover classes, labs, supervised project studios and assessment. Independent study includes preparation, fieldwork, analysis and writing. Group studios account for most scheduled project hours. Individual supervision is a smaller part of that allocation.",
-    "The Study column shows independent hours. The two semesters share the same workload of 900 hours each. The proposed academic calendar uses 20 active weeks per semester at 45 academic hours per week. The final calendar must specify breaks and the duration of an academic hour."
+    "Each student completes the eight required courses and chooses either 09A or 09B. The table counts the elective once. Guided hours include teaching, supervised practice and assessment. Independent study includes analysis, reading and project work.",
+    "Business management and strategy account for 12 credits. Python and analytics carry 10, machine learning and generative AI carry 10, and automation carries 6. Both four-credit electives cover entrepreneurship and innovation.",
+    "The remaining 18 credits cover research design and fieldwork (8) and the thesis with oral defense (10). At 30 academic hours per credit, the year includes 600 guided hours and 1,200 hours of independent study."
    ]
   },
   {
    "title": "The year month by month",
    "paragraphs": [
-    "The calendar assumes a September intake. Week numbers count active study weeks only. Each row identifies the decision students make and the evidence they bring to class. Semester one ends in February and semester two in August.",
-    "The remaining calendar weeks allow for holidays, reading breaks and the interval between semesters. Approval of exact dates rests with EUA."
+    "A September intake is assumed. Numbers refer to active study weeks. The semesters end in February and August. EUA would set the exact dates, breaks and duration of each academic hour.",
+    "Courses 02 and 04 prepare students for 06. Course 07 develops the model evaluation and governance skills needed for 08. The elective runs alongside 07 so that students enter the automation lab with a defined user and business problem."
    ]
   },
   {
-   "title": "How a study week works",
+   "title": "How the weeks fit together",
    "paragraphs": [
-    "In the first 18 weeks students take two courses together, changing the pair every six weeks. The same pattern continues for the first 12 weeks of semester two. Research runs alongside both pairs of courses and continues during the thesis period.",
-    "A course has two three-hour meetings per week. The first develops the method through a case. The second applies it in a lab, negotiation or decision review. The taught course pages group the twelve meetings into three two-week stages, each with a specific output.",
-    "Students can use a common case across courses. Each assessment answers a different question. Previously marked work earns no additional credit."
+    "Each active week has 15 guided and 30 independent academic hours. Paired courses share a business case. The technical course produces evidence the management course uses to make a decision. Each assignment receives credit once.",
+    "A lecturer demonstrates one task. Students repeat it with a changed input, investigate a failure and explain the business effect. In the intensive lab, five three-hour sessions each week cover design, construction, testing, review and demonstration.",
+    "Each student keeps a versioned project folder with code, source notes, test cases and a short record of permitted AI assistance. A classmate must be able to reproduce the main result."
+   ]
+  },
+  {
+   "title": "Why higher sales can hide a loss of profit",
+   "paragraphs": [
+    "A retailer opened a second sales channel. The director wants to know whether to extend its promotion. The four rows below summarize the class dataset. All amounts are in thousands of AMD. Costs here include only the direct cost of the goods sold.",
+    "In Python, load the transaction file into a pandas DataFrame called orders. The columns are month, channel, sales and cost. Verify that there are no missing amounts before aggregating the records.",
+    "import pandas as pd\norders = pd.read_csv(\"orders.csv\")\nassert orders[[\"sales\", \"cost\"]].notna().all().all()\nm = orders.groupby(\"month\")[[\"sales\", \"cost\"]].sum()\nm[\"profit\"] = m[\"sales\"] - m[\"cost\"]\nm[\"margin\"] = m[\"profit\"] / m[\"sales\"].replace(0, float(\"nan\"))",
+    "Import the file as Orders in Power BI. Create these two DAX measures, then filter by month and compare the results with Python. Display Margin as a percentage.",
+    "Gross Profit = SUM(Orders[sales]) - SUM(Orders[cost])\nMargin = DIVIDE([Gross Profit], SUM(Orders[sales]))",
+    "Sales rose by 20%, but gross profit fell by AMD 40,000. The share of sales made online increased from 20% to 50%. Neither channel changed its margin. A simple average of 40% and 10% would incorrectly report a 25% margin in both months.",
+    "Show channel sales in stacked columns and gross profit in an adjacent chart. Ask whether the promotion shifted existing store purchases online. The two months alone cannot establish that cause."
+   ]
+  },
+  {
+   "title": "The investment case for an AI assistant",
+   "paragraphs": [
+    "A fictional Yerevan service desk handles 4,000 inquiries monthly. Management wants faster replies in Armenian and English. The alternative to an AI draft is a revised set of approved response templates. All figures below are illustrative.",
+    "Reviewers compare the two methods on 200 matched cases, with 100 in each language. Different staff assess each version of a case. The exercise includes correction time and counts only material errors remaining after review.",
+    "At 4,000 inquiries, a saving of three minutes each releases 200 staff hours per month. At AMD 3,000 per hour, that capacity is worth up to AMD 600,000. Net of software, the potential monthly benefit is AMD 360,000 before setup and error costs.",
+    "With a one-time setup cost of AMD 1,080,000, simple payback would be three months if all released capacity had cash value. If only 25% replaces paid overtime, monthly cash savings fall to AMD 150,000. Software then costs AMD 90,000 more than the cash saved each month.",
+    "The pilot required at most two material errors per 100 cases in each language. The Armenian sample fails that condition. Keep templates in use, inspect the four failures and retest with fresh cases. The sample is too small to establish a stable difference between languages.",
+    "Before funding expansion, verify that at least 80 hours of monthly paid work can be avoided or redeployed at equivalent measurable value. That covers software alone. Setup, maintenance and residual errors raise the threshold.",
+    "Would the investment still make sense if management valued shorter queues but could not reduce overtime? Specify the evidence needed to price that benefit."
    ]
   },
   {
    "title": "Assessment and independent work",
    "paragraphs": [
     "The proposed assessment model combines individual analysis, observed group work and oral questioning. Faculty would use EUA’s approved grading scale, pass thresholds, reassessment rules and appeals process.",
-    "Pass all nine required courses, one elective, R1 and R2. Submit and pass the individual thesis and oral defense under the approved rules for final attestation. A well-supported decision to abandon a project can earn full marks.",
-    "Each brief identifies the work students must complete unaided. Where AI use is allowed, students submit a short record of the tool, task, relevant output, checks performed and edits made. Students must be able to explain every figure and reproduce a selected result.",
+    "Pass all eight required courses, one elective, R1 and R2. Submit and pass the individual thesis and oral defense under the approved rules for final attestation. A well-supported decision to abandon a project can earn full marks.",
+    "Students must independently correct a Python error, explain a SQL join and verify a dashboard calculation. Where AI use is allowed, students submit a short record of the tool, task, relevant output, checks performed and edits made. Students must be able to explain every figure and reproduce a selected result.",
     "Supervisors check source citations and inspect a sample of underlying records. Students use approved tools and data only. Confidential or personal records stay outside public model services. Invented interview evidence is unacceptable.",
     "Before marking, faculty score two sample submissions and agree on the evidence expected. A second reader reviews borderline decisions and all theses. Record reasons for major differences and resolve them through the approved moderation process.",
     "A supervisor may advise on methodology. Final grading rests with the appointed assessors. An external sponsor may comment on usefulness without controlling the academic mark."
+   ]
+  },
+  {
+   "title": "Decisions before the first intake",
+   "paragraphs": [
+    "The planning assumption is a pilot cohort of 24 students. Six teams of four can share workshop cases. Each of the 24 candidates needs a distinct thesis question, a named supervisor and an independent reader.",
+    "Divide fixed annual costs by net tuition per student after variable costs and round up to the next whole student. If the result exceeds the approved capacity, review costs or funding before opening enrollment. Include the cost of running a small elective section.",
+    "Review completion by module, actual student hours, prototype reliability, thesis quality and reported workplace use six months after graduation. Revisit the reading lists, tool choices and admissions diagnostic before the next cohort."
    ]
   }
  ],
  "courses": [
   {
-   "title": "Accounting and Managerial Economics",
-   "summary": "Why can a profitable business run short of cash? Students trace a transaction through the accounts, separate avoidable costs from allocated overhead and explain how a change in price affects demand and margin. A Yerevan training company receives prepaid tuition in September but pays instructors through May. A vendor offers automated tutoring at a flat annual fee. Determine which costs would disapp"
+   "title": "Accounting, Economics and Corporate Finance",
+   "summary": "When can a profitable investment leave a company short of cash? Students read the accounts of a small business, model its financing needs and compare hiring staff, buying software and redesigning a process. A training provider is considering an AI tutoring service. Price the support time it would require. Separate payroll savings from time instructors could spend on higher-value teaching and recommend a funding limit"
   },
   {
-   "title": "Data Analysis for Business Decisions",
-   "summary": "Which business figures can a manager trust? Students turn an ambiguous management question into a measurable outcome, build a reliable dataset and distinguish a plausible explanation from a causal claim. A clinic reports fewer missed appointments after introducing reminders. Its busiest location began offering Saturday hours in the same month. Use synthetic records to estimate the change and expla"
-  },
-  {
-   "title": "Corporate Finance and Investment",
-   "summary": "When does an AI investment earn its cost of capital? Students forecast incremental cash flow, discount risky returns and negotiate a funding decision that can be revised when pilot evidence arrives. A distributor wants to automate invoice matching. The supplier quotes a low cost per page but ignores the work needed to resolve exceptions. Students estimate the monthly cost in Armenian dram (AMD) an"
-  },
-  {
-   "title": "Machine Learning for Managers",
-   "summary": "What does a model error cost the business? Students distinguish prediction from generation, compare a model with a simple rule and choose a threshold that reflects capacity, costs and customer consequences. A retailer can contact only 100 customers a week. A vendor claims 95% accuracy at detecting likely cancellations. Students establish the cancellation rate, check the value of a correct interven"
+   "title": "Python and Data Management for Business",
+   "summary": "Can a colleague run your report next month without your help? Students write Python from the first lesson. By week six they can combine files, query a database and reconcile an automated report against the accounts. Build a monthly sales report with a clean transaction table, a file of rejected rows and an Excel summary. Verify that SQL and pandas agree. A peer runs the script on a second month with a changed column "
   },
   {
    "title": "Marketing and Customer Strategy",
-   "summary": "Who will pay for the proposed service and why? Students identify the customer, buyer and user, estimate the size of a reachable market and test whether an AI feature changes a purchasing decision. A guesthouse network is considering an AI itinerary service for visitors. The team compares interest from travelers with willingness to pay among hotel owners. It checks whether a high click rate transla"
+   "summary": "Which customers are worth acquiring at the proposed price? Students identify who pays, who uses the service and what would cause either person to switch. They combine customer interviews with evidence from the analytics lab. A guesthouse network wants to offer personalized itineraries. Compare travelers’ stated interest with what a hotel owner might pay. Prepare a sales pitch, a demand estimate and a test that distin"
   },
   {
-   "title": "Leadership and Organizational Behavior",
-   "summary": "How should a manager redesign work when AI enters a team? Students diagnose incentives, negotiate a change in responsibilities and prepare a staffing and learning plan that employees can challenge. A support center plans to reward employees for the number of AI drafts approved per hour. Reviewers worry that correcting a difficult answer will hurt their scores. Students renegotiate the performance "
+   "title": "Business Analytics and Data Visualization",
+   "summary": "Can a dashboard explain why revenue rose while profit fell? Students move from descriptive and diagnostic analysis to prediction and a constrained decision. Every visual must answer a named manager’s question. Deliver an executive dashboard with a summary page and a diagnostic view. Reconcile all key performance indicators with the ledger, document their formulas and show why a growing branch can reduce total profit."
+  },
+  {
+   "title": "Operations, Strategy and Leadership",
+   "summary": "What changes when AI moves work from one team to another? Students connect competitive strategy with staffing, process design and employee incentives. They learn to negotiate responsibilities before approving an operational change. A distributor automates incoming orders but still misses delivery dates. Diagnose the constraint using queue data, interview roles in a simulation and compare a packing shift with another "
+  },
+  {
+   "title": "Machine Learning and Predictive Analytics",
+   "summary": "Which customers should receive one of 100 retention calls? Students train and evaluate models in Python. They learn to separate a prediction about who might leave from evidence that a call will persuade someone to stay. Deliver a runnable churn model, ranked call list and retention budget. Estimate how different response rates affect expected profit. Propose a randomized holdout to measure whether calls actually prev"
   },
   {
    "title": "Applied Research Design",
-   "summary": "In the opening studio, students compare a fixed rule, a prediction and a generated answer on one case. They flag invented details and identify data that must stay private. Each student writes a research proposal that a supervisor can evaluate and a business can act on. A finding of little value or harm is a valid result. For routine Armenian and English inquiries, does a draft assistant reduce med"
+   "summary": "What evidence would change the decision? Each student develops an individual research proposal. The question must allow for a finding that a proposed AI intervention costs too much, changes nothing or causes harm. Does a bilingual drafting assistant reduce handling time compared with a revised response template, while keeping policy errors within an agreed limit in each language? Count the time staff spend checking a"
   },
   {
-   "title": "Operations and Competitive Strategy",
-   "summary": "Which part of the operating model deserves investment? Students connect competitive strategy with service design. They identify a bottleneck, compare process alternatives and choose which capabilities to keep in-house. A food exporter processes orders faster after automating intake, yet deliveries are still late. Examine the queue at the packing station, estimate overtime and compare a scheduling "
-  },
-  {
-   "title": "Generative AI and Process Automation",
-   "summary": "When should an assistant be allowed to take action? Students build a bounded workflow, compare it with a fixed rule and measure performance, human review time and cost. All integrations use a sandbox or simulated accounts. A test Telegram bot receives inquiries and an Instagram message simulator supplies a second channel. Compare a fixed routing rule with an agent that can choose a lookup tool. Te"
-  },
-  {
-   "title": "AI Governance and Business Law",
-   "summary": "Who is accountable when an AI system causes harm? Students prepare a review for management and counsel. They classify data and decision risks, compare vendor terms and set conditions for pausing or restarting a pilot. A supplier wants to retain conversations to improve its product. Students compare the proposal with a version using shorter retention and limited access. A simulated legal review ide"
+   "title": "Generative AI and Responsible Use",
+   "summary": "How can a manager tell whether a fluent answer is reliable? Students investigate how language models generate text, then test a bilingual assistant against a controlled set of policy questions. They write conditions for safe use. Build an Armenian and English policy assistant with source references. Test 30 held-out questions, including requests with no supported answer. Submit the scoring guide, results by language "
   },
   {
    "title": "New Venture Creation",
-   "summary": "Can the team find a first paying customer? Students turn a potential product into a testable venture. They distinguish expressions of interest from commitments and estimate the cash required to reach the next milestone. A startup offers bilingual booking support to small accommodation providers. Teams test a concierge service in which staff handle unusual requests. Students calculate how many paid"
+   "summary": "Will a first customer pay for this solution? Students learn to manage an AI product from initial interviews to a funding decision. The prototype can be a manual service or a mock-up before the automation lab. Develop a bilingual booking service for small accommodation providers. Show how a booking is handled when the assistant cannot resolve a request. Use interviews or a labeled simulation to justify a pilot price a"
   },
   {
    "title": "Enterprise Transformation",
-   "summary": "How should a successful pilot expand across an organization? Students plan a rollout across departments with different incentives and systems. They allocate resources, negotiate service responsibilities and design an exit route if benefits fail to materialize. A university wants to extend an admissions assistant to several faculties. Policies differ, and one faculty lacks a maintained document lib"
+   "summary": "How should an organization expand a promising AI pilot? Students manage an internal AI product, compare projects competing for the same budget and prepare a phased rollout with accountable service owners. A university wants to extend an admissions assistant to several faculties. One lacks a maintained policy library. Design a first release and a 90-day review plan. Select a workflow for course 08 and specify who may "
+  },
+  {
+   "title": "AI Agents and Intelligent Automation",
+   "summary": "Which actions can a personal agent take on its own? In four intensive weeks, students turn the elective project into a small working application. They compare fixed rules with an agent that selects an approved tool. All external channels use test accounts or simulated events. Deliver a working assistant and a manual alternative. Test repeated messages, missing data, unavailable tools and unsupported requests. Report "
   },
   {
    "title": "Field Research and Pilot Evaluation",
-   "summary": "What did the pilot change and how do we know? Students implement the R1 protocol after approval. They compare the proposed intervention with a credible alternative and preserve enough evidence for an independent reviewer to challenge the result. A founder can compare two ways of delivering a service to prospective customers. An employee can test a revised process against the current one. A control"
+   "summary": "What did the pilot change and how do we know? Students implement the approved R1 protocol. They preserve enough information for a reviewer to reproduce the analysis and challenge the conclusion. A founder can compare two ways of delivering a service. An employee can test a revised process against current practice. A simulation can demonstrate technical feasibility, but students must identify which claims still requir"
   },
   {
    "title": "Applied Master’s Thesis and Defense",
-   "summary": "Which decision can the student defend independently? Each candidate submits an individual thesis of approximately 8,000–10,000 words, an executive recommendation of up to two pages and an evidence file. The proposed length and assessment format are subject to academic approval."
+   "summary": "Which decision can the student defend independently? Each candidate submits an individual thesis of approximately 8,000–10,000 words, an executive recommendation of up to two pages and an evidence file. The proposed length and assessment format are subject to academic approval. 100 guided hours     /     200 independent hours     /     300 hours in total"
   }
  ]
 }
