@@ -45,7 +45,7 @@
   window.euaLanguageToggle.bindLanguageToggle(() => language, (next) => { language = next; }, render);
   document.getElementById("year").textContent = new Date().getFullYear();
   render();
-  fetch("content/in-person/index.json?v=20261217-ip2").then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+  fetch("content/in-person/index.json?v=20261217-ip4").then((r) => { if (!r.ok) throw new Error(); return r.json(); })
     .then((data) => { index = data; render(); })
     .catch(() => { document.getElementById("downloads-note").textContent = ui[language].loadError; });
 })();

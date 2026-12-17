@@ -38,7 +38,7 @@
    "Certificate of Completion"
   ]
  ],
- "project": "A team receives room requests by email, form and direct message. Two departments ask for the same room, and a repeat message looks like a second request. Build a shared register that shows who owns each case and prevents a draft from becoming an unauthorised confirmation.",
+ "project": "Each two-hour session includes a five-minute break and an hour of project work. You can use the class case or approved material of your own. The workshops use sample accounts or simulations for messaging. Equivalent tools are welcome.",
  "outcomes": [
   "Design an intake and routing process with an owner, a due date and a visible status.",
   "Create a reusable AI skill and verify its output against approved sources.",
@@ -82,7 +82,7 @@
     "Invented facts, bias and outdated information"
    ],
    "activity": "Trace a room request from receipt to confirmation. Compare a chatbot answer based on the policy with a calendar entry. Mark the point at which a coordinator must authorise the booking.",
-   "portfolio": "Request map with sources and approval points."
+   "portfolio": ""
   },
   {
    "title": "Drafting Replies and Minutes",
@@ -117,7 +117,7 @@
     "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
    ],
    "activity": "Give a chatbot anonymised meeting notes. Ask for a decision log with owner and deadline, then draft the follow-up email. Flag actions where the meeting did not assign an owner.",
-   "portfolio": "Minutes template and a checked email prompt."
+   "portfolio": ""
   },
   {
    "title": "Confidentiality and Accuracy",
@@ -153,7 +153,7 @@
     "Permission, attribution, bias and academic integrity"
    ],
    "activity": "Remove unnecessary identifiers from a fictional request. Compare the requested date with the calendar and the booking rule. Find a misleading instruction in an attachment before using the draft.",
-   "portfolio": "Redacted record and a verification checklist."
+   "portfolio": ""
   },
   {
    "title": "Comparing Office Assistants",
@@ -189,7 +189,7 @@
     "Subscriptions and token charges for input and output, with a worked cost example"
    ],
    "activity": "Compare two approved assistants using the same meeting notes. Count missing actions and invented deadlines. Include correction time and data access in your recommendation.",
-   "portfolio": "Comparison of office tools and review costs."
+   "portfolio": ""
   },
   {
    "title": "Cleaning a Request Register",
@@ -225,7 +225,7 @@
     "Chart titles, labels and the difference between a count and a percentage"
    ],
    "activity": "In Excel, inspect 12 fictional requests. Remove a duplicate ID, highlight an absent owner and calculate how many cases remain open by department. Verify a total against the original forms.",
-   "portfolio": "Clean register and workload chart."
+   "portfolio": ""
   },
   {
    "title": "Writing a Management Brief",
@@ -261,7 +261,7 @@
     "Source attribution, a record of AI assistance and a review checklist"
    ],
    "activity": "Turn the register into a one-page Word brief and a short bilingual email. Identify overdue work, who can resolve it and one decision for the manager. Ask a colleague to find the urgent case.",
-   "portfolio": "Management brief, email and AI use note."
+   "portfolio": ""
   },
   {
    "title": "Approvals and Exceptions",
@@ -297,7 +297,7 @@
     "Access permissions, spending limits, stop conditions and manual alternatives"
    ],
    "activity": "Draw a process that checks a date, looks for conflicts and routes a draft to the facilities lead. Decide which fields a public enquiry can expose and when a coordinator takes over.",
-   "portfolio": "Approval diagram with a manual alternative."
+   "portfolio": ""
   },
   {
    "title": "Handling Three Requests",
@@ -333,7 +333,7 @@
     "Deciding which parts of the process are worth using again"
    ],
    "activity": "Process a clear request, a repeat submission and a room conflict with a partner. Exchange instructions and note where your colleague has to guess who decides. Time one manual run.",
-   "portfolio": "Desk procedure and three trial records."
+   "portfolio": ""
   },
   {
    "title": "Finding the Bottleneck",
@@ -369,7 +369,7 @@
     "One decision you could change after a small trial"
    ],
    "activity": "Compare three completed cases. Separate time spent waiting for a signature from time spent typing. Choose one step you can improve and define an acceptable response time.",
-   "portfolio": "Process baseline and service target."
+   "portfolio": ""
   },
   {
    "title": "An Intake Classification Skill",
@@ -405,7 +405,7 @@
     "Keeping examples free of private data and recording changes between versions"
    ],
    "activity": "Create a SKILL.md file that labels requests by type and assigns a proposed queue. Include examples of a room request and a confidential issue. Check that the skill asks for missing information.",
-   "portfolio": "Reusable triage skill with routing examples."
+   "portfolio": ""
   },
   {
    "title": "An Internal Policy Assistant",
@@ -441,7 +441,7 @@
     "Separating what the source says from what requires a current record or a decision"
    ],
    "activity": "Build an assistant from approved office procedures. Ask about cancellation rules in two versions of a policy and verify the effective date. Test a question that only a manager can answer.",
-   "portfolio": "Searchable procedure guide and source checks."
+   "portfolio": ""
   },
   {
    "title": "Designing a Request Form",
@@ -477,7 +477,7 @@
     "Short user trials and revisions to fields that people misunderstand"
    ],
    "activity": "Use Microsoft Forms or an equivalent to collect date, room and requester role. Map the fields to a JSON example and an Excel table. Have two colleagues try a same-day request.",
-   "portfolio": "Tested intake form and field definitions."
+   "portfolio": ""
   },
   {
    "title": "Assigning Tasks in n8n",
@@ -513,7 +513,7 @@
     "Reading the execution history and testing one step at a time"
    ],
    "activity": "Connect a practice form to the register. Route complete cases to a responsible team, keep incomplete cases visible and repeat the first request ID. Verify the number of assignments.",
-   "portfolio": "Working request router and duplicate check."
+   "portfolio": ""
   },
   {
    "title": "Automating Overdue Reminders",
@@ -549,7 +549,7 @@
     "What to do when the list is empty or the scheduled run is missed"
    ],
    "activity": "Build a weekday summary of overdue tasks by owner. Exclude closed cases and compare a due date just before and just after the cutoff. Repeat the run with an empty queue.",
-   "portfolio": "Scheduled exception report and reminder rules."
+   "portfolio": ""
   },
   {
    "title": "Calendar Checks with APIs",
@@ -585,7 +585,7 @@
     "Timeouts, limited retries and checks before repeating an action"
    ],
    "activity": "Receive a room code and time through a webhook. Query a test calendar and distinguish an occupied slot from an unavailable service. Neither result should trigger an automatic confirmation.",
-   "portfolio": "Calendar lookup with conflict handling."
+   "portfolio": ""
   },
   {
    "title": "Your Operations Agent",
@@ -621,7 +621,7 @@
     "Reviewing the tools used, the records returned and the final answer"
    ],
    "activity": "Create a personal agent that reads the open register and proposes a morning priority list. Compare it with the fixed overdue report. Ask it to close a request and confirm the register stays unchanged.",
-   "portfolio": "Read-only operations agent and priority report."
+   "portfolio": ""
   },
   {
    "title": "Connecting a Directory with MCP",
@@ -657,7 +657,7 @@
     "Checking the tool result before relying on the final answer"
    ],
    "activity": "Expose only a read-only room directory through the practice MCP server. Ask for room capacity, compare the response with the source and test a disconnected server.",
-   "portfolio": "MCP room lookup with a documented fallback."
+   "portfolio": ""
   },
   {
    "title": "A Telegram Duty Bot",
@@ -693,7 +693,7 @@
     "Separating chat histories and excluding private records from replies"
    ],
    "activity": "Build /today and /help commands for a private duty chat. Show case numbers and owners without personal contact details. Confirm that an unapproved chat cannot retrieve the register.",
-   "portfolio": "Duty bot and access test."
+   "portfolio": ""
   },
   {
    "title": "Public Enquiries on Instagram",
@@ -729,7 +729,7 @@
     "Checking the original source before sending a proposed answer for review"
    ],
    "activity": "Replay a request for opening hours and a private booking query. Draft the public answer from approved information. Direct the second person to the authorised process without revealing availability or names.",
-   "portfolio": "Public enquiry workflow and referral template."
+   "portfolio": ""
   },
   {
    "title": "Approving Public Replies",
@@ -765,7 +765,7 @@
     "Recording a successful send, an unresolved result or a need for manual follow-up"
    ],
    "activity": "Send a short review request to the duty coordinator in Telegram. Reject an outdated answer, approve a corrected one and check the original Instagram conversation ID before the test reply leaves.",
-   "portfolio": "Two-channel review record and escalation route."
+   "portfolio": ""
   },
   {
    "title": "Recovering a Failed Request",
@@ -801,7 +801,7 @@
     "Stopping the automation, finishing by hand and deciding when to resume"
    ],
    "activity": "Run ten cases, including a duplicate form and a timeout after an assignment. Check the register before replaying the action. Restore one missed item by hand and document the recovery.",
-   "portfolio": "Exception log and recovery procedure."
+   "portfolio": ""
   },
   {
    "title": "Measuring Office Performance",
@@ -837,7 +837,7 @@
     "Estimating monthly savings after accounting for maintenance"
    ],
    "activity": "Run the same five cases manually and with assistance. Compare turnaround, staff minutes, rework and unassigned cases. Include maintenance time when estimating the monthly benefit.",
-   "portfolio": "Before-and-after service report and cost sheet."
+   "portfolio": ""
   },
   {
    "title": "Covering a Colleague’s Desk",
@@ -873,7 +873,7 @@
     "Recording what the user did, where they hesitated and what changed afterwards"
    ],
    "activity": "Ask a colleague to follow your guide during a mock handover. They must find a pending approval, pause reminders and resolve a calendar conflict. Revise any unclear responsibility.",
-   "portfolio": "One-page operating procedure and handover record."
+   "portfolio": ""
   },
   {
    "title": "Operations Demonstration",
@@ -909,7 +909,7 @@
     "A next step with a named owner, review date and reason to stop"
    ],
    "activity": "Show how one request becomes an assigned task and appears in the weekly report. Replay a duplicate and a failed lookup. Use the service measures to recommend a limited rollout or further changes.",
-   "portfolio": "Tested request system, performance report and rollout decision."
+   "portfolio": ""
   }
  ],
  "resources": [

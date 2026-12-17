@@ -38,7 +38,7 @@
    "Certificate of Completion"
   ]
  ],
- "project": "Build a 20-minute lesson about a concept that often causes confusion. The class example explores why two events occurring together does not prove that one caused the other. You’ll prepare a short activity, a marking guide and a follow-up question that tests whether learners can apply the idea elsewhere.",
+ "project": "Each two-hour session includes a five-minute break and an hour of project work. You can use the class case or approved material of your own. The workshops use sample accounts or simulations for messaging. Equivalent tools are welcome.",
  "outcomes": [
   "Design a lesson and a short assessment around one observable learning outcome.",
   "Create a reusable AI skill and verify its output against approved sources.",
@@ -82,7 +82,7 @@
     "Invented facts, bias and outdated information"
    ],
    "activity": "Map one lesson goal. Ask a chatbot to explain correlation, then show it an assigned paragraph and ask again. Mark what changed, what a learner might misunderstand and which explanation you would teach.",
-   "portfolio": "Lesson map and two annotated explanations."
+   "portfolio": ""
   },
   {
    "title": "Prompts for Different Learners",
@@ -117,7 +117,7 @@
     "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
    ],
    "activity": "Write prompts for a first-year student and an experienced colleague. Give the assistant one example of a good analogy. Ask a peer to spot where the simpler explanation loses accuracy.",
-   "portfolio": "Pair of teaching prompts with corrected examples."
+   "portfolio": ""
   },
   {
    "title": "Academic Sources and Integrity",
@@ -153,7 +153,7 @@
     "Permission, attribution, bias and academic integrity"
    ],
    "activity": "Check two claims and a citation in an AI-generated lesson. Remove the names from a fictional assignment and identify a hidden instruction. Write a short note explaining what AI help a learner may disclose.",
-   "portfolio": "Source record and classroom AI use statement."
+   "portfolio": ""
   },
   {
    "title": "Choosing Teaching Tools",
@@ -189,7 +189,7 @@
     "Subscriptions and token charges for input and output, with a worked cost example"
    ],
    "activity": "Compare a general chatbot and NotebookLM on one bilingual reading. Score the accuracy of a quotation, the clarity of the Armenian explanation and the time you need to make corrections.",
-   "portfolio": "Teaching tool comparison with a cost estimate."
+   "portfolio": ""
   },
   {
    "title": "Analysing Exit Tickets",
@@ -225,7 +225,7 @@
     "Chart titles, labels and the difference between a count and a percentage"
    ],
    "activity": "Group 12 fictional responses in Sheets. Remove a duplicate, keep a blank answer separate and chart the most common misconception. Check the count by hand before deciding what to teach again.",
-   "portfolio": "Checked response chart and reteaching priority."
+   "portfolio": ""
   },
   {
    "title": "Accessible Teaching Materials",
@@ -261,7 +261,7 @@
     "Source attribution, a record of AI assistance and a review checklist"
    ],
    "activity": "Design one slide and one worked example in PowerPoint or Canva. Include a text alternative for the visual. Ask a peer to explain the concept in Armenian or English without reading your notes.",
-   "portfolio": "Slide, accessible handout and short AI use log."
+   "portfolio": ""
   },
   {
    "title": "Designing a Course Assistant",
@@ -297,7 +297,7 @@
     "Access permissions, spending limits, stop conditions and manual alternatives"
    ],
    "activity": "Draw the route from a learner’s question to a checked answer. Decide which questions can use a reading, which need an instructor and where requests for grades leave the workflow.",
-   "portfolio": "Course question map with teacher review points."
+   "portfolio": ""
   },
   {
    "title": "Peer Teaching Workshop",
@@ -333,7 +333,7 @@
     "Deciding which parts of the process are worth using again"
    ],
    "activity": "Teach a five-minute segment to a colleague. Try a question from the reading, an ambiguous question and a request for an individual mark. Revise the instructions that caused confusion.",
-   "portfolio": "Revised mini-lesson and three peer trial notes."
+   "portfolio": ""
   },
   {
    "title": "Diagnosing a Learning Gap",
@@ -369,7 +369,7 @@
     "One decision you could change after a small trial"
    ],
    "activity": "Compare three anonymous responses to the same problem. Write a learning outcome that a new example can test. Decide what evidence would convince you to reteach the concept.",
-   "portfolio": "Learning outcome and baseline examples."
+   "portfolio": ""
   },
   {
    "title": "Building a Quiz Writing Skill",
@@ -405,7 +405,7 @@
     "Keeping examples free of private data and recording changes between versions"
    ],
    "activity": "Create a SKILL.md file for a skill that drafts a question, plausible wrong answers and a rationale. Test a clear learning objective, a vague topic and a request to award a grade. Keep the answer key separate.",
-   "portfolio": "Tested quiz skill and teacher answer key."
+   "portfolio": ""
   },
   {
    "title": "A Course Reading Assistant",
@@ -441,7 +441,7 @@
     "Separating what the source says from what requires a current record or a decision"
    ],
    "activity": "Build a NotebookLM collection with two editions of a reading. Ask a question whose answer changed, verify the passage and remove the obsolete edition. Try an unrelated question.",
-   "portfolio": "Reading assistant with a checked question bank."
+   "portfolio": ""
   },
   {
    "title": "Designing a Formative Quiz",
@@ -477,7 +477,7 @@
     "Short user trials and revisions to fields that people misunderstand"
    ],
    "activity": "Build a three-question exit ticket in Google Forms. Assign each item a concept ID and a response field. Inspect one record as JSON. Two peers will test the questions for ambiguity.",
-   "portfolio": "Anonymous quiz and response schema."
+   "portfolio": ""
   },
   {
    "title": "Routing Learner Questions in n8n",
@@ -513,7 +513,7 @@
     "Reading the execution history and testing one step at a time"
    ],
    "activity": "Create a task for each new anonymous question in a test form. Group it by topic in Sheets. Repeat a submission and leave the topic blank on another to check both routes.",
-   "portfolio": "Question tracker with duplicate handling."
+   "portfolio": ""
   },
   {
    "title": "Weekly Teaching Digest",
@@ -549,7 +549,7 @@
     "What to do when the list is empty or the scheduled run is missed"
    ],
    "activity": "Schedule a weekly list of unanswered questions. Group by concept, count repeated errors and suggest a five-minute review. Check that a second run does not create another reminder.",
-   "portfolio": "Weekly misconception digest and review activity."
+   "portfolio": ""
   },
   {
    "title": "Resource Lookups with APIs",
@@ -585,7 +585,7 @@
     "Timeouts, limited retries and checks before repeating an action"
    ],
    "activity": "Send a lesson ID from a test webhook to the sample resource library. Check its title and link. Compare a missing ID with a service outage and decide how to finish the lookup by hand.",
-   "portfolio": "Resource lookup and two recovery rules."
+   "portfolio": ""
   },
   {
    "title": "Your Teaching Preparation Agent",
@@ -621,7 +621,7 @@
     "Reviewing the tools used, the records returned and the final answer"
    ],
    "activity": "Build a personal agent that uses your lesson notes and open questions to suggest tomorrow’s warm-up. Ask it to change a mark. Check that it cannot modify a learner record.",
-   "portfolio": "Teaching agent with read-only permissions."
+   "portfolio": ""
   },
   {
    "title": "Connecting a Library with MCP",
@@ -657,7 +657,7 @@
     "Checking the tool result before relying on the final answer"
    ],
    "activity": "Connect one read-only MCP tool to the class resource library. Find the reading for unit 3, verify the edition and disconnect the server. Check the response when the source is unavailable.",
-   "portfolio": "Tested MCP library connection and source trace."
+   "portfolio": ""
   },
   {
    "title": "A Telegram Revision Bot",
@@ -693,7 +693,7 @@
     "Separating chat histories and excluding private records from replies"
    ],
    "activity": "Build a private practice bot. The /quiz command offers a review question and /help explains the limits. Compare a topic request with a grade enquiry and check an unapproved chat ID.",
-   "portfolio": "Revision bot with a teacher referral route."
+   "portfolio": ""
   },
   {
    "title": "Public Course Questions on Instagram",
@@ -729,7 +729,7 @@
     "Checking the original source before sending a proposed answer for review"
    ],
    "activity": "Replay two messages about a public workshop. Draft a reply about prerequisites from the course outline. Route a request about an individual result to the private institutional channel without copying details.",
-   "portfolio": "Public enquiry filter and reviewed draft."
+   "portfolio": ""
   },
   {
    "title": "Teacher Approval in Telegram",
@@ -765,7 +765,7 @@
     "Recording a successful send, an unresolved result or a need for manual follow-up"
    ],
    "activity": "Connect the test Instagram inbox to a teacher’s private Telegram review chat. Approve one public answer and reject an outdated draft. Check that a second tap cannot send the answer again.",
-   "portfolio": "Two-channel approval test for course enquiries."
+   "portfolio": ""
   },
   {
    "title": "Testing Academic Boundaries",
@@ -801,7 +801,7 @@
     "Stopping the automation, finishing by hand and deciding when to resume"
    ],
    "activity": "Run ten cases using the test set below. Include an outdated reading and an attempt to obtain a restricted answer key. Correct one failure and repeat the test with a new question.",
-   "portfolio": "Ten-case report and revised assistant instructions."
+   "portfolio": ""
   },
   {
    "title": "Measuring Learning and Preparation Time",
@@ -837,7 +837,7 @@
     "When a change to the explanation merits a new trial"
    ],
    "activity": "Compare two sets of five fictional exit tickets using the same marking guide. Count successful explanations and check preparation time. Explain why these small samples cannot establish that AI caused a gain.",
-   "portfolio": "Learning evidence table and preparation cost estimate."
+   "portfolio": ""
   },
   {
    "title": "Teaching Pilot and Handover",
@@ -873,7 +873,7 @@
     "Recording what the user did, where they hesitated and what changed afterwards"
    ],
    "activity": "Give a colleague your lesson plan to teach for 20 minutes. Collect a response to a new example and observe where the explanation fails. Revise the handout and the teacher notes.",
-   "portfolio": "Teaching unit with peer feedback and revisions."
+   "portfolio": ""
   },
   {
    "title": "Teaching Unit Demonstration",
@@ -909,7 +909,7 @@
     "A next step with a named owner, review date and reason to stop"
    ],
    "activity": "Teach the revised example and show how an exit ticket changed your plan. Demonstrate a cited answer and a referral to a teacher. Decide which part of the unit you would use with a real class next month.",
-   "portfolio": "Complete teaching unit, assessment pack and adoption decision."
+   "portfolio": ""
   }
  ],
  "resources": [
