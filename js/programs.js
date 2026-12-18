@@ -1,6 +1,7 @@
 /* programs.html: every in-person program as a PDF download. */
 (function () {
   "use strict";
+  const PDF_VERSION = "?v=20261218-pdf1";
   const ui = {
     en: { skip: "Skip to content", brand: "EUA AI Academy", allCourses: "In-person courses", language: "Language", registerShort: "Register", back: "← In-person courses", title: "Download the programs", intro: "Full plans of our in-person courses and the one-year MBA, as PDF files.", weeks: "weeks", download: "Download", loadError: "The list could not be loaded. Please refresh the page." },
     hy: { skip: "Անցնել բովանդակությանը", brand: "ՀԵՀ ԱԲ ակադեմիա", allCourses: "Առկա դասընթացներ", language: "Լեզու", registerShort: "Գրանցվել", back: "← Առկա դասընթացներ", title: "Ներբեռնել ծրագրերը", intro: "Մեր առկա դասընթացների և մեկ տարյա MBA-ի ամբողջական ծրագրերը՝ PDF ֆայլերով։", weeks: "շաբաթ", download: "Ներբեռնել", loadError: "Չհաջողվեց բեռնել ցանկը։ Թարմացրեք էջը։" }
@@ -15,7 +16,7 @@
     if (!mba) return "";
     const name = mba[language];
     const files = ["en", "hy"].sort((a, b) => (b === language) - (a === language)).map((lang) =>
-      `<a href="${mba.pdf[lang]}" download aria-label="${t.download}: ${name.title}, PDF, ${names[lang]}"><span>${name.duration} <span aria-hidden="true">↓</span></span><small lang="${lang}">${names[lang]}</small></a>`).join("");
+      `<a href="${mba.pdf[lang]}${PDF_VERSION}" download aria-label="${t.download}: ${name.title}, PDF, ${names[lang]}"><span>${name.duration} <span aria-hidden="true">↓</span></span><small lang="${lang}">${names[lang]}</small></a>`).join("");
     return `<li class="downloads-mba"><div class="downloads-mba-art">${mba.art}</div><div><h2><a href="${mba.page}">${name.title}</a></h2><p>${name.audience}</p></div><div class="downloads-files">${files}</div></li>`;
   }
 
@@ -35,7 +36,7 @@
         const langs = index[`${program.key}-${weeks}`].pdf;
         // The visitor's own language comes first.
         return [...langs].sort((a, b) => (b === language) - (a === language)).map((lang) =>
-          `<a href="assets/programs/EUA-AI-${program.key}-${weeks}-weeks-${lang}.pdf" download aria-label="${t.download}: ${name.title}, ${weeks} ${t.weeks}, PDF, ${names[lang]}"><span>${weeks} ${t.weeks} <span aria-hidden="true">↓</span></span><small lang="${lang}">${names[lang]}</small></a>`);
+          `<a href="assets/programs/EUA-AI-${program.key}-${weeks}-weeks-${lang}.pdf${PDF_VERSION}" download aria-label="${t.download}: ${name.title}, ${weeks} ${t.weeks}, PDF, ${names[lang]}"><span>${weeks} ${t.weeks} <span aria-hidden="true">↓</span></span><small lang="${lang}">${names[lang]}</small></a>`);
       }).join("");
       return `<li>${art(program.key, "")}<div><h2><a href="${url(program.key, program.weeks[0])}">${name.title}</a></h2><p>${name.audience}</p></div><div class="downloads-files">${files}</div></li>`;
     }).join("") + mbaRow(t);

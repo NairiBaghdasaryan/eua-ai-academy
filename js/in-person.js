@@ -3,6 +3,7 @@
   "use strict";
   const DATA = "content/in-person/";
   const VERSION = "?v=20261218-ip1";
+  const PDF_VERSION = "?v=20261218-pdf1";
   const ui = {
     en: {
       skip: "Skip to content", brand: "EUA AI Academy", allCourses: "In-person courses", language: "Language", registerShort: "Register", back: "← In-person courses",
@@ -104,7 +105,7 @@
       const link = $(name);
       link.hidden = !lang;
       if (!lang) return;
-      link.href = `assets/programs/EUA-AI-${id}-weeks-${lang}.pdf`;
+      link.href = `assets/programs/EUA-AI-${id}-weeks-${lang}.pdf${PDF_VERSION}`;
       link.textContent = t.pdf + (lang === language ? "" : ` · ${lang === "en" ? "EN" : "ՀՅ"}`);
     });
   }
