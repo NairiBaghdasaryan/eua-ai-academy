@@ -225,7 +225,7 @@
     "Chart titles, labels and the difference between a count and a percentage"
    ],
    "activity": "Use Sheets to clean sample leads. Count unique enquiries, trials and paid bookings. Calculate the conversion rate at each stage and find the point with the largest loss.",
-   "portfolio": "Customer conversion chart and baseline."
+   "portfolio": ""
   },
   {
    "title": "Designing a Service Offer",
@@ -261,7 +261,7 @@
     "Source attribution, a record of AI assistance and a review checklist"
    ],
    "activity": "Draft a short service page and a visual using an approved description. Specify audience, scope, price and the next step. Ask a peer to identify what is included and what still needs clarification.",
-   "portfolio": "One-page offer and an illustrated customer example."
+   "portfolio": ""
   },
   {
    "title": "Mapping Sales Follow-up",
@@ -297,7 +297,7 @@
     "Access permissions, spending limits, stop conditions and manual alternatives"
    ],
    "activity": "Draw the route from an enquiry to a response, a trial and a follow-up. Identify who may confirm an exception, issue a discount or mark a payment received.",
-   "portfolio": "Sales workflow and owner approval rules."
+   "portfolio": ""
   },
   {
    "title": "Prototype Review",
@@ -333,7 +333,7 @@
     "Deciding which parts of the process are worth using again"
    ],
    "activity": "Show the offer to two peers. Ask them to request a trial, change a date and ask for a discount. Record what confused them. Prepare three neutral interviews with potential customers for Week 5.",
-   "portfolio": "Revised offer and customer research plan."
+   "portfolio": ""
   },
   {
    "title": "Validating Customer Demand",
@@ -369,7 +369,7 @@
     "One decision you could change after a small trial"
    ],
    "activity": "Compare three interviews with potential customers or the fictional case. Record current alternatives, recent spending and objections. Separate a polite compliment from a commitment and choose a test for the riskiest assumption.",
-   "portfolio": "Evidence table and a demand hypothesis."
+   "portfolio": ""
   },
   {
    "title": "A Sales Reply Skill",
@@ -405,7 +405,7 @@
     "Keeping examples free of private data and recording changes between versions"
    ],
    "activity": "Build a SKILL.md file for answering price and availability questions. Supply approved terms and one example. Test a discount request and a missing service name. Do not invent scarcity or guarantee a place.",
-   "portfolio": "Reusable enquiry skill and approved reply examples."
+   "portfolio": ""
   },
   {
    "title": "A Product Knowledge Assistant",
@@ -441,7 +441,7 @@
     "Separating what the source says from what requires a current record or a decision"
    ],
    "activity": "Build a reference collection for services, prices and cancellation terms. Include an obsolete price sheet. Ask for the current price, verify the citation and test a custom request outside the offer.",
-   "portfolio": "Service assistant and checked sales FAQ."
+   "portfolio": ""
   },
   {
    "title": "A Minimum Viable Service",
@@ -477,7 +477,7 @@
     "Short user trials and revisions to fields that people misunderstand"
    ],
    "activity": "Create a simple page in Google Sites and a linked trial form. Map each request to JSON fields and a lead tracker. Watch two people attempt the booking process without guidance, then revise one step.",
-   "portfolio": "Working service prototype and two user observations."
+   "portfolio": ""
   },
   {
    "title": "A Lead Tracker in n8n",
@@ -513,7 +513,7 @@
     "Reading the execution history and testing one step at a time"
    ],
    "activity": "Create one lead per unique submission, assign a follow-up owner and flag incomplete enquiries. Submit the same event twice and confirm that no extra sales task appears.",
-   "portfolio": "Working lead register with next actions."
+   "portfolio": ""
   },
   {
    "title": "Automating Follow-up",
@@ -549,7 +549,7 @@
     "What to do when the list is empty or the scheduled run is missed"
    ],
    "activity": "Schedule a private list of leads awaiting a reply. Exclude declined and completed cases. Test an overdue trial and a contact who asked for no further messages. Keep all outgoing drafts under review.",
-   "portfolio": "Follow-up digest and contact rules."
+   "portfolio": ""
   },
   {
    "title": "Service Lookups with APIs",
@@ -585,7 +585,7 @@
     "Timeouts, limited retries and checks before repeating an action"
    ],
    "activity": "Use a webhook to send a service code to a practice catalogue. Pull the current terms into a draft. Try an invalid code and a temporary outage. Keep the original enquiry available for follow-up.",
-   "portfolio": "Service lookup with a manual fallback."
+   "portfolio": ""
   },
   {
    "title": "Your Founder’s Assistant",
@@ -621,7 +621,7 @@
     "Reviewing the tools used, the records returned and the final answer"
    ],
    "activity": "Give a personal agent read-only access to a fictional lead list. Ask which trials need attention today and compare its answer with the fixed reminder. Check that it cannot accept payments or change prices.",
-   "portfolio": "Personal sales assistant and priority list."
+   "portfolio": ""
   },
   {
    "title": "Connecting a Catalogue with MCP",
@@ -657,7 +657,7 @@
     "Checking the tool result before relying on the final answer"
    ],
    "activity": "Use an MCP tool to retrieve the price of a specific service. Compare the response with the approved catalogue, then disconnect the server. Check that the agent does not promise an unsupported price.",
-   "portfolio": "Tested MCP catalogue connection."
+   "portfolio": ""
   },
   {
    "title": "A Telegram Sales Bot",
@@ -693,7 +693,7 @@
     "Separating chat histories and excluding private records from replies"
    ],
    "activity": "Build a private bot with /today for pending trials and /help for the owner. Ask the agent about a service. Test that an unapproved chat cannot see the lead list.",
-   "portfolio": "Owner’s bot with a restricted lead summary."
+   "portfolio": ""
   },
   {
    "title": "Instagram Sales Enquiries",
@@ -729,7 +729,7 @@
     "Checking the original source before sending a proposed answer for review"
    ],
    "activity": "Process a sample Instagram question about trial pricing and an incomplete request. Check the source of the offer and save a draft. Replay one event and confirm that the tracker counts a single lead.",
-   "portfolio": "Instagram enquiry workflow and source-checked reply."
+   "portfolio": ""
   },
   {
    "title": "Owner Approval in Telegram",
@@ -765,7 +765,7 @@
     "Recording a successful send, an unresolved result or a need for manual follow-up"
    ],
    "activity": "Send two Instagram drafts to the owner’s test chat. Approve a standard reply, reject an unsupported discount and confirm that each decision is attached to the correct conversation.",
-   "portfolio": "Connected sales workflow with an approval history."
+   "portfolio": ""
   },
   {
    "title": "Testing the Customer Journey",
@@ -801,7 +801,7 @@
     "Stopping the automation, finishing by hand and deciding when to resume"
    ],
    "activity": "Run ten cases including an obsolete price, a repeated message and an uncertain send. Check the original thread before retrying. Document where a person must take over and retest a repaired case.",
-   "portfolio": "Sales test record and fallback guide."
+   "portfolio": ""
   },
   {
    "title": "Pricing and Unit Economics",
@@ -837,7 +837,7 @@
     "Comparing customer interest with actual willingness to pay"
    ],
    "activity": "Suppose a trial costs the customer AMD 12,000 and delivery costs you AMD 7,000. With AMD 30,000 in monthly fixed costs, calculate how many trials cover those costs. Repeat after a 10% discount and compare the result with your capacity.",
-   "portfolio": "Break-even worksheet and a price recommendation."
+   "portfolio": ""
   },
   {
    "title": "Running a Small Pilot",
@@ -873,7 +873,7 @@
     "Recording what the user did, where they hesitated and what changed afterwards"
    ],
    "activity": "Invite a willing test user to try the offer without making a payment. Observe the request, response and handover. Record evidence of interest separately from actual sales. Use a labelled simulation if needed.",
-   "portfolio": "Pilot report, delivery checklist and unresolved assumptions."
+   "portfolio": ""
   },
   {
    "title": "Founder Demonstration",
@@ -909,7 +909,7 @@
     "A next step with a named owner, review date and reason to stop"
    ],
    "activity": "Show one customer’s route from the service page to the reviewed follow-up. Present evidence for and against demand, a cost per sale and a rejected exception. Decide whether to pilot, change the offer or stop.",
-   "portfolio": "Service prototype, business case and 30-day action plan."
+   "portfolio": ""
   }
  ],
  "resources": [

@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const DATA = "content/in-person/";
-  const VERSION = "?v=20261217-ip4";
+  const VERSION = "?v=20261218-ip1";
   const ui = {
     en: {
       skip: "Skip to content", brand: "EUA AI Academy", allCourses: "In-person courses", language: "Language", registerShort: "Register", back: "← In-person courses",

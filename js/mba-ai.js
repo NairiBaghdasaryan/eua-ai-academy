@@ -1,7 +1,7 @@
 /* mba-ai.html — one-year MBA program overview (content from content/mba-ai/). */
 (function () {
   "use strict";
-  const CACHE = "?v=20261217-mba2";
+  const CACHE = "?v=20261218-mba1";
   const factLabels = {
     en: { Duration: "Duration", Curriculum: "Curriculum", Choice: "Student pathway", Workload: "Total workload" },
     hy: { Duration: "Տևողություն", Curriculum: "Ուսումնական պլան", Choice: "Ուսանողի ուղի", Workload: "Ընդհանուր բեռ" }

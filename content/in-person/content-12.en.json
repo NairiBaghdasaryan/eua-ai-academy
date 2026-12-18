@@ -38,7 +38,7 @@
    "Certificate of Completion"
   ]
  ],
- "project": "A local design studio wants to fill an open workshop. Build a seven-day campaign from an approved interview, photographs and an event brief. Your work should help a reader understand the workshop and decide whether to sign up. You can use your own topic and material you have permission to use.",
+ "project": "Each two-hour session includes a five-minute break and an hour of project work. You can use the class case or approved material of your own. The workshops use sample accounts or simulations for messaging. Equivalent tools are welcome.",
  "outcomes": [
   "Turn verified source material into a coherent story across text, images and short video.",
   "Create a reusable AI skill and verify its output against approved sources.",
@@ -82,7 +82,7 @@
     "Invented facts, bias and outdated information"
    ],
    "activity": "Compare two chatbot summaries of a short interview. Mark exact quotes, interpretations and invented details. Draw the route from the recording to a verified draft, an edit and a finished post.",
-   "portfolio": "Story map with a list of supported claims."
+   "portfolio": ""
   },
   {
    "title": "Writing in Your Own Voice",
@@ -117,7 +117,7 @@
     "Tables, checklists and an optional introduction to JSON, a format for exchanging data"
    ],
    "activity": "Use two pieces of your own writing to define tone and rhythm. Prompt for three opening lines for a blog post and an Instagram caption. Remove stock phrases and keep the version that sounds like you.",
-   "portfolio": "Voice guide and two reusable writing prompts."
+   "portfolio": ""
   },
   {
    "title": "Checking Claims and Rights",
@@ -153,7 +153,7 @@
     "Permission, attribution, bias and academic integrity"
    ],
    "activity": "Trace a statistic to its source and verify a quotation against the original interview. Check whether the supplied photo can be reused. Flag a fabricated endorsement and replace it with a supported claim.",
-   "portfolio": "Fact sheet and image permission log."
+   "portfolio": ""
   },
   {
    "title": "Choosing Creative Tools",
@@ -189,7 +189,7 @@
     "Subscriptions and token charges for input and output, with a worked cost example"
    ],
    "activity": "Try the same event brief in two writing or design tools. Compare Armenian typography, editing control, consistency and time to correct mistakes. Price one finished post using sample fees.",
-   "portfolio": "Production tool comparison and cost per post."
+   "portfolio": ""
   },
   {
    "title": "Reading Audience Data",
@@ -225,7 +225,7 @@
     "Chart titles, labels and the difference between a count and a percentage"
    ],
    "activity": "Clean a sample export in Sheets. Compare saves per 1,000 people reached across two posts. Chart the results and explain why the post with more total saves can have the lower rate.",
-   "portfolio": "Checked audience chart and an editorial decision."
+   "portfolio": ""
   },
   {
    "title": "Producing a Carousel and Video",
@@ -261,7 +261,7 @@
     "Source attribution, a record of AI assistance and a review checklist"
    ],
    "activity": "Sketch a five-panel story in Canva. Turn one idea into a 30-second vertical video using CapCut or a similar editor. Add captions and an accurate call to action. Ask a peer to watch without sound.",
-   "portfolio": "Carousel, captioned video draft and credit list."
+   "portfolio": ""
   },
   {
    "title": "Planning an Editorial Workflow",
@@ -297,7 +297,7 @@
     "Access permissions, spending limits, stop conditions and manual alternatives"
    ],
    "activity": "Map the route from a pitch to a source check, design, approval and publication. Decide who may clear a testimonial and where to pause if an image lacks permission.",
-   "portfolio": "Editorial calendar outline and approval rules."
+   "portfolio": ""
   },
   {
    "title": "Campaign Critique",
@@ -333,7 +333,7 @@
     "Deciding which parts of the process are worth using again"
    ],
    "activity": "Show a partner the carousel, video and caption. Ask what the workshop offers and what they would do next. Correct one ambiguous promise and document why a visual or wording changed.",
-   "portfolio": "Revised creative set with audience feedback."
+   "portfolio": ""
   },
   {
    "title": "Audience Research and Positioning",
@@ -369,7 +369,7 @@
     "One decision you could change after a small trial"
    ],
    "activity": "Compare three audience questions or interview excerpts. Select one need and write a campaign promise that the source material supports. Choose one action you want readers to take over seven days.",
-   "portfolio": "Campaign brief, intended audience and success measure."
+   "portfolio": ""
   },
   {
    "title": "A Content Adaptation Skill",
@@ -405,7 +405,7 @@
     "Keeping examples free of private data and recording changes between versions"
    ],
    "activity": "Write a SKILL.md file that turns a verified paragraph into a post, a video opening and a newsletter teaser. Require a source reference. Test an unsupported quote and an unrelated request.",
-   "portfolio": "Content adaptation skill and three sample outputs."
+   "portfolio": ""
   },
   {
    "title": "A Brand Knowledge Assistant",
@@ -441,7 +441,7 @@
     "Separating what the source says from what requires a current record or a decision"
    ],
    "activity": "Build a source collection from the approved interview, event brief and style guide. Ask the assistant to identify a disputed date and a quote that is absent. Check the passage behind each claim.",
-   "portfolio": "Brand assistant and approved fact sheet."
+   "portfolio": ""
   },
   {
    "title": "Building a Content Calendar",
@@ -477,7 +477,7 @@
     "Short user trials and revisions to fields that people misunderstand"
    ],
    "activity": "Create an idea form with fields for theme, asset ID, channel, rights and review date. Map one idea to JSON and plan seven days in Sheets. Two peers will locate the next item awaiting review.",
-   "portfolio": "Seven-day publishing calendar and content form."
+   "portfolio": ""
   },
   {
    "title": "Routing Creative Briefs in n8n",
@@ -513,7 +513,7 @@
     "Reading the execution history and testing one step at a time"
    ],
    "activity": "Turn a new idea into an editorial task. Send incomplete rights information to review. Repeat an idea ID to confirm that a second production task is not created.",
-   "portfolio": "Brief-to-calendar workflow with a rights check."
+   "portfolio": ""
   },
   {
    "title": "Automating the Editorial Digest",
@@ -549,7 +549,7 @@
     "What to do when the list is empty or the scheduled run is missed"
    ],
    "activity": "Schedule a private list of tomorrow’s posts, missing assets and outstanding approvals. Compare the list with the calendar, test a day with no scheduled content and suppress duplicate reminders.",
-   "portfolio": "Daily production digest and reminder schedule."
+   "portfolio": ""
   },
   {
    "title": "Asset Lookups with APIs",
@@ -585,7 +585,7 @@
     "Timeouts, limited retries and checks before repeating an action"
    ],
    "activity": "A webhook passes an asset ID to a practice library. Retrieve the credit and permitted uses. Try an expired permission and a missing record. Keep both items out of the approved queue.",
-   "portfolio": "Asset lookup and an exception list."
+   "portfolio": ""
   },
   {
    "title": "Your Editorial Agent",
@@ -621,7 +621,7 @@
     "Reviewing the tools used, the records returned and the final answer"
    ],
    "activity": "Build an agent that reads the content calendar and suggests a new angle using approved sources. Compare it with your scheduled digest. Ask it to publish an unreviewed draft and check that it cannot.",
-   "portfolio": "Editorial agent and a revised story pitch."
+   "portfolio": ""
   },
   {
    "title": "Connecting Assets with MCP",
@@ -657,7 +657,7 @@
     "Checking the tool result before relying on the final answer"
    ],
    "activity": "Give the agent access to a read-only MCP asset library. Ask for a photo suitable for the campaign. Verify the credit, permitted use and expiry. Repeat when the library is offline.",
-   "portfolio": "MCP asset search and a verified selection."
+   "portfolio": ""
   },
   {
    "title": "A Telegram Editorial Bot",
@@ -693,7 +693,7 @@
     "Separating chat histories and excluding private records from replies"
    ],
    "activity": "Build a private bot that lists pending drafts with /today and explains the review process with /help. Route a request for an alternative caption to the agent. Test the chat restriction.",
-   "portfolio": "Editorial bot and a caption review example."
+   "portfolio": ""
   },
   {
    "title": "Instagram Audience Questions",
@@ -729,7 +729,7 @@
     "Checking the original source before sending a proposed answer for review"
    ],
    "activity": "Replay an event question, a correction and a request to feature a follower’s photo. Draft an answer using the campaign brief and keep any unresolved permission request with the editor.",
-   "portfolio": "Audience inbox categories and draft responses."
+   "portfolio": ""
   },
   {
    "title": "Two-Channel Editorial Review",
@@ -765,7 +765,7 @@
     "Recording a successful send, an unresolved result or a need for manual follow-up"
    ],
    "activity": "Route a draft Instagram reply to the editor’s Telegram chat. Replace a date, invalidate the old version and approve the corrected answer. Check that the original message receives just one response.",
-   "portfolio": "Versioned approval record and test conversation."
+   "portfolio": ""
   },
   {
    "title": "Testing the Publishing Process",
@@ -801,7 +801,7 @@
     "Stopping the automation, finishing by hand and deciding when to resume"
    ],
    "activity": "Run ten cases, including an invented endorsement, a missing credit and an unavailable source. Repair one failure. Confirm that a draft with unclear permission remains on hold.",
-   "portfolio": "Editorial quality record and correction procedure."
+   "portfolio": ""
   },
   {
    "title": "Campaign Measurement",
@@ -837,7 +837,7 @@
     "Choosing one variable for a fair comparison of two creative versions"
    ],
    "activity": "Using practice figures, compare 24 clicks from 600 views with 36 from 1,200. Calculate both click rates, check cost per click and explain what you would need to know about actual registrations.",
-   "portfolio": "Campaign dashboard and a proposed follow-up test."
+   "portfolio": ""
   },
   {
    "title": "Editorial Handover",
@@ -873,7 +873,7 @@
     "Recording what the user did, where they hesitated and what changed afterwards"
    ],
    "activity": "Give another creator the approved sources, seven-day calendar and design files. Ask them to adapt a post for a newsletter and handle a factual correction. Note where the voice guide needs detail.",
-   "portfolio": "Handover folder and a correction guide."
+   "portfolio": ""
   },
   {
    "title": "Campaign Showcase",
@@ -909,7 +909,7 @@
     "A next step with a named owner, review date and reason to stop"
    ],
    "activity": "Present a blog excerpt, carousel, short video and plan for seven days. Show the source of one claim and demonstrate a rejected message. Use live or clearly labelled sample data to defend the next creative test.",
-   "portfolio": "Campaign portfolio, audience analysis and next experiment."
+   "portfolio": ""
   }
  ],
  "resources": [
