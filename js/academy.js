@@ -7,10 +7,10 @@
       heroEyebrow: "European University of Armenia", heroTitle: "AI learning,<br><em>built around you.</em>",
       heroCopy: "Practical courses for the way you study, teach, and serve.", explore: "Explore courses <span aria-hidden=\"true\">↓</span>",
       coursesEyebrow: "Learn online", coursesTitle: "Online AI courses.", coursesSubtitle: "Choose your path.", explorersCopy: "An Armenian video course on understanding, using, and checking AI.",
-      available: "Enrollment open", comingSoon: "Coming soon",
+      available: "Enrollment open", comingSoon: "Coming soon", lessonsAvailable: (n) => n === 1 ? "1 lesson available" : `${n} lessons available`,
       explorersTitle: "AI Explorers",
       studentsTitle: "AI for Students", studentsCopy: "Study smarter. Research better. Create responsibly.",
-      educatorsTitle: "AI for Educators", educatorsCopy: "Bring thoughtful AI practice into the classroom.",
+      educatorsTitle: "AI for Educators", educatorsCopy: "Short video lessons for university teachers: one everyday task at a time.",
       governmentTitle: "AI for Public Sector & Governance", governmentCopy: "Use AI with confidence, care, and public purpose.",
       aboutEyebrow: "EUA AI Academy", aboutTitle: "Human judgment first.", aboutCopy: "Learn by doing, questioning, and applying AI to real work.",
       contact: "Contact us <span aria-hidden=\"true\">↗</span>",
@@ -31,10 +31,10 @@
       heroEyebrow: "Հայաստանի Եվրոպական Համալսարան", heroTitle: "ԱԲ կրթություն՝<br><em>ձեզ համար։</em>",
       heroCopy: "Սովորեք կիրառել ԱԲ-ը ձեր ուսման, դասավանդման և աշխատանքի մեջ։", explore: "Տեսնել դասընթացները <span aria-hidden=\"true\">↓</span>",
       coursesEyebrow: "Սովորեք առցանց", coursesTitle: "Առցանց ԱԲ դասընթացներ։", coursesSubtitle: "Ընտրեք ձեր ուղին։", explorersCopy: "Հայերեն տեսադասընթաց՝ ԱԲ-ը հասկանալ, կիրառել և ստուգել։",
-      available: "Գրանցումը բաց է", comingSoon: "Շուտով",
+      available: "Գրանցումը բաց է", comingSoon: "Շուտով", lessonsAvailable: (n) => `Հասանելի է ${n} դաս`,
       explorersTitle: "ԱԲ բացահայտողներ",
       studentsTitle: "ԱԲ ուսանողների համար", studentsCopy: "Սովորել, հետազոտել և ստեղծել պատասխանատու կերպով։",
-      educatorsTitle: "ԱԲ դասավանդողների համար", educatorsCopy: "ԱԲ-ի մտածված կիրառումը բերել լսարան։",
+      educatorsTitle: "ԱԲ դասավանդողների համար", educatorsCopy: "Կարճ տեսադասեր բուհերի դասախոսների համար՝ ամեն դասում մեկ առօրյա առաջադրանք։",
       governmentTitle: "ԱԲ-ը հանրային կառավարման և պետական հատվածի համար", governmentCopy: "ԱԲ-ը կիրառել վստահ, հոգատար և հանրային նպատակով։",
       aboutEyebrow: "ՀԵՀ ԱԲ ակադեմիա", aboutTitle: "Նախ՝ մարդկային դատողությունը։", aboutCopy: "Սովորեք գործելով, հարցադրելով և ԱԲ-ը կիրառելով իրական աշխատանքում։",
       contact: "Կապվել մեզ հետ <span aria-hidden=\"true\">↗</span>",
@@ -71,6 +71,7 @@
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
     renderPrograms();
+    renderEducatorsStatus();
     renderMbaSpotlight();
   }
 
@@ -94,6 +95,15 @@
       </div>
       ${mba.art}
     </article>`;
+  }
+
+  // The educators card says how many lessons are out once the first is published.
+  function renderEducatorsStatus() {
+    const status = document.getElementById("educators-status");
+    const count = window.EuaEducators ? window.EuaEducators.published() : 0;
+    if (!status || !count) return;
+    status.textContent = copy[language].lessonsAvailable(count);
+    status.classList.add("catalog-status-open");
   }
 
   function renderPrograms() {

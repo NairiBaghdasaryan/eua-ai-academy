@@ -18,6 +18,8 @@
   };
 
   const requestedKey = new URLSearchParams(window.location.search).get("track");
+  // The educators course has its own page now; old links still arrive here.
+  if (requestedKey === "educators") { window.location.replace("ai-educators.html"); return; }
   const key = tracks.en[requestedKey] ? requestedKey : "students";
   let language = window.euaLanguageToggle.storedLanguage();
 
