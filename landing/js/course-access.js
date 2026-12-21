@@ -13,7 +13,7 @@
   function markDemo() {
     try { sessionStorage.setItem('eua-demo', '1'); } catch (_) {}
   }
-  async function checkAccess({fetchSession, isDemo, staticDemoHost}) {
+  async function checkAccess({fetchSession, isDemo, staticDemoHost, slug='ai-explorers'}) {
     if (isDemo()) return {allowed:true, demo:true};
     // Public GitHub Pages build has no platform API; it is the labelled static demo.
     if (typeof staticDemoHost === 'function' ? staticDemoHost() : isStaticPreview()) {
@@ -25,7 +25,7 @@
       if (!session.user) return {allowed:false, reason:'login'};
       if (session.user.role === 'admin') return {allowed:true, demo:false};
       const profile = await fetchSession('/api/profile');
-      if (profile.courses?.some(c=>c.slug==='ai-explorers'&&c.enrollment_status==='active')) return {allowed:true, demo:false};
+      if (profile.courses?.some(c=>c.slug===slug&&c.enrollment_status==='active')) return {allowed:true, demo:false};
       return {allowed:false, reason:'enroll'};
     } catch (error) {
       // No platform server at all (static hosting): open as the labelled demo.
@@ -36,6 +36,7 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = {checkAccess};
   if (typeof document === 'undefined') return;
   window.EuaCourseAccess = checkAccess({
+    slug:window.EuaCourse?.slug||'ai-explorers',
     isDemo:()=>{try{return sessionStorage.getItem('eua-demo')==='1';}catch(_){return false;}},
     staticDemoHost:isStaticPreview,
     fetchSession:async path=>{
@@ -46,7 +47,8 @@
   }).then(result=>{
     if(!result.allowed){
       const page=(location.pathname.split('/').pop()||'course.html');
-      const next=(page==='handbook.html'?'handbook.html':'course.html')+location.search;
+      const own=window.EuaCourse?.page;
+      const next=(page==='handbook.html'?'handbook.html':own&&page===own?own:'course.html')+location.search;
       location.replace(result.reason==='enroll'?'dashboard.html':'login.html?return='+encodeURIComponent(next));
     }
     return result;

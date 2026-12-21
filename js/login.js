@@ -147,12 +147,17 @@
     const target = new URL(requestedReturn, window.location.href);
     const base = new URL(".", window.location.href);
     const name = target.pathname.slice(base.pathname.length);
-    if (target.origin !== base.origin || !target.pathname.startsWith(base.pathname) || !["course.html", "handbook.html", "dashboard.html", "admin.html", "ai-explorers.html"].includes(name)) return "dashboard.html";
-    if (name === "course.html") {
+    if (target.origin !== base.origin || !target.pathname.startsWith(base.pathname) || !["course.html", "educators-course.html", "handbook.html", "dashboard.html", "admin.html", "ai-explorers.html", "ai-educators.html"].includes(name)) return "dashboard.html";
+    if (name === "course.html" || name === "educators-course.html") {
       target.searchParams.set("lang", language);
     }
     if (name === "handbook.html") target.searchParams.set("lang", language === "hy" ? "hy" : language);
     return name + target.search;
+  }
+
+  // The course a person came from, for the sign-up sheet.
+  function courseName() {
+    return /(^|\/)(educators-course|ai-educators)\.html/.test(requestedReturn) ? "AI for Educators" : "AI Explorers";
   }
 
   function showError(msg) {
@@ -222,7 +227,7 @@
       if (error.message === "static") {
         // No server yet: keep the email (never the password), then open the course.
         try {
-          await window.EuaInterest?.sendToSheet({ email, course: "AI Explorers", form_type: "Log in" });
+          await window.EuaInterest?.sendToSheet({ email, course: courseName(), form_type: "Log in" });
         } catch (_error) { /* the course still opens */ }
         enterDemoAcademy(true);
       }
@@ -270,7 +275,7 @@
       if (error.message === "static") {
         // No server yet: keep the person's contact details (never the password), then open the course.
         try {
-          await window.EuaInterest?.sendToSheet({ first_name: firstName, last_name: lastName, email, course: "AI Explorers", form_type: "Sign-up" });
+          await window.EuaInterest?.sendToSheet({ first_name: firstName, last_name: lastName, email, course: courseName(), form_type: "Sign-up" });
         } catch (_error) { /* the course still opens */ }
         enterDemoAcademy(true);
       }

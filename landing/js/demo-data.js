@@ -68,7 +68,7 @@
           video_minutes: 570, module_count: 6, lesson_count: 40, exam_count: 6,
           course_status: "available", enrollment_status: "active", enrollment_id: 1, payment_status: "discounted", amount_amd: 0, telegram_url: null
         },
-        { slug: "educators", title: "AI for Educators", audience: "Teachers and faculty", summary: "Design learning, feedback, and classroom AI practice.", video_minutes: 300, module_count: 5, lesson_count: 15, exam_count: 5, course_status: "coming_soon", enrollment_status: null, enrollment_id: null, payment_status: null, amount_amd: 0, telegram_url: null },
+        { slug: "educators", title: "AI for Educators", audience: "Teachers and faculty", summary: "Short video lessons for university teachers: one everyday task at a time.", video_minutes: 390, module_count: 8, lesson_count: 33, exam_count: 0, course_status: "coming_soon", enrollment_status: null, enrollment_id: null, payment_status: null, amount_amd: 0, telegram_url: null },
         { slug: "students", title: "AI for Students", audience: "University students", summary: "Research, study, and create with academic integrity.", video_minutes: 360, module_count: 6, lesson_count: 18, exam_count: 6, course_status: "coming_soon", enrollment_status: null, enrollment_id: null, payment_status: null, amount_amd: 0, telegram_url: null },
         { slug: "government", title: "AI for Public Sector & Governance", audience: "Public service professionals", summary: "Apply AI responsibly in public-sector work.", video_minutes: 270, module_count: 5, lesson_count: 14, exam_count: 5, course_status: "coming_soon", enrollment_status: null, enrollment_id: null, payment_status: null, amount_amd: 0, telegram_url: null }
       ]

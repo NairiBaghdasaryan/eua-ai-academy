@@ -1,11 +1,16 @@
-/* AI Explorers video course: six recorded parts plus welcome and closing. */
+/* Video course player. AI Explorers by default; a page that sets window.EuaCourse
+   before this script (see js/educators-config.js) plays another course. */
 (function () {
   'use strict';
 
-  const BOOK_CHAPTERS = new Set(['guide-1', 'guide-2', '7', '8']);
-  const PROGRESS_KEY = 'eua-explorers-progress';
-  const QUIZ_KEY = 'eua-explorers-quiz';
+  const CFG = window.EuaCourse || null;
+  const BOOK_CHAPTERS = new Set(CFG ? [] : ['guide-1', 'guide-2', '7', '8']);
+  const PROGRESS_KEY = CFG?.progressKey || 'eua-explorers-progress';
+  const QUIZ_KEY = CFG?.quizKey || 'eua-explorers-quiz';
   const CONTENT_VERSION = '20261130-slack1';
+  const CONTENT_URL = CFG?.content || `content/explorers/video-program.json?v=${CONTENT_VERSION}`;
+  const PAGE = CFG?.page || 'course.html';
+  const ART = CFG?.art || 'assets/explorers/module-';
   const COURSE_LANG = (() => { try { return localStorage.getItem('eua-ai-language') === 'en' ? 'en' : 'hy'; } catch (_) { return 'hy'; } })();
   const CHECK_ID = 'check';
 
@@ -98,7 +103,11 @@
 
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-  const t = key => (UI[COURSE_LANG][key] !== undefined ? UI[COURSE_LANG][key] : UI.hy[key]);
+  const t = key => {
+    const own = CFG?.ui?.[COURSE_LANG]?.[key];
+    if (own !== undefined) return own;
+    return UI[COURSE_LANG][key] !== undefined ? UI[COURSE_LANG][key] : UI.hy[key];
+  };
   const EN = COURSE_LANG === 'en';
   let language = COURSE_LANG, program, section, lesson, mode = 'video', requestVersion = 0;
 
@@ -229,7 +238,12 @@
   }
 
   function route(chapter, unit) {
-    return 'course.html?' + new URLSearchParams({ chapter, lesson: unit, lang: COURSE_LANG }).toString();
+    return PAGE + '?' + new URLSearchParams({ chapter, lesson: unit, lang: COURSE_LANG }).toString();
+  }
+
+  function homeRoute() {
+    const first = program?.modules?.[0];
+    return first ? route(first.id, first.lessons[0].id) : PAGE;
   }
 
   function updateChrome() {
@@ -272,7 +286,7 @@
           ? `<span class="chapter-meta">${day.done}/${day.total}${duration ? ` · ${duration}` : ''}</span>`
           : '';
         const thumb = s.group === 'course'
-          ? `<img class="chapter-thumb" src="assets/explorers/module-${String(s.id).padStart(2, '0')}.svg" alt="" width="64" height="64" loading="lazy" decoding="async">`
+          ? `<img class="chapter-thumb" src="${ART}${String(s.id).padStart(2, '0')}.svg" alt="" width="64" height="64" loading="lazy" decoding="async">`
           : '';
         html += `<details class="chapter-nav ${active ? 'active' : ''}" ${active ? 'open' : ''}><summary>${thumb}<span class="chapter-summary-text"><span class="chapter-summary-title">${s.group === 'course' ? `${esc(s.id)}. ` : ''}${esc(title)}</span>${meta}</span></summary><ul>`;
         html += s.lessons.map((l, i) => {
@@ -348,11 +362,13 @@
   function lessonSupport() {
     const takeaway = pick(lesson, 'takeaway_en', 'takeaway_hy');
     const paragraphs = (EN ? (lesson.recap_en || lesson.recap_hy) : (lesson.recap_hy || lesson.recap_en)) || [];
-    if (!takeaway && !paragraphs.length) return '';
+    const outputText = pick(lesson, 'output_en', 'output_hy');
+    const output = outputText ? `<p class="lesson-output"><strong>${esc(t('output'))}.</strong> ${esc(outputText)}</p>` : '';
+    if (!takeaway && !paragraphs.length && !output) return '';
     const recap = paragraphs.length
       ? `<details class="lesson-recap-fold" open><summary>${t('recapSummary')}</summary>${paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</details>`
       : '';
-    return `<section class="lesson-support" aria-label="${esc(t('recapSummary'))}">${takeaway ? `<p class="lesson-takeaway"><strong>${esc(t('mainIdea'))}.</strong> ${esc(takeaway)}</p>` : ''}${recap}</section>`;
+    return `<section class="lesson-support" aria-label="${esc(t('recapSummary'))}">${takeaway ? `<p class="lesson-takeaway"><strong>${esc(t('mainIdea'))}.</strong> ${esc(takeaway)}</p>` : ''}${output}${recap}</section>`;
   }
 
   function quizMarkup() {
@@ -397,7 +413,7 @@
     document.title = `${title} | ${t('title')} | ${t('brand')}`;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = `${t('title')}: ${sectionTitle}. ${description || title}`;
-    $('#breadcrumbs').innerHTML = `<a href="${esc(route('welcome', 'intro'))}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(title)}</span>`;
+    $('#breadcrumbs').innerHTML = `<a href="${esc(homeRoute())}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(title)}</span>`;
     const kickerMeta = [position, durationLabel(lesson)].filter(Boolean).join(' · ');
     const deck = (first && description)
       ? `<p class="lesson-deck lesson-deck--section">${esc(description)}</p>`
@@ -415,7 +431,7 @@
     document.title = `${t('check')} · ${sectionTitle} | ${t('title')}`;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = `${sectionTitle}: ${t('checkDeck')}`;
-    $('#breadcrumbs').innerHTML = `<a href="${esc(route('welcome', 'intro'))}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a><span aria-hidden="true">/</span><span>${esc(t('check'))}</span>`;
+    $('#breadcrumbs').innerHTML = `<a href="${esc(homeRoute())}">${t('title')}</a><span aria-hidden="true">/</span><a href="${esc(route(section.id, section.lessons[0].id))}">${esc(sectionTitle)}</a><span aria-hidden="true">/</span><span>${esc(t('check'))}</span>`;
     $('#lesson').className = 'lesson-view lesson-view--quiz';
     $('#lesson').innerHTML = `<div class="lesson-head lesson-head--day-${section.id}"><div class="lesson-kicker"><span>${esc(partLabel(section))}</span><span>${t('check')}</span></div><h1 class="lesson-title">${esc(t('checkTitle'))}</h1><p class="lesson-deck lesson-deck--section">${esc(t('checkDeck'))}</p></div><div class="lesson-body">${quizMarkup()}</div>`;
     $('#reader-status').textContent = `${sectionTitle}: ${t('check')}`;
@@ -484,7 +500,7 @@
     $('#lesson').setAttribute('aria-busy', 'true');
     try {
       if (!program) {
-        const response = await fetch(`content/explorers/video-program.json?v=${CONTENT_VERSION}`);
+        const response = await fetch(CONTENT_URL);
         if (!response.ok) throw new Error('Course content unavailable');
         const content = await response.json();
         if (!Array.isArray(content.modules) || !content.modules.length) throw new Error('Invalid course content');

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071c3b">
+  <meta name="description" content="ԱԲ դասավանդողների համար. ՀԵՀ ԱԲ ակադեմիայի հայերեն տեսադասընթաց բուհերի դասախոսների համար։">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg?v=20261216-lg1" type="image/svg+xml">
+  <title>ԱԲ դասավանդողների համար | ՀԵՀ ԱԲ ակադեմիա</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/explorers.css?v=20261209-ui2">
+  <link rel="stylesheet" href="styles/explorers-program.css?v=20261221-ed2">
+  <link rel="stylesheet" href="styles/brand.css?v=20261216-lg1">
+  <script src="js/educators-config.js?v=20261221-ed2" defer></script>
+  <script src="js/platform-mode.js?v=20261209-ui5" defer></script>
+  <script src="js/course-access.js?v=20261221-ed2" defer></script>
+  <script src="js/explorers-program.js?v=20261221-ed2" defer></script>
+</head>
+<body data-requires-course-access="true">
+  <a class="skip-link" href="#lesson" data-ui="skip">Անցնել դասին</a>
+  <header class="reader-header">
+    <a href="index.html" class="reader-brand"><img class="brand-logo" src="assets/eua-logo-light.svg" alt="EUA" width="103" height="42"><span data-ui="brand">ՀԵՀ ԱԲ ակադեմիա</span></a>
+    <a class="academy-link" href="index.html#courses" data-ui="allCourses">Բոլոր դասընթացները</a>
+    <div class="language-toggle" role="group" aria-label="Language"><button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-language="hy" aria-pressed="true" aria-label="Հայերեն">ՀՅ</button></div>
+    <a href="dashboard.html" class="account-link" data-ui="account">Իմ ուսուցումը ↗</a>
+  </header>
+  <p id="access-notice" class="access-notice" hidden role="status"></p>
+  <div class="reader-layout">
+    <aside class="course-sidebar">
+      <div class="course-identity"><a href="educators-course.html" data-ui="title">ԱԲ դասավանդողների համար</a><p data-ui="motto">Ամեն դասում՝ մեկ առօրյա առաջադրանք։</p></div>
+      <button class="contents-toggle" type="button" aria-controls="course-navigation" aria-expanded="false" data-ui="contents">Դասընթացի բովանդակությունը</button>
+      <nav id="course-navigation" aria-label="Դասընթացի բովանդակությունը"></nav>
+    </aside>
+    <main id="main-content">
+      <div class="reading-toolbar"><nav id="breadcrumbs" aria-label="Նավարկման ուղի"></nav></div>
+      <article id="lesson" tabindex="-1" aria-busy="true"><p class="loading-message">Դասընթացը բեռնվում է…</p></article>
+      <nav class="lesson-pagination" id="lesson-pagination" aria-label="Դասերի նավարկում"></nav>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 <span data-ui="brand">ՀԵՀ ԱԲ ակադեմիա</span></span>
+      <a href="about.html" data-ui="about">Ակադեմիայի մասին</a>
+      <a href="mailto:info@eua.am">info@eua.am</a>
+    </div>
+  </footer>
+  <p id="reader-status" class="sr-only" role="status" aria-live="polite"></p>
+  <noscript><div class="noscript-message">Միացրեք JavaScript-ը՝ դասընթացը դիտելու համար։</div></noscript>
+</body>
+</html>

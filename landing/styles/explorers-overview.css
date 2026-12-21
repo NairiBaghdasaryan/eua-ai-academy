@@ -121,3 +121,7 @@ html[lang=hy] .explorers-overview .detail-note{font-style:normal}
 .chapter-art{object-position:center}
 /* Keep the play button and caption clear of the artwork behind them. */
 .preview-poster img{opacity:.38}
+/* Course without a public preview video: a still that leads to the log-in page. */
+a.preview-locked{cursor:pointer;text-decoration:none}
+a.preview-locked:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+a.preview-locked img{opacity:.62}

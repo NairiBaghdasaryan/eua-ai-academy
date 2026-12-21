@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "video_language": "hy",
+  "title_en": "AI for Educators",
+  "title_hy": "ԱԲ դասավանդողների համար",
+  "motto_en": "One everyday task in every lesson.",
+  "motto_hy": "Ամեն դասում՝ մեկ առօրյա առաջադրանք։",
+  "community_url": "",
+  "modules": [
+    {
+      "id": "1",
+      "group": "course",
+      "title_en": "Foundations and first wins",
+      "title_hy": "Հիմունքներ և առաջին արդյունքներ",
+      "description_en": "Get a reliable first result on your own course material.",
+      "description_hy": "Ստացեք առաջին վստահելի արդյունքը ձեր առարկայի նյութերով։",
+      "lessons": [
+        {
+          "id": "1.1",
+          "youtube": "https://youtu.be/l7x9Aw6rmpM",
+          "title_en": "What AI is and how it works",
+          "title_hy": "Ի՞նչ է արհեստական բանականությունը և ինչպե՞ս է այն աշխատում",
+          "output_en": "A realistic picture of what AI does well and where it fails",
+          "output_hy": "Իրատեսական պատկերացում ԱԲ-ի ուժեղ կողմերի և սխալների մասին",
+          "duration_sec": 1399,
+          "duration_label": "23:19",
+          "takeaway_en": "A language model builds its answer one likely token at a time, so a fluent answer is not yet a correct one. You set the goal, check what you rely on, and make the final decision.",
+          "takeaway_hy": "Լեզվական մոդելը պատասխանը կառուցում է քայլ առ քայլ՝ ընտրելով հավանական շարունակությունը, ուստի սահուն պատասխանը դեռ ճիշտ պատասխան չէ։ Նպատակը դնում, արդյունքը ստուգում և վերջնական որոշումը կայացնում եք դուք։",
+          "recap_en": [
+            "Start from what the student should be able to do by the end of the class, and check that the task really gives them that chance.",
+            "Check what you are going to rely on: the timing in a lesson plan, the source and conclusion in a paper, the clarity and the answer of an exam question.",
+            "The final decision is yours. Do not paste personal data, internal documents or unpublished research into public tools; invented examples are often enough for practice."
+          ],
+          "recap_hy": [
+            "Սկսեք նրանից, թե ուսանողն ինչ պետք է կարողանա անել դասի ավարտին, և ստուգեք՝ արդյոք առաջադրանքը նրան այդ հնարավորությունը տալիս է։",
+            "Ստուգեք այն, ինչի վրա հենվելու եք. դասի պլանում՝ ժամանակի հաշվարկը, գիտական հոդվածում՝ աղբյուրն ու եզրակացությունը, քննական տոմսում՝ հարցի միանշանակությունն ու պատասխանի ճշտությունը։",
+            "Վերջնական որոշումը ձերն է։ Հանրային գործիքներում մի տեղադրեք անձնական տվյալներ, ներքին փաստաթղթեր կամ չհրապարակված հետազոտություններ. ուսումնական փորձերի համար հաճախ բավարար են հորինված օրինակները։"
+          ]
+        },
+        {
+          "id": "1.2",
+          "youtube": "https://youtu.be/xwcX86vLhg0",
+          "title_en": "The art of asking: prompting for academics",
+          "title_hy": "Հարց տալու արվեստը",
+          "output_en": "A reusable prompt template for your discipline",
+          "output_hy": "Ձեր առարկայի համար բազմակի օգտագործման հրահանգի ձևանմուշ",
+          "duration_sec": 644,
+          "duration_label": "10:44",
+          "takeaway_en": "Your prompt is part of the context the model works from. The more precisely you describe the class you really have, the fewer decisions are left to the assistant.",
+          "takeaway_hy": "Ձեր հրահանգը մոդելի համատեքստի մի մասն է։ Որքան հստակ եք նկարագրում այն դասը, որն իրականում ունեք, այնքան քիչ որոշում է մնում օգնականին։",
+          "recap_en": [
+            "Describe the class you really have: who the students are, what they already know and what resources they will work with.",
+            "Change one condition at a time and compare the results against the same criterion.",
+            "Fix the part that does not yet serve the goal. If a question only tests recall of a definition, ask for a situation in which the student applies the concept and explains the choice."
+          ],
+          "recap_hy": [
+            "Նկարագրեք այն դասը, որն իրականում ունեք. ովքեր են ուսանողները, ինչ գիտեն և ինչ ռեսուրսներով են աշխատելու։",
+            "Փոխեք մեկ պայման և համեմատեք արդյունքները նույն չափանիշով։",
+            "Ուղղեք այն հատվածը, որը դեռ չի ծառայում նպատակին։ Եթե հարցը ստուգում է միայն սահմանումը հիշելը, խնդրեք ավելացնել իրավիճակ, որտեղ ուսանողը կկիրառի հասկացությունը և կբացատրի իր ընտրությունը։"
+          ]
+        },
+        {
+          "id": "1.3",
+          "youtube": "https://youtu.be/QX9xPINxchQ",
+          "title_en": "Working from your own materials",
+          "title_hy": "Ինչպե՞ս աշխատել սեփական նյութերի հետ",
+          "output_en": "A course notebook that answers only from your sources",
+          "output_hy": "Առարկայի նոթատետր, որը պատասխանում է միայն ձեր աղբյուրների հիման վրա",
+          "duration_sec": 760,
+          "duration_label": "12:40",
+          "takeaway_en": "When you give the assistant your own document, the answer can be based on it. You still open the cited section yourself and read the whole rule.",
+          "takeaway_hy": "Երբ օգնականին տալիս եք ձեր փաստաթուղթը, պատասխանը կարող է հիմնվել դրա վրա։ Նշված հատվածը, միևնույն է, ինքներդ եք բացում և կարդում ամբողջ կանոնը։",
+          "recap_en": [
+            "Give the relevant document and ask the assistant to name the section or clause that supports the answer.",
+            "Also ask something the document does not cover, and see whether the assistant says that the material is not enough.",
+            "Open the cited passage and read the whole rule. Compare the conditions and exceptions, not only the number or the deadline."
+          ],
+          "recap_hy": [
+            "Տվեք համապատասխան փաստաթուղթը և խնդրեք նշել այն բաժինը կամ կետը, որը հիմնավորում է պատասխանը։",
+            "Հարցրեք նաև մի բան, որի մասին փաստաթղթում տեղեկություն չկա, և տեսեք՝ օգնականը կասի՞, որ նյութը բավարար չէ։",
+            "Բացեք նշված հատվածը և կարդացեք ամբողջ կանոնը։ Համեմատեք ոչ միայն թիվը կամ վերջնաժամկետը, այլև պայմաններն ու բացառությունները։"
+          ]
+        },
+        {
+          "id": "1.4",
+          "youtube": "https://youtu.be/i3WRghIX1oA",
+          "title_en": "Safe and responsible use of AI",
+          "title_hy": "Արհեստական բանականության անվտանգ և պատասխանատու կիրառում",
+          "output_en": "A one-page personal checklist for privacy, copyright and disclosure",
+          "output_hy": "Մեկ էջանոց անձնական ստուգաթերթ՝ գաղտնիության, հեղինակային իրավունքի և ԱԲ-ի կիրառումը նշելու համար",
+          "duration_sec": 839,
+          "duration_label": "13:59",
+          "takeaway_en": "Before you send anything to a tool, decide what information the task really needs. Then check the detail the decision depends on, and say what the tool did and what you did.",
+          "takeaway_hy": "Նախքան որևէ նյութ գործիքին ուղարկելը որոշեք, թե ինչ տեղեկություն է իսկապես պետք խնդիրը լուծելու համար։ Հետո ստուգեք այն մանրամասնությունը, որից կախված է որոշումը, և նշեք, թե ինչ է արել գործիքը, իսկ ինչ՝ դուք։",
+          "recap_en": [
+            "Work out what you actually want to know. To design an exercise it is often enough to describe the students’ common difficulty, without sending the file itself.",
+            "Check the detail the decision depends on: the deadline in a message, or what the researchers really measured in a paper.",
+            "State what the tool suggested and what you chose, changed and checked yourself."
+          ],
+          "recap_hy": [
+            "Պարզեք, թե ինչն է ձեզ իսկապես հետաքրքրում։ Վարժություն կազմելու համար հաճախ բավական է նկարագրել ուսանողների ընդհանուր դժվարությունը՝ առանց բուն ֆայլն ուղարկելու։",
+            "Ստուգեք այն մանրամասնությունը, որից կախված է որոշումը. նամակում՝ ժամկետը, հոդվածում՝ այն, թե ինչ են իրականում չափել հետազոտողները։",
+            "Նշեք, թե գործիքն ինչ է առաջարկել, իսկ դուք ինչ եք ընտրել, փոխել ու ստուգել։"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "group": "course",
+      "title_en": "Course and lesson design",
+      "title_hy": "Առարկայի և դասի նախագծում",
+      "description_en": "Build the skeleton of a course, from learning outcomes to adapted materials.",
+      "description_hy": "Կառուցեք առարկայի հիմքը՝ վերջնարդյունքներից մինչև հարմարեցված նյութեր։",
+      "lessons": [
+        {
+          "id": "2.1",
+          "youtube": "",
+          "title_en": "From a topic list to a syllabus",
+          "title_hy": "Թեմաների ցանկից մինչև առարկայի ծրագիր",
+          "output_en": "A content plan and draft syllabus with an alignment table",
+          "output_hy": "Թեմատիկ պլան և առարկայի ծրագրի նախագիծ՝ համապատասխանության աղյուսակով"
+        },
+        {
+          "id": "2.2",
+          "youtube": "",
+          "title_en": "A 90-minute session plan",
+          "title_hy": "90 րոպեանոց դասի պլան",
+          "output_en": "A session plan template you can reuse every week",
+          "output_hy": "Դասի պլանի ձևանմուշ, որը կարող եք կիրառել ամեն շաբաթ"
+        },
+        {
+          "id": "2.3",
+          "youtube": "",
+          "title_en": "Cases, examples and problems",
+          "title_hy": "Դեպքեր, օրինակներ և խնդիրներ",
+          "output_en": "A case and a problem set for one topic",
+          "output_hy": "Մեկ թեմայի դեպք և խնդիրների փաթեթ"
+        },
+        {
+          "id": "2.4",
+          "youtube": "",
+          "title_en": "Adapting materials",
+          "title_hy": "Նյութերի հարմարեցում",
+          "output_en": "One resource at two levels of difficulty and in translation",
+          "output_hy": "Մեկ նյութ՝ բարդության երկու մակարդակով և թարգմանությամբ"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "group": "course",
+      "title_en": "Teaching materials and media",
+      "title_hy": "Ուսումնական նյութեր և մեդիա",
+      "description_en": "Turn session plans into slides, study packs, short videos, classroom activities and a course webpage.",
+      "description_hy": "Դասի պլանները վերածեք սլայդների, ուսումնական փաթեթների, կարճ տեսանյութերի, լսարանային աշխատանքների և առարկայի վեբ էջի։",
+      "lessons": [
+        {
+          "id": "3.1",
+          "youtube": "",
+          "title_en": "From notes to slides",
+          "title_hy": "Կոնսպեկտից մինչև սլայդներ",
+          "output_en": "A 12-slide deck for one session",
+          "output_hy": "12 սլայդից բաղկացած ներկայացում մեկ դասի համար"
+        },
+        {
+          "id": "3.2",
+          "youtube": "",
+          "title_en": "Readings into a study pack",
+          "title_hy": "Ընթերցանության նյութերից՝ ուսումնական փաթեթ",
+          "output_en": "A study pack for one week, ready to share",
+          "output_hy": "Մեկ շաբաթվա ուսումնական փաթեթ՝ պատրաստ ուսանողներին ուղարկելու"
+        },
+        {
+          "id": "3.3",
+          "youtube": "",
+          "title_en": "Explainer videos and visuals",
+          "title_hy": "Բացատրական տեսանյութեր և պատկերներ",
+          "output_en": "One short explainer video and a diagram",
+          "output_hy": "Մեկ կարճ բացատրական տեսանյութ և գծապատկեր"
+        },
+        {
+          "id": "3.4",
+          "youtube": "",
+          "title_en": "AI in the live classroom",
+          "title_hy": "ԱԲ-ը լսարանում",
+          "output_en": "Three ready in-class activities",
+          "output_hy": "Երեք պատրաստի լսարանային աշխատանք"
+        },
+        {
+          "id": "3.5",
+          "youtube": "",
+          "title_en": "A course webpage in an hour",
+          "title_hy": "Առարկայի վեբ էջ մեկ ժամում",
+          "output_en": "A live course page to share with students",
+          "output_hy": "Գործող վեբ էջ՝ ուսանողների հետ կիսվելու համար"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "group": "course",
+      "title_en": "Assessment, feedback and academic integrity",
+      "title_hy": "Գնահատում, հետադարձ կապ և ակադեմիական ազնվություն",
+      "description_en": "Exams, feedback, and fair assessment when every student has AI.",
+      "description_hy": "Քննություններ, հետադարձ կապ և արդար գնահատում, երբ ԱԲ-ը հասանելի է յուրաքանչյուր ուսանողի։",
+      "lessons": [
+        {
+          "id": "4.1",
+          "youtube": "",
+          "title_en": "Question banks that test thinking",
+          "title_hy": "Հարցերի բանկ, որը ստուգում է մտածողությունը",
+          "output_en": "A reviewed bank of 20 questions",
+          "output_hy": "20 ստուգված հարցից բաղկացած բանկ"
+        },
+        {
+          "id": "4.2",
+          "youtube": "",
+          "title_en": "Exam tickets and variants",
+          "title_hy": "Քննական տոմսեր և տարբերակներ",
+          "output_en": "A full set of exam tickets with answer keys",
+          "output_hy": "Քննական տոմսերի ամբողջական փաթեթ՝ պատասխանների բանալիներով"
+        },
+        {
+          "id": "4.3",
+          "youtube": "",
+          "title_en": "Rubrics and feedback at scale",
+          "title_hy": "Գնահատման չափանիշներ և հետադարձ կապ",
+          "output_en": "A rubric and a feedback routine",
+          "output_hy": "Գնահատման սանդղակ և հետադարձ կապի աշխատակարգ"
+        },
+        {
+          "id": "4.4",
+          "youtube": "",
+          "title_en": "Why AI detectors do not settle a case",
+          "title_hy": "Ինչու ԱԲ դետեկտորները վերջնական պատասխան չեն տալիս",
+          "output_en": "A fair process to follow when you suspect misuse",
+          "output_hy": "Արդար ընթացակարգ՝ ԱԲ-ի անթույլատրելի կիրառման կասկածի դեպքում"
+        },
+        {
+          "id": "4.5",
+          "youtube": "",
+          "title_en": "Redesigning an assignment",
+          "title_hy": "Առաջադրանքի վերանախագծում",
+          "output_en": "One redesigned assignment brief",
+          "output_hy": "Մեկ վերանախագծված առաջադրանք"
+        },
+        {
+          "id": "4.6",
+          "youtube": "",
+          "title_en": "Assignments that use AI on purpose",
+          "title_hy": "Առաջադրանքներ, որոնցում ԱԲ-ը կիրառվում է նպատակային",
+          "output_en": "An assignment built around AI, with a disclosure form",
+          "output_hy": "ԱԲ-ի կիրառմամբ առաջադրանք և կիրառման մասին հայտարարության ձև"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "group": "course",
+      "title_en": "Research and academic writing",
+      "title_hy": "Հետազոտություն և գիտական տեքստեր",
+      "description_en": "Apply the same skills to your own research, and verify what AI returns.",
+      "description_hy": "Կիրառեք նույն հմտությունները ձեր հետազոտության մեջ և ստուգեք ԱԲ-ի տված արդյունքները։",
+      "lessons": [
+        {
+          "id": "5.1",
+          "youtube": "",
+          "title_en": "Literature search you can trust",
+          "title_hy": "Գրականության վստահելի որոնում",
+          "output_en": "A verified reading list of 15 papers",
+          "output_hy": "15 ստուգված հոդվածի ցանկ"
+        },
+        {
+          "id": "5.2",
+          "youtube": "",
+          "title_en": "Reading and synthesising papers",
+          "title_hy": "Հոդվածների ընթերցում և համադրում",
+          "output_en": "A literature matrix for one topic",
+          "output_hy": "Գրականության համեմատական աղյուսակ մեկ թեմայով"
+        },
+        {
+          "id": "5.3",
+          "youtube": "",
+          "title_en": "Data analysis with AI",
+          "title_hy": "Տվյալների վերլուծություն ԱԲ-ի օգնությամբ",
+          "output_en": "An analysis of your own data that others can reproduce",
+          "output_hy": "Ձեր տվյալների վերլուծություն, որը հնարավոր է վերարտադրել"
+        },
+        {
+          "id": "5.4",
+          "youtube": "",
+          "title_en": "Writing, editing and grants",
+          "title_hy": "Գրում, խմբագրում և դրամաշնորհային հայտեր",
+          "output_en": "An edited abstract and an AI-use disclosure statement",
+          "output_hy": "Խմբագրված ամփոփագիր և ԱԲ-ի կիրառման մասին հայտարարություն"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "group": "course",
+      "title_en": "AI in your discipline",
+      "title_hy": "ԱԲ-ը ձեր մասնագիտության մեջ",
+      "description_en": "The core tasks again, in three families of subjects.",
+      "description_hy": "Հիմնական առաջադրանքները՝ երեք խումբ առարկաների օրինակներով։",
+      "lessons": [
+        {
+          "id": "6.1",
+          "youtube": "",
+          "title_en": "Mathematics and technical subjects",
+          "title_hy": "Մաթեմատիկա և տեխնիկական առարկաներ",
+          "output_en": "A verified problem set with worked solutions",
+          "output_hy": "Ստուգված խնդիրների փաթեթ՝ քայլ առ քայլ լուծումներով"
+        },
+        {
+          "id": "6.2",
+          "youtube": "",
+          "title_en": "Finance, economics and data subjects",
+          "title_hy": "Ֆինանսներ, տնտեսագիտություն և տվյալների վրա հիմնված առարկաներ",
+          "output_en": "A case built on real data and a spreadsheet exercise",
+          "output_hy": "Իրական տվյալների վրա հիմնված դեպք և աղյուսակային վարժություն"
+        },
+        {
+          "id": "6.3",
+          "youtube": "",
+          "title_en": "Management, social sciences and humanities",
+          "title_hy": "Կառավարում, հասարակական և հումանիտար գիտություններ",
+          "output_en": "A case study and one role-play simulation",
+          "output_hy": "Դեպքի ուսումնասիրություն և մեկ դերային խաղ"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "group": "course",
+      "title_en": "Daily admin, communication and faculty presence",
+      "title_hy": "Վարչական աշխատանք, հաղորդակցություն և ֆակուլտետի հանրային ներկայություն",
+      "description_en": "The work around teaching: messages, paperwork and the faculty's public face.",
+      "description_hy": "Դասավանդմանն ուղեկցող աշխատանքը՝ նամակներ, փաստաթղթեր և ֆակուլտետի հանրային էջեր։",
+      "lessons": [
+        {
+          "id": "7.1",
+          "youtube": "",
+          "title_en": "Email and student communication",
+          "title_hy": "Էլ. նամակներ և հաղորդակցություն ուսանողների հետ",
+          "output_en": "A set of reusable message templates",
+          "output_hy": "Նամակների բազմակի օգտագործման ձևանմուշներ"
+        },
+        {
+          "id": "7.2",
+          "youtube": "",
+          "title_en": "Meetings, reports and paperwork",
+          "title_hy": "Նիստեր, հաշվետվություններ և փաստաթղթեր",
+          "output_en": "Meeting minutes and a draft course report",
+          "output_hy": "Նիստի արձանագրություն և առարկայի հաշվետվության նախագիծ"
+        },
+        {
+          "id": "7.3",
+          "youtube": "",
+          "title_en": "Faculty social media: a month of content",
+          "title_hy": "Ֆակուլտետի սոցիալական էջը․ մեկ ամսվա բովանդակություն",
+          "output_en": "A month of posts with visuals, ready to schedule",
+          "output_hy": "Մեկ ամսվա գրառումներ՝ պատկերներով, պատրաստ հրապարակման"
+        },
+        {
+          "id": "7.4",
+          "youtube": "",
+          "title_en": "Faculty webpage and event promotion",
+          "title_hy": "Ֆակուլտետի վեբ էջ և միջոցառումների լուսաբանում",
+          "output_en": "An event page and a promotion kit",
+          "output_hy": "Միջոցառման էջ և տարածման նյութերի փաթեթ"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "group": "course",
+      "title_en": "Students, policy and going further",
+      "title_hy": "Ուսանողներ, կանոններ և հաջորդ քայլեր",
+      "description_en": "AI for your students, a course policy and your own weekly routine.",
+      "description_hy": "ԱԲ-ը ուսանողների համար, առարկայի կանոններ և ձեր շաբաթական աշխատակարգը։",
+      "lessons": [
+        {
+          "id": "8.1",
+          "youtube": "",
+          "title_en": "Build a course tutor",
+          "title_hy": "Ստեղծեք առարկայի ԱԲ օգնական",
+          "output_en": "A working course tutor to share with students",
+          "output_hy": "Գործող ԱԲ օգնական՝ ուսանողների համար"
+        },
+        {
+          "id": "8.2",
+          "youtube": "",
+          "title_en": "Your course AI policy",
+          "title_hy": "ԱԲ-ի կիրառման կանոններ ձեր առարկայի համար",
+          "output_en": "A course AI policy and a slide for the first lecture",
+          "output_hy": "Առարկայի ԱԲ կանոններ և առաջին դասի սլայդ"
+        },
+        {
+          "id": "8.3",
+          "youtube": "",
+          "title_en": "Your weekly AI workflow",
+          "title_hy": "Ձեր շաբաթական աշխատանքը ԱԲ-ի հետ",
+          "output_en": "A personal weekly routine and a 30-day practice plan",
+          "output_hy": "Անձնական շաբաթական աշխատակարգ և 30-օրյա գործնական պլան"
+        }
+      ]
+    }
+  ]
+}

@@ -100,11 +100,18 @@
   // The educators card says how many lessons are out once the first is published.
   function renderEducatorsStatus() {
     const status = document.getElementById("educators-status");
-    const count = window.EuaEducators ? window.EuaEducators.published() : 0;
-    if (!status || !count) return;
-    status.textContent = copy[language].lessonsAvailable(count);
+    if (!status || !educatorsPublished) return;
+    status.textContent = copy[language].lessonsAvailable(educatorsPublished);
     status.classList.add("catalog-status-open");
   }
+  var educatorsPublished = 0;
+  fetch("content/educators/video-program.json?v=20261221-ed2")
+    .then((response) => (response.ok ? response.json() : null))
+    .then((program) => {
+      educatorsPublished = (program?.modules || []).reduce((n, m) => n + m.lessons.filter((l) => String(l.youtube || "").trim()).length, 0);
+      renderEducatorsStatus();
+    })
+    .catch(() => { /* the card keeps "Coming soon" */ });
 
   function renderPrograms() {
     const box = document.getElementById("program-cards");

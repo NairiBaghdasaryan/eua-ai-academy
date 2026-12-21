@@ -82,3 +82,9 @@ html[lang=hy] .lesson-kicker{text-transform:none;font-size:.875rem}
 .community-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:8px;background:var(--navy);color:#fff;font-weight:650;font-size:.9375rem;text-decoration:none;white-space:nowrap}
 .community-button:hover{background:#0f2c57}
 @media(max-width:760px){.community-button{width:100%}.community-line a{display:inline-flex;align-items:center;min-height:44px}}
+/* Second course (AI for Educators): modules 7 and 8, and the result line of a lesson. */
+.lesson-head--day-7,.lesson-head--day-8{border-left:4px solid var(--blue);padding-left:16px}
+.lesson-head--day-7{border-left-color:#a8472f}
+.lesson-head--day-8{border-left-color:#144fab}
+.lesson-output{margin:12px 0 0;padding:14px 18px;background:#fbf4dd;border-left:4px solid var(--gold);font-family:var(--sans);font-size:1rem;line-height:1.7}
+.lesson-support>.lesson-output:first-child{margin-top:0}
