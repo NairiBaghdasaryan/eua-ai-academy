@@ -99,16 +99,34 @@ h3{font-size:clamp(19px,1.56vw,25px);line-height:1.18;letter-spacing:-.022em;mar
 .opening{background:radial-gradient(circle at 72% 48%,#174f89 0,#0b315e 26%,var(--navy) 64%)}
 .opening .inside{display:grid;grid-template-columns:59% 41%;align-items:center;padding-right:0}
 .heroCopy{position:relative;z-index:1}
-.heroCopy .intro{max-width:31ch;margin:clamp(20px,4vh,45px) 0 .85em;font-size:clamp(20px,1.75vw,32px);font-weight:500}
-.subtle{max-width:40ch;line-height:1.56}
+.heroCopy .intro{max-width:31ch;margin:clamp(24px,5.2vh,58px) 0 .28em;font-size:clamp(21px,1.95vw,36px);font-weight:650}
+.subtle{max-width:36ch;line-height:1.43;text-wrap:balance}
 .campus{width:102%;aspect-ratio:.8;position:relative;transform:translateX(-2%)}
 .campus img{width:100%;height:100%;object-fit:cover;object-position:10% 50%;border-radius:50% 50% 0 0 / 40% 40% 0 0;mask-image:linear-gradient(to top,transparent 0%,black 28%)}
-.campus i,.campus b{position:absolute;inset:-4% 5% 9% -5%;border:1px solid #e1b84cb3;border-radius:50% 50% 0 0 / 43% 43% 0 0;border-bottom:none;mask-image:linear-gradient(to top,transparent 0%,black 40%)}
-.campus b{inset:6% 12% 0 -12%;border-color:#fff5}
-.campus svg{width:170%;position:absolute;top:-6%;left:-34%;pointer-events:none}
-.figures{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin:clamp(24px,4vh,50px) 0;padding:clamp(17px,3vh,36px) 0}
-.figures div{display:grid;align-content:start;gap:6px;font-size:clamp(15px,1.31vw,22px);color:var(--soft)}
-.figures strong,.largeNumber strong{font:400 clamp(48px,5.7vw,105px)/1 var(--serif);color:var(--accent)}
+
+
+
+.faculty{display:grid;grid-template-columns:58% 42%;align-items:stretch;margin-top:clamp(26px,6vh,70px);color:var(--navy)}
+.faculty ul{display:grid;grid-template-rows:repeat(3,1fr);list-style:none;margin:0;padding:0 clamp(18px,3.2vw,65px) 0 0}
+.faculty li{display:flex;align-items:center;gap:.8em;padding-block:clamp(15px,2.8vh,36px);font-size:clamp(18px,1.75vw,31px);font-weight:520;line-height:1.3;letter-spacing:-.02em}
+.faculty li+li{border-top:1px solid var(--line)}
+.faculty li:before{content:"";background:var(--gold);width:.96em;height:2px;flex:none}
+.outcomes{display:grid;align-content:space-evenly;gap:16px;padding-inline-start:clamp(22px,4vw,78px);border-left:1px solid var(--line)}
+.outcomes>div{display:grid;grid-template-columns:1.55em 1fr;align-items:center;gap:clamp(12px,1.4vw,28px);font-size:clamp(20px,2vw,35px);font-weight:550;letter-spacing:-.02em;line-height:1.16}
+.outcomes span{max-width:14ch;text-wrap:balance}
+.outcomes strong{justify-self:center;font:400 clamp(62px,6.6vw,128px)/1 var(--serif);color:var(--blue)}
+.largeNumber strong{font:400 clamp(48px,5.7vw,105px)/1 var(--serif);color:var(--accent)}
+@media(max-width:740px) and (orientation:portrait){
+  .faculty{grid-template-columns:1fr;margin-top:18px}.faculty ul{padding:0}
+  .faculty li{font-size:clamp(16px,4vw,22px);padding-block:14px;gap:.55em}
+  .outcomes{grid-template-columns:1fr 1fr;border:0;border-top:1px solid var(--line);padding:22px 0 0;margin-top:6px}
+  .outcomes>div{grid-template-columns:1fr;gap:10px;font-size:clamp(15px,3.8vw,20px)}
+  .outcomes strong{justify-self:start;font-size:clamp(48px,12vw,69px)}
+}
+@media(max-height:530px) and (orientation:landscape){
+  .faculty{margin-top:16px}.faculty li{padding-block:9px;font-size:17px}
+  .outcomes{gap:5px}.outcomes>div{font-size:17px}.outcomes strong{font-size:52px}
+}
 details, .rows>div,.steps li{border-top:1px solid var(--lineColor);padding:clamp(12px,1.8vh,22px) 0}
 .speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4%;margin-top:clamp(24px,4.5vh,52px)}
 .speaker{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;position:relative}
@@ -126,40 +144,38 @@ dialog{width:min(96vw,153vh,1700px);max-width:96vw;max-height:96dvh;border:none;
 .rows h3,.steps h3{margin:0}.steps{padding:0;list-style:none;counter-reset:step;margin-top:clamp(24px,4vh,48px)}
 .steps li{counter-increment:step;grid-template-columns:2.5em 29% 1fr;gap:1.25em}
 .steps li:before{content:counter(step,decimal-leading-zero);font:italic 22px/1.1 var(--serif);color:var(--accent)}
-.bars{display:grid;gap:clamp(18px,3.4vh,38px);margin:clamp(25px,5vh,62px) 0}
-.bars>div{display:grid;grid-template-columns:35% 1fr 1.6em;gap:18px;align-items:center;font-size:clamp(17px,1.4vw,24px)}
-.bars strong{font:400 1.6em/1 var(--serif);text-align:right;color:var(--gold)}
-.bars span{height:11px;background:#ffffff19}.bars i{display:block;background:var(--gold);height:100%}
 @media(max-width:1100px){:root{--gutter:34px}.opening .inside{grid-template-columns:60% 40%}.campus{align-self:start;margin-top:50px}.heroCopy{padding-right:18px}.intro{font-size:18px}.steps li{grid-template-columns:1.8em 32% 1fr;gap:12px}}
-@media(max-width:975px){.opening .inside{display:flex;flex-direction:column-reverse;align-items:flex-start;padding-right:var(--gutter);gap:28px}.opening h1 br{display:none}.opening h1 em:before{content:" "}.campus{width:100%;height:clamp(148px,29vh,300px);margin:0;transform:none}.campus img{object-position:50% 28%;border-radius:100% 100% 0 0 / 35% 35% 0 0;mask-image:linear-gradient(to top,transparent,#000 23%)}.campus i{inset:-6% 3% 0 -3%;border-radius:100% 100% 0 0 / 35% 35% 0 0}.campus b,.campus svg{display:none}.heroCopy .intro,.subtle{max-width:none}.split{grid-template-columns:34% 1fr;gap:22px}.split.author{grid-template-columns:30% 1fr}.speakers{display:flex;flex-direction:column;gap:20px}.speaker{display:grid;grid-template-columns:100px 1fr;column-gap:18px;row-gap:3px;align-items:center;border-top:1px solid var(--hair);padding-top:16px}.speaker .photo{width:88px;grid-area:1/1/5/2;margin:5px}.speaker .talk{margin:0}.speaker .action{justify-self:start;font-size:14px}.bars>div{grid-template-columns:42% 1fr 1.4em;gap:12px}.steps li{grid-template-columns:2em 1fr;gap:6px}.steps p{grid-column:2}.subtle{font-size:16px}}
+@media(max-width:975px){.opening .inside{display:flex;flex-direction:column-reverse;align-items:flex-start;padding-right:var(--gutter);gap:28px}.opening h1 br{display:none}.opening h1 em:before{content:" "}.campus{width:100%;height:clamp(148px,29vh,300px);margin:0;transform:none}.campus img{object-position:50% 28%;border-radius:100% 100% 0 0 / 35% 35% 0 0;mask-image:linear-gradient(to top,transparent,#000 23%)}.heroCopy .intro,.subtle{max-width:none}.split{grid-template-columns:34% 1fr;gap:22px}.split.author{grid-template-columns:30% 1fr}.speakers{display:flex;flex-direction:column;gap:20px}.speaker{display:grid;grid-template-columns:100px 1fr;column-gap:18px;row-gap:3px;align-items:center;border-top:1px solid var(--hair);padding-top:16px}.speaker .photo{width:88px;grid-area:1/1/5/2;margin:5px}.speaker .talk{margin:0}.speaker .action{justify-self:start;font-size:14px}.steps li{grid-template-columns:2em 1fr;gap:6px}.steps p{grid-column:2}.subtle{font-size:16px}}
 @media(min-width:976px) and (max-height:768px){.inside{padding-block:24px}.figures{margin-block:22px;padding-block:17px}.steps li{padding-block:11px}}
 html,body{height:100%;overflow:hidden}
 :root{--rail:clamp(234px,23vw,392px);--sidepad:clamp(14px,2vw,36px)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);grid-template-rows:100%;height:calc(100% - var(--head))}
 main{min-height:0;min-width:0}
 section:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
-aside{grid-area:1/2;display:flex;flex-direction:column;justify-content:center;overflow:clip;padding:24px 0;background:linear-gradient(112deg,#0a2346,#071c3b 72%);color:white;border-left:1px solid #fff2}
-aside h2{margin:0 var(--sidepad) clamp(10px,2vh,32px);padding-left:10px;color:#a9bed7;letter-spacing:.2em;font-size:12px;text-transform:uppercase;line-height:1.5}
+aside{grid-area:1/2;z-index:1;display:flex;flex-direction:column;justify-content:center;overflow:clip;padding:24px 0;background:transparent;--label:#415572;--selected:#0a467f;--over:var(--navy)}
+main:has(.night:not([hidden]))+aside{--label:#d8e5f4;--selected:#f5ce70;--over:#fff}
 [role=tablist]{display:flex;flex-direction:column}
-[role=tab]{display:grid;grid-template-columns:2.45em 1fr;align-items:center;min-height:clamp(40px,6.6vh,74px);position:relative;padding:7px var(--sidepad) 7px calc(10px + var(--sidepad));width:100%;color:#e0eaf6;font-size:clamp(15px,1.16vw,20px);font-weight:500;line-height:1.23;text-align:left;text-decoration:none;transition:color .15s,background .15s}
-[role=tab]:focus-visible{outline-offset:-4px}
-[role=tab]:hover{background:#ffffff0c;color:white}
-[role=tab][aria-selected=true]{background:linear-gradient(90deg,#e1b84c1c,transparent);color:#f4ce70;font-weight:680}
-[role=tab][aria-selected=true]:before{content:"";position:absolute;background:var(--gold);width:3px;height:65%;left:0}
-.index{font-size:.73em;font-variant-numeric:tabular-nums;letter-spacing:.07em;color:#91a9c8}
-.index i{display:block;width:10px;height:10px;margin-left:2px;border-radius:50%;border:1.5px solid currentColor}
-[aria-selected=true] .index{color:var(--gold)}[aria-selected=true] i{background:var(--gold)}
+[role=tab]{display:flex;align-items:center;min-height:0;position:relative;padding:0 var(--sidepad) 0 calc(1.2em + var(--sidepad));width:100%;color:var(--label);font-size:clamp(15px,1.21vw,21px);font-weight:500;line-height:1.23;text-align:left;text-decoration:none;transition:color .15s}
+[role=tab]:focus-visible{outline:2px solid var(--selected);outline-offset:-4px}
+[role=tab]:hover{color:var(--over)}
+[role=tab][aria-selected=true]{color:var(--selected);font-weight:680}
+[role=tab][aria-selected=true]:before{content:"";position:absolute;border-left:2px solid currentColor;height:min(1.7em,68%);left:var(--sidepad)}
 .short{display:none}
 [data-id=paper] h2{font-size:clamp(33px,3.2vw,64px);max-width:28ch;line-height:1.08;margin-bottom:.32em}
-.subtitle{font:italic clamp(17px,1.62vw,29px)/1.4 var(--serif);color:#e1eafa}
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,52px);margin:clamp(28px,5.6vh,64px) 0 clamp(20px,4.3vh,48px)}
+.methods>div{border-top:1px solid #e1b84c99;padding-top:clamp(14px,2.7vh,32px)}
+.methods h3{color:var(--gold);font-size:clamp(18px,1.78vw,32px);margin-bottom:.48em}
+.methods p{color:#e4ebf4;line-height:1.4;font-size:clamp(16px,1.38vw,25px)}
+.paper .credit{border-top:1px solid var(--lineColor);padding-top:clamp(16px,3vh,36px);margin:0}
+@media(max-width:740px) and (orientation:portrait){
+  .methods{grid-template-columns:1fr;gap:14px;margin-block:22px}
+  .methods>div{padding-top:10px}
+  .methods h3{font-size:18px;margin-bottom:4px}
+  .methods p{font-size:15px}
+}
 .credit{display:flex;flex-wrap:wrap;gap:4px 1em;margin:clamp(15px,2.8vh,36px) 0;font-size:clamp(15px,1.18vw,22px);color:#d2deee}
 .credit strong{color:var(--gold)}
 .paper .intro{font-size:clamp(17px,1.35vw,25px);max-width:68ch}
-.finding{border-top:1px solid var(--lineColor);margin-top:clamp(20px,3.6vh,42px);padding-top:clamp(15px,2.8vh,36px)}
-.finding h3{font-size:clamp(17px,1.32vw,25px);font-weight:600}
-.rates{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(14px,2vh,27px) 0;gap:10px}
-.rates span{display:grid;gap:6px;font-size:clamp(14px,1.1vw,20px);color:var(--soft)}
-.rates b{font:400 clamp(28px,3.35vw,68px)/1 var(--serif);color:var(--gold)}
 [data-id=academy] .inside{padding-block:clamp(20px,3vh,42px)}
 [data-id=academy] .kicker{margin-bottom:10px}
 [data-id=academy] h2{font-size:clamp(34px,3vw,63px);margin-bottom:10px}
@@ -176,6 +192,7 @@ aside h2{margin:0 var(--sidepad) clamp(10px,2vh,32px);padding-left:10px;color:#a
 #viewer{overflow:clip}
 #zoom{display:block;overflow:clip;max-height:calc(95dvh - 76px);width:100%;height:auto;cursor:zoom-in;padding:0;touch-action:none}
 #zoom img{max-height:calc(95dvh - 76px);object-fit:contain;transform-origin:var(--px,50%) var(--py,50%)}
+#zoom.talk-poster img{aspect-ratio:1920/670;object-fit:cover;object-position:center top}
 #zoom.zoomed{cursor:zoom-out}
 #zoom.zoomed img{transform:scale(2.2)}
 #viewer>div{font-size:clamp(14px,1.2vw,20px)}
@@ -189,14 +206,15 @@ aside h2{margin:0 var(--sidepad) clamp(10px,2vh,32px);padding-left:10px;color:#a
 .building{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 50%;z-index:-2}
 .thanks:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#051630ed 0%,#061a36ad 36%,#071c3b00 75%),linear-gradient(0deg,#041229b8,transparent 20%)}
 .thanks h2{font-size:clamp(50px,6.4vw,124px);font-weight:650}
-.thanks p{font-size:clamp(18px,1.7vw,30px);max-width:29ch;color:#f4f8fd;line-height:1.45}
-.thanks small{position:absolute;left:var(--gutter);bottom:26px;color:#fff;letter-spacing:.05em;font-size:12px}
+
+
 @media(max-width:1000px){.catalog img{height:auto}.catalog strong{font-size:14px}.robotView .inside{display:flex;flex-direction:column-reverse;padding-right:var(--gutter);gap:22px}.bot{width:min(100%,320px)}.bot svg{max-height:32vh}.robotView h3{margin-top:.9em}.thanks:before{background:linear-gradient(0deg,#031630ef 12%,#031630ab 42%,transparent 75%)}.thanks .inside{margin:auto 0 45px;padding-bottom:50px}}
 @media(max-width:760px){
 :root{--rail:clamp(89px,25.5vw,160px);--gutter:clamp(16px,4.3vw,27px);--head:62px;--sidepad:9px}
 .mast{gap:9px}.brand img{width:58px}.brand{font-size:15px;gap:10px}.brand span{padding-left:10px}.byline{font-size:0;letter-spacing:0}.byline:after{content:"2026";font-size:12px;letter-spacing:.08em;color:var(--gold)}.byline b{margin:0}
-aside{padding-block:12px}aside h2{padding-left:2px;font-size:10px;letter-spacing:.13em}
-.full,.index{display:none}.short{display:block}
+aside{padding-block:12px}
+.full{display:none}.short{display:block}
+[role=tab][aria-selected=true]:before{left:0}
 [role=tab]{display:flex;padding:8px 4px 8px 11px;font-size:clamp(12px,3.1vw,15px);min-height:clamp(43px,7.3dvh,64px);font-weight:550}
 .inside{padding-block:26px}
 .kicker{font-size:10px;line-height:1.45;letter-spacing:.1em}
@@ -205,9 +223,9 @@ h1{font-size:clamp(36px,8vw,53px)}h2,[data-id=paper] h2,[data-id=academy] h2{fon
 .opening .inside{gap:14px}.campus{height:clamp(118px,24vh,220px)}
 .figures{gap:6px;margin-block:18px}.figures div{font-size:12px}.figures strong{font-size:36px}
 .speaker{display:grid;grid-template-columns:66px 1fr;column-gap:12px;padding-top:12px}.speaker .photo{width:56px}.speaker strong{font-size:16px}.speaker .talk{font-size:14px}.speaker .date{font-size:10px;letter-spacing:.045em}.speaker .action{font-size:13px}.speakers{margin-top:15px;gap:12px}
-.rows>div{grid-template-columns:1fr;gap:7px}.steps li{grid-template-columns:1.38em 1fr;gap:7px}.bars>div{font-size:14px;grid-template-columns:50% 1fr 1em;gap:8px}.largeNumber{gap:14px}.largeNumber p{font-size:17px}
+.rows>div{grid-template-columns:1fr;gap:7px}.steps li{grid-template-columns:1.38em 1fr;gap:7px}.largeNumber{gap:14px}.largeNumber p{font-size:17px}
 .rates{gap:4px}.rates span{font-size:12px}.rates b{font-size:clamp(21px,5.7vw,30px)}
-.thanks h2{font-size:clamp(36px,9vw,62px)}.thanks p{font-size:17px}.thanks small{font-size:10px;max-width:90%;bottom:16px}.building{object-position:79% 50%}
+.thanks h2{font-size:clamp(36px,9vw,62px)}.building{object-position:79% 50%}
 .credit{gap:5px;font-size:14px}.catalog{gap:15px}.catalog strong{padding-top:6px}
 }
 @media(max-width:610px){.catalog{grid-template-columns:1fr}.catalog img{max-height:205px}.campus img{object-position:25% 25%}.opening h1 br{display:initial}}
@@ -215,13 +233,17 @@ h1{font-size:clamp(36px,8vw,53px)}h2,[data-id=paper] h2,[data-id=academy] h2{fon
 @media screen {
   .opening .campus{max-height:72dvh}
   html,body{height:100dvh;overflow:clip;overscroll-behavior:none}
-  main>section{height:100%;min-height:0;justify-content:center;overflow:clip}
+  main{grid-column:1/-1}
+  main>section{height:100%;min-height:0;justify-content:center;overflow:clip;padding-right:var(--rail)}
+  .night{background:radial-gradient(ellipse at 56% 40%,#103b68 0%,#0a2d55 32%,var(--navy) 76%)}
+  .opening{background:radial-gradient(ellipse at 55% 48%,#174f89 0,#0b315e 26%,var(--navy) 65%)}
+  .thanks{background:var(--navy)}
+  .building{width:calc(100% - var(--rail)*.45);mask-image:linear-gradient(to right,black calc(100% - var(--rail)*1.05),transparent calc(100% - var(--rail)*.13))}
   main>section>.inside{flex:none;zoom:var(--fit,1)}
   .layout{height:calc(100dvh - var(--head))}
   aside{padding-block:2dvh}
-  [role=tablist]{min-height:0;max-height:100%;flex:1;display:grid;grid-template-rows:repeat(11,minmax(0,1fr));max-height:min(76dvh,850px)}
+  [role=tablist]{min-height:0;max-height:100%;flex:1;display:grid;grid-auto-rows:minmax(0,1fr);max-height:min(76dvh,850px)}
   [role=tab]{min-height:0;min-width:0;padding-block:0;line-height:1.18}
-  aside h2{flex:none}
   .speaker .action{border:0}
   .catalogIntro{max-width:90ch}
   .catalog img{height:clamp(99px,min(18vw,23.8dvh),340px)}
@@ -235,7 +257,7 @@ h1{font-size:clamp(36px,8vw,53px)}h2,[data-id=paper] h2,[data-id=academy] h2{fon
 }
 @media(min-width:761px) and (max-width:1150px){
   :root{--sidepad:13px;--rail:216px;--gutter:30px}
-  [role=tab]{font-size:14px;grid-template-columns:2em 1fr}
+  [role=tab]{font-size:14px}
   .speakers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
   .speaker{display:flex;border:none;align-items:start;gap:6px}
   .speaker .photo{width:min(13vw,17dvh);margin:5px 5px 13px}
@@ -284,7 +306,8 @@ h1{font-size:clamp(36px,8vw,53px)}h2,[data-id=paper] h2,[data-id=academy] h2{fon
   :root{--head:42px;--gutter:3.3vw}
   .brand img{width:62px}.brand{font-size:14px}
   .inside{padding-block:10px}
-  aside h2,.index,.full{display:none}
+  .full{display:none}
+  [role=tab][aria-selected=true]:before{left:1px}
   .short{display:block}
   aside{padding:1.2dvh 0}
   [role=tablist]{max-height:100%}
@@ -293,10 +316,10 @@ h1{font-size:clamp(36px,8vw,53px)}h2,[data-id=paper] h2,[data-id=academy] h2{fon
   .catalog img{height:22dvh}.catalog strong{width:min(100%,39.1dvh);font-size:13px;padding-top:4px}
   .catalog{gap:10px 15px;margin-top:10px}
   .catalogIntro{font-size:14px}
-  .figures,.finding,.credit,.rates,.largeNumber,.bars,.note,.steps,.speakers{margin-block:10px}
+  .figures,.finding,.credit,.rates,.largeNumber,.note,.steps,.speakers{margin-block:10px}
   .figures,.steps li,.rows>div,.finding,.note{padding-block:7px}
   .steps li,.rows>div{gap:10px}
-  .bars{gap:10px}.bars strong{font-size:1.3em}
+  
 }
 @media(orientation:landscape) and (max-height:580px){
   :root{--rail:clamp(100px,18vw,200px)}
@@ -344,42 +367,47 @@ h1{font-size:clamp(36px,8vw,53px)}h2,[data-id=paper] h2,[data-id=academy] h2{fon
     <div class="heroCopy">
       <div class="kicker">European University of Armenia</div>
       <h1>Three months<br> <em>at IICT</em></h1>
-      <p class="intro">One new research group, three student talks and an AI course taught in Armenian.</p>
-      <p class="subtle">The Institute of Information and Communication Technologies brings students and lecturers together across EUA’s faculties.</p>
+      <p class="intro">Nairi Baghdasaryan</p>
+      <p class="subtle">Head of Institute of Information and Communication Technologies</p>
     </div>
-    <div class="campus"><img alt="The blue and yellow façade of the European University of Armenia" src="campus.jpg?v=cf1b7eae"><i></i><b></b><svg viewBox="0 0 1000 800" aria-hidden="true"><g transform="translate(500 400) scale(0.97)"><g fill="none" stroke-width="2.5"><ellipse rx="525" ry="208" transform="rotate(-24)" stroke="#e1b84c" stroke-opacity=".7"/><ellipse rx="385" ry="250" transform="rotate(31)" stroke="#a6ddff" stroke-opacity=".5"/><circle r="283" stroke="#a6ddff" stroke-opacity=".25"/></g><circle cx="-322" cy="-181" r="9" fill="#f6f4ee"/><circle cx="390" cy="-281" r="12" fill="#e1b84c"/><circle cx="-278" cy="281" r="8" fill="#e1b84c"/></g></svg></div>
+    <div class="campus"><img alt="The blue and yellow façade of the European University of Armenia" src="campus.jpg?v=cf1b7eae"></div>
   </div>
 </section>
 <section role="tabpanel" id="view-expertise" tabindex="0" aria-labelledby="tab-expertise" data-id="expertise" data-title="IICT expertise" data-short="Expertise" hidden>
   <div class="inside">
-    <div class="kicker">Faculty research</div>
+    <div class="kicker">IICT expertise</div>
     <h2>Who could work <em>together?</em></h2>
-    <p class="intro">IICT asked IT lecturers what they could contribute to a joint study. Their answers became a map of expertise across the university.</p>
-    <div class="figures"><div><strong>22</strong>areas of expertise</div><div><strong>6</strong>fields represented</div><div><strong>10</strong>proposed studies</div></div>
-    <h3>From expertise to a research question</h3>
-    <p>One lecturer can explain how a network records unusual activity. Another can look for patterns in those records. Together they can study which alerts deserve attention.</p>
-    <p class="note">The ten proposals focus on cybersecurity and networks.</p>
+    <p class="intro">We reviewed lecturers’ CVs and asked three questions.</p>
+    <div class="faculty">
+      <ul>
+        <li>What would you like to research?</li>
+        <li>Which skills can you contribute?</li>
+        <li>How much time can you commit?</li>
+      </ul>
+      <div class="outcomes">
+        <div><strong>3</strong> <span>research fields selected</span></div>
+        <div><strong>1</strong> <span>research group formed</span></div>
+      </div>
+    </div>
   </div>
 </section>
 <section role="tabpanel" id="view-paper" tabindex="0" aria-labelledby="tab-paper" data-id="paper" data-title="First research paper" data-short="Paper" class="night paper" hidden>
   <div class="inside">
-    <div class="kicker">Research paper &nbsp; / &nbsp; Draft 2.4 &nbsp; / &nbsp; 12 December 2026</div>
+    <div class="kicker">First research paper &nbsp; / &nbsp; Analysis in progress</div>
     <h2>Does the structure of price inside a trading range <em>predict its breakout?</em></h2>
-    <p class="subtitle">Leaky boxes and levels without memory in US equities</p>
-    <div class="credit"><strong>Nairi Baghdasaryan &amp; Emil Ghazazyan</strong><span>European University of Armenia (EUA)</span></div>
-    <p class="intro">Across 2,225 ranges in 108 US stocks and funds, price patterns inside a range added no predictive value beyond distance to the breakout line and volatility. Later data confirmed the finding.</p>
-    <div class="finding">
-      <h3>Breakout rates by number of earlier bounces</h3>
-      <div class="rates"><span><b>69.7%</b>No bounces</span><span><b>68.8%</b>One bounce</span><span><b>71.4%</b>Several bounces</span></div>
-      <p>Prior bounces had no detectable effect on breakout odds.</p>
+    <div class="methods">
+      <div><h3>Physics</h3><p>Test whether prices tend to move back toward the middle of the range.</p></div>
+      <div><h3>Machine learning</h3><p>Train models to tell a breakout from a bounce.</p></div>
+      <div><h3>Financial data</h3><p>Study historical prices of US stocks and funds.</p></div>
     </div>
+    <div class="credit"><strong>Nairi Baghdasaryan &amp; Emil Ghazazyan</strong><span>European University of Armenia (EUA)</span></div>
   </div>
 </section>
 <section role="tabpanel" id="view-sessions" tabindex="0" aria-labelledby="tab-sessions" data-id="sessions" data-title="Student research sessions" data-short="Students" class="night" hidden>
   <div class="inside">
     <div class="kicker">November 2026 &nbsp; / &nbsp; Student research</div>
     <h2>Three Thursdays <em>at EUA</em></h2>
-    <p class="intro">Three students presented research supervised by Emil A. Ghazazyan and took questions from classmates and lecturers.</p>
+    <p class="intro">Three students presented their research and took questions from the audience.</p>
     <div class="speakers"><button class="speaker" data-enlarge="Shara Avakian · 12 November" aria-label="Open Shara Avakian’s poster"><span class="photo"><img src="poster-avakian.jpg?v=d51a515b" alt="Shara Avakian — Sharing computing resources across scientific simulations"></span><span class="date">12 November</span><strong>Shara Avakian</strong><span class="talk">Sharing computing resources across scientific simulations</span><span class="action">View poster</span></button><button class="speaker" data-enlarge="Arthur Abalov · 19 November" aria-label="Open Arthur Abalov’s poster"><span class="photo"><img src="poster-abalov.jpg?v=d3f3a188" alt="Arthur Abalov — How rounding errors accumulate in quantum calculations"></span><span class="date">19 November</span><strong>Arthur Abalov</strong><span class="talk">How rounding errors accumulate in quantum calculations</span><span class="action">View poster</span></button><button class="speaker" data-enlarge="Sergey Mkrtchyan · 26 November" aria-label="Open Sergey Mkrtchyan’s poster"><span class="photo"><img src="poster-mkrtchyan.jpg?v=39dc0ee1" alt="Sergey Mkrtchyan — The NIST-hybrid gap in post-quantum TLS"></span><span class="date">26 November</span><strong>Sergey Mkrtchyan</strong><span class="talk">The NIST-hybrid gap in post-quantum TLS</span><span class="action">View poster</span></button></div>
   </div>
 </section>
@@ -391,14 +419,39 @@ h1{font-size:clamp(36px,8vw,53px)}h2,[data-id=paper] h2,[data-id=academy] h2{fon
     <div class="catalog"><button data-enlarge="Online courses · eua.academy" aria-label="Enlarge Online courses"><span><img alt="Online courses. AI Explorers, AI for Educators, AI for Students and AI for Public Sector &amp; Governance." src="online-courses.jpg?v=0393d967"></span><strong>Online courses <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></strong></button><button data-enlarge="AI Explorers for Everyone · eua.academy" aria-label="Enlarge AI Explorers for Everyone"><span><img alt="AI Explorers for Everyone. Four weeks at EUA, meeting twice per week." src="ai-explorers.jpg?v=f09cbbc2"></span><strong>AI Explorers for Everyone <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></strong></button><button data-enlarge="Specialist programs · eua.academy" aria-label="Enlarge Specialist programs"><span><img alt="Specialist programs. Education, operations, digital marketing and small business. Four or twelve weeks on campus." src="specialist-programs.jpg?v=2c9a19e2"></span><strong>Specialist programs <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></strong></button><button data-enlarge="MBA in Artificial Intelligence · eua.academy" aria-label="Enlarge MBA in Artificial Intelligence"><span><img alt="MBA in Artificial Intelligence. A one-year, 60-credit graduate program proposal in Yerevan." src="mba.jpg?v=ef7ad345"></span><strong>MBA in Artificial Intelligence <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></strong></button></div>
   </div>
 </section>
+<section role="tabpanel" id="view-funding" tabindex="0" aria-labelledby="tab-funding" data-id="funding" data-title="Funding" data-short="Funding" hidden>
+  <div class="inside">
+    <div class="kicker">Grants and partnerships</div>
+    <h2>Funding <em>the work</em></h2>
+    <div class="largeNumber"><strong>11</strong><p>potential funders for research and training</p></div>
+    <div class="rows">
+      <div><h3>One application</h3><p>ISAA declined our proposal for cybersecurity risk management training.</p></div>
+      <div><h3>Grant criteria</h3><p>Check eligibility, covered costs and partner requirements.</p></div>
+      <div><h3>2027 applications</h3><p>Target grants in Armenia and abroad that match our expertise.</p></div>
+    </div>
+  </div>
+</section>
+<section role="tabpanel" id="view-priorities" tabindex="0" aria-labelledby="tab-priorities" data-id="priorities" data-title="IICT’s five priorities" data-short="Priorities" hidden>
+  <div class="inside">
+    <div class="kicker">IICT strategy &nbsp; / &nbsp; 2026–2029</div>
+    <h2>Five <em>priorities</em></h2>
+    <ol class="steps">
+      <li><h3>Research</h3><p>Connect students and lecturers on joint studies.</p></li>
+      <li><h3>AI education</h3><p>Teach practical AI skills in Armenian.</p></li>
+      <li><h3>Applied innovation</h3><p>Test student prototypes on campus.</p></li>
+      <li><h3>Partnerships</h3><p>Find collaborators and funding in Armenia and abroad.</p></li>
+      <li><h3>Digital services</h3><p>Make university services easier to find and use.</p></li>
+    </ol>
+  </div>
+</section>
 <section role="tabpanel" id="view-robot" tabindex="0" aria-labelledby="tab-robot" data-id="robot" data-title="EUA robot prototype" data-short="Robot" class="night robotView" hidden>
   <div class="inside">
     <div>
       <div class="kicker">EUA’s first robot prototype &nbsp; / &nbsp; Proposal</div>
       <h2>The future is <em>in robotics</em></h2>
-      <p class="intro">We want EUA students to start learning today by building a robot that guides visitors around campus.</p>
-      <h3>What students would learn</h3>
-      <p>Students would wire sensors, program the robot to answer questions and test how safely it moves through busy hallways.</p>
+      <p class="intro">In 2027, we want to start building a robot that guides visitors around campus.</p>
+      <h3>Skills we can build today</h3>
+      <p>Students can learn to connect sensors, program voice responses and teach a robot to avoid obstacles.</p>
     </div>
     <figure class="bot"><div id="machine"><svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-label="An animated concept for the first EUA campus robot. It blinks and waves.">
 <defs>
@@ -475,64 +528,28 @@ h1{font-size:clamp(36px,8vw,53px)}h2,[data-id=paper] h2,[data-id=academy] h2{fon
 </div><button id="motion" type="button">Pause animation</button></figure>
   </div>
 </section>
-<section role="tabpanel" id="view-funding" tabindex="0" aria-labelledby="tab-funding" data-id="funding" data-title="Funding" data-short="Funding" hidden>
-  <div class="inside">
-    <div class="kicker">Grants and partnerships</div>
-    <h2>Funding <em>the work</em></h2>
-    <div class="largeNumber"><strong>11</strong><p>potential sources of support for research and training in Armenia and abroad</p></div>
-    <div class="rows">
-      <div><h3>One application</h3><p>IICT applied for funding under the ISAA call to offer cybersecurity risk management training. The application was unsuccessful.</p></div>
-      <div><h3>Choosing a call</h3><p>The team will check eligibility, eligible costs and partner requirements for each opportunity.</p></div>
-      <div><h3>2027 applications</h3><p>IICT plans to apply for Armenian and international grants that match its research teams’ expertise.</p></div>
-    </div>
-  </div>
-</section>
-<section role="tabpanel" id="view-numbers" tabindex="0" aria-labelledby="tab-numbers" data-id="numbers" data-title="Quarter in numbers" data-short="Numbers" class="night" hidden>
-  <div class="inside">
-    <div class="kicker">Quarterly overview</div>
-    <h2>The quarter <em>in numbers</em></h2>
-    <div class="bars"><div>Campus programs<span><i style="width:100%"></i></span><strong>5</strong></div><div>Online courses listed<span><i style="width:80%"></i></span><strong>4</strong></div><div>Student research sessions<span><i style="width:60%"></i></span><strong>3</strong></div><div>New research group<span><i style="width:20%"></i></span><strong>1</strong></div><div>Grant application<span><i style="width:20%"></i></span><strong>1</strong></div></div>
-    <p class="note">The Academy lists five short programs on campus and four online courses. Its MBA proposal is separate from the short programs.</p>
-  </div>
-</section>
-<section role="tabpanel" id="view-priorities" tabindex="0" aria-labelledby="tab-priorities" data-id="priorities" data-title="IICT’s five priorities" data-short="Priorities" hidden>
-  <div class="inside">
-    <div class="kicker">IICT strategy &nbsp; / &nbsp; 2026–2029</div>
-    <h2>Five <em>priorities</em></h2>
-    <ol class="steps">
-      <li><h3>Research</h3><p>Bring lecturers and students from different fields together around shared research questions.</p></li>
-      <li><h3>AI education</h3><p>Make practical AI training available in Armenian through EUA AI Academy.</p></li>
-      <li><h3>Applied innovation</h3><p>Give students opportunities to build and test solutions to campus problems.</p></li>
-      <li><h3>Partnerships</h3><p>Find funding and collaborators in Armenia and internationally.</p></li>
-      <li><h3>Digital services</h3><p>Help students, staff and visitors find and use university services.</p></li>
-    </ol>
-  </div>
-</section>
 <section role="tabpanel" id="view-next" tabindex="0" aria-labelledby="tab-next" data-id="next" data-title="Plans for 2027" data-short="2027" class="night" hidden>
   <div class="inside">
     <div class="kicker">Next steps &nbsp; / &nbsp; 2027</div>
     <h2>What comes <em>next?</em></h2>
     <ol class="steps">
-      <li><h3>Introduce the Academy</h3><p>IICT is aiming for a public launch in February 2027.</p></li>
-      <li><h3>Invite new speakers</h3><p>Ask supervisors to propose topics for student research sessions.</p></li>
-      <li><h3>Build a prototype</h3><p>Form a student team to learn robotics by building and testing a campus guide.</p></li>
-      <li><h3>Apply for grants</h3><p>Submit proposals to Armenian and international funders.</p></li>
-      <li><h3>Prepare for review</h3><p>Prepare the trading range paper for peer review.</p></li>
+      <li><h3>AI Academy</h3><p>Aim for a public launch in February 2027.</p></li>
+      <li><h3>Student sessions</h3><p>Invite supervisors to suggest new research talks.</p></li>
+      <li><h3>Robotics</h3><p>Recruit students to build and test a campus guide.</p></li>
+      <li><h3>Funding</h3><p>Apply for Armenian and international grants.</p></li>
+      <li><h3>Research</h3><p>Explore a potential collaboration with Eurac Research. Prepare our first paper for peer review.</p></li>
     </ol>
   </div>
 </section>
 <section role="tabpanel" id="view-thanks" tabindex="0" aria-labelledby="tab-thanks" data-id="thanks" data-title="Thank you" data-short="Thank you" class="night thanks" hidden>
   <img class="building" src="institute.jpg?v=13c4e1c6" alt="Architectural concept of a future EUA innovation institute at dusk">
   <div class="inside">
-    <div class="kicker">European University of Armenia</div>
     <h2>Thank <em>you</em></h2>
-    <p>To the students, lecturers and partners who made these three months possible.</p>
   </div>
 </section>
 </main>
 <aside id="topics" aria-label="Report topics">
-  <h2>Topics</h2>
-  <div role="tablist" aria-orientation="vertical" aria-label="Report topics"><button role="tab" id="tab-overview" aria-controls="view-overview" aria-label="Overview" aria-selected="true"><span class="index" aria-hidden="true"><i></i></span><span class="full">Overview</span><span class="short">Overview</span></button><button role="tab" id="tab-expertise" aria-controls="view-expertise" aria-label="IICT expertise" aria-selected="false"><span class="index" aria-hidden="true">01</span><span class="full">IICT expertise</span><span class="short">Expertise</span></button><button role="tab" id="tab-paper" aria-controls="view-paper" aria-label="First research paper" aria-selected="false"><span class="index" aria-hidden="true">02</span><span class="full">First research paper</span><span class="short">Paper</span></button><button role="tab" id="tab-sessions" aria-controls="view-sessions" aria-label="Student research sessions" aria-selected="false"><span class="index" aria-hidden="true">03</span><span class="full">Student research sessions</span><span class="short">Students</span></button><button role="tab" id="tab-academy" aria-controls="view-academy" aria-label="EUA AI Academy" aria-selected="false"><span class="index" aria-hidden="true">04</span><span class="full">EUA AI Academy</span><span class="short">Academy</span></button><button role="tab" id="tab-robot" aria-controls="view-robot" aria-label="EUA robot prototype" aria-selected="false"><span class="index" aria-hidden="true">05</span><span class="full">EUA robot prototype</span><span class="short">Robot</span></button><button role="tab" id="tab-funding" aria-controls="view-funding" aria-label="Funding" aria-selected="false"><span class="index" aria-hidden="true">06</span><span class="full">Funding</span><span class="short">Funding</span></button><button role="tab" id="tab-numbers" aria-controls="view-numbers" aria-label="Quarter in numbers" aria-selected="false"><span class="index" aria-hidden="true">07</span><span class="full">Quarter in numbers</span><span class="short">Numbers</span></button><button role="tab" id="tab-priorities" aria-controls="view-priorities" aria-label="IICT’s five priorities" aria-selected="false"><span class="index" aria-hidden="true">08</span><span class="full">IICT’s five priorities</span><span class="short">Priorities</span></button><button role="tab" id="tab-next" aria-controls="view-next" aria-label="Plans for 2027" aria-selected="false"><span class="index" aria-hidden="true">09</span><span class="full">Plans for 2027</span><span class="short">2027</span></button><button role="tab" id="tab-thanks" aria-controls="view-thanks" aria-label="Thank you" aria-selected="false"><span class="index" aria-hidden="true"><i></i></span><span class="full">Thank you</span><span class="short">Thank you</span></button></div>
+  <div role="tablist" aria-orientation="vertical" aria-label="Report topics"><button role="tab" id="tab-overview" aria-controls="view-overview" aria-label="Overview" aria-selected="true"><span class="full">Overview</span><span class="short">Overview</span></button><button role="tab" id="tab-expertise" aria-controls="view-expertise" aria-label="IICT expertise" aria-selected="false"><span class="full">IICT expertise</span><span class="short">Expertise</span></button><button role="tab" id="tab-paper" aria-controls="view-paper" aria-label="First research paper" aria-selected="false"><span class="full">First research paper</span><span class="short">Paper</span></button><button role="tab" id="tab-sessions" aria-controls="view-sessions" aria-label="Student research sessions" aria-selected="false"><span class="full">Student research sessions</span><span class="short">Students</span></button><button role="tab" id="tab-academy" aria-controls="view-academy" aria-label="EUA AI Academy" aria-selected="false"><span class="full">EUA AI Academy</span><span class="short">Academy</span></button><button role="tab" id="tab-funding" aria-controls="view-funding" aria-label="Funding" aria-selected="false"><span class="full">Funding</span><span class="short">Funding</span></button><button role="tab" id="tab-priorities" aria-controls="view-priorities" aria-label="IICT’s five priorities" aria-selected="false"><span class="full">IICT’s five priorities</span><span class="short">Priorities</span></button><button role="tab" id="tab-robot" aria-controls="view-robot" aria-label="EUA robot prototype" aria-selected="false"><span class="full">EUA robot prototype</span><span class="short">Robot</span></button><button role="tab" id="tab-next" aria-controls="view-next" aria-label="Plans for 2027" aria-selected="false"><span class="full">Plans for 2027</span><span class="short">2027</span></button><button role="tab" id="tab-thanks" aria-controls="view-thanks" aria-label="Thank you" aria-selected="false"><span class="full">Thank you</span><span class="short">Thank you</span></button></div>
 </aside>
 </div>
 <dialog id="viewer"><div><strong id="caption"></strong><button id="dismiss" aria-label="Close image">×</button></div><button id="zoom" aria-label="Zoom image"><img alt=""></button></dialog>
@@ -582,6 +599,7 @@ for(const b of document.querySelectorAll('[data-enlarge]')){
   b.onclick=()=>{
     const src=b.querySelector('img')
     el('caption').textContent=b.dataset.enlarge
+    detail.classList.toggle('talk-poster',b.classList.contains('speaker'))
     image.src=src.src
     image.alt=src.alt
     detail.classList.remove('zoomed')
